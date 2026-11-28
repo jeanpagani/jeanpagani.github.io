@@ -30,6 +30,8 @@ body { min-height:100vh; background:linear-gradient(160deg,#08060d 0%,#141020 50
 .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 .video.demo { aspect-ratio:540/1168; }
 .video video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+.sound-btn { position:absolute; left:50%; bottom:18%; transform:translateX(-50%); z-index:2; border:0; border-radius:50px; padding:14px 22px; font:700 16px/1 Raleway,system-ui,sans-serif; color:#141626; background:linear-gradient(135deg,#f3dc9c,#d8b870); box-shadow:0 6px 24px rgba(0,0,0,.55),0 0 0 4px rgba(240,216,152,.25); cursor:pointer; animation:pulseS 1.6s ease-in-out infinite; white-space:nowrap }
+@keyframes pulseS { 50% { box-shadow:0 6px 24px rgba(0,0,0,.55),0 0 0 10px rgba(240,216,152,.12) } }
 .text { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; line-height:1.75; color:rgba(240,235,224,0.8); text-align:center; }
 .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; max-width:440px; margin:0 auto; padding:17px 20px; border-radius:16px; font-size:16px; font-weight:600; text-decoration:none; transition:all 0.25s; background:linear-gradient(90deg,#9a7a3a,#B8965A,#d8b870); color:#08060d; }
 .btn:hover { transform:translateY(-1px); }
@@ -48,7 +50,8 @@ body { min-height:100vh; background:linear-gradient(160deg,#08060d 0%,#141020 50
   </div>
 
   <div class="frame"><div class="video demo">
-    <video src="video/kak-eto-rabotaet.mp4" poster="video/kak-eto-rabotaet.jpg" controls playsinline preload="metadata" title="Как это работает — Французская Поэзия"></video>
+    <video id="demo" src="video/kak-eto-rabotaet.mp4" poster="video/kak-eto-rabotaet.jpg" autoplay muted playsinline preload="auto" title="Как это работает — Французская Поэзия"></video>
+    <button type="button" id="sound" class="sound-btn">🔊 Включить звук</button>
   </div></div>
 
   <div class="text">Стих на французском, перевод на русский и голос поэта —<br>смотрите, как это работает, за 40 секунд.</div>
@@ -63,6 +66,12 @@ body { min-height:100vh; background:linear-gradient(160deg,#08060d 0%,#141020 50
 const bg=document.getElementById('bg'), sp=['✨','⭐','💫','✦','🌟'];
 for(let i=0;i<14;i++){ const s=document.createElement('div'); s.className='spark'; const d=(Math.random()*10+7).toFixed(1);
   s.textContent=sp[i%sp.length]; s.style.cssText=`left:${(Math.random()*95+2).toFixed(1)}%;bottom:-40px;--d:${d}s;--s:${(Math.random()*8+7).toFixed(0)}px;animation-delay:-${(Math.random()*d).toFixed(1)}s;`; bg.appendChild(s); }
+(function(){const v=document.getElementById('demo'),b=document.getElementById('sound');if(!v)return;
+ v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});
+ function on(){v.muted=false;v.currentTime=0;v.controls=true;v.play().catch(()=>{});b.remove()}
+ b.addEventListener('click',on);
+ v.addEventListener('click',()=>{if(v.muted)on()});
+})();
 </script>
 </body>
 </html>
