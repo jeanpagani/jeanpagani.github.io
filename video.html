@@ -19,7 +19,7 @@ body { min-height:100vh; background:linear-gradient(160deg,#08060d 0%,#141020 50
 @keyframes floatSpark { 0%{transform:translateY(0);opacity:0;} 15%{opacity:0.6;} 85%{opacity:0.2;} 100%{transform:translateY(-110vh);opacity:0;} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
 @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
-.wrap { position:relative; z-index:10; max-width:720px; margin:0 auto; padding:32px 16px 80px; display:flex; flex-direction:column; gap:26px; }
+.wrap { position:relative; z-index:10; max-width:720px; margin:0 auto; padding:16px 16px 80px; display:flex; flex-direction:column; gap:26px; }
 .gold { background:linear-gradient(90deg,#7a5a10,#B8965A,#f0d898,#B8965A,#7a5a10); background-size:250%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 5s linear infinite; }
 .header { text-align:center; padding:20px 0 18px; border-bottom:1px solid rgba(184,150,90,0.25); animation:fadeUp 1s ease forwards; }
 .header-sub { font-size:10px; letter-spacing:4px; color:rgba(184,150,90,0.5); text-transform:uppercase; margin-bottom:10px; }
@@ -44,10 +44,6 @@ body { min-height:100vh; background:linear-gradient(160deg,#08060d 0%,#141020 50
 <body>
 <div class="bg" id="bg"></div>
 <div class="wrap">
-  <div class="header">
-    <div class="header-sub">Французская Поэзия · Louis Yvon</div>
-    <div class="header-title gold">Как это работает<span class="header-fr">Comment ça marche · 1 мин</span></div>
-  </div>
 
   <div class="frame"><div class="video demo">
     <video id="demo" src="video/kak-eto-rabotaet.mp4?v=v4" poster="video/kak-eto-rabotaet.jpg?v=v4" autoplay muted playsinline preload="auto" title="Как это работает — Французская Поэзия"></video>
