@@ -110,11 +110,13 @@
   }
   function clearInk(from) { for (var k = from * 4; k < inks.length; k++) if (inks[k]) { inks[k].remove(); inks[k] = null; } }
   function setStates(idx) {
+    // tout ce qui a déjà été lu reste allumé, même pendant les pauses entre les vers
+    var upto = idx >= 0 ? idx : (typeof lastLine === 'number' ? lastLine + 1 : 0);
     lines.forEach(function (l, i) {
-      l.classList.toggle('on', i === idx); l.classList.toggle('done', idx >= 0 && i < idx);
-      var tt = tLines[i]; if (tt) { tt.classList.toggle('on', i === idx); tt.classList.toggle('done', idx >= 0 && i < idx); }
+      l.classList.toggle('on', i === idx); l.classList.toggle('done', i < upto);
+      var tt = tLines[i]; if (tt) { tt.classList.toggle('on', i === idx); tt.classList.toggle('done', i < upto); }
       var r = ruOf(i);
-      if (r) { r.classList.toggle('on', i === idx); r.classList.toggle('done', idx >= 0 && i < idx); }
+      if (r) { r.classList.toggle('on', i === idx); r.classList.toggle('done', i < upto); }
     });
   }
   function show(idx) {
@@ -164,7 +166,7 @@
       if (audio.paused) { audio.play().catch(function () {}); if (bgm()) bgm().play().catch(function () {}); }
       else { audio.pause(); if (bgm()) bgm().pause(); }
     } else if (a === 'back') {
-      var nt = Math.max(0.01, audio.currentTime - 5); clearInk(0); cur = -1; redrawBefore(lineAt(nt)); audio.currentTime = nt;
+      var nt = Math.max(0.01, audio.currentTime - 5); clearInk(0); cur = -1; lastLine = lineAt(nt) - 1; redrawBefore(lineAt(nt)); audio.currentTime = nt;
       if (audio.paused) { audio.play().catch(function () {}); if (bgm()) bgm().play().catch(function () {}); }
     } else if (a === 'start') {
       playFrom(0);
@@ -204,7 +206,7 @@
     if (bg) { bg.volume = 0.04; if (bg.paused) bg.play().catch(function () {}); }
     try { isPlaying = true; } catch (e) {}
     var pi = document.getElementById('playIcon'); if (pi) pi.textContent = '⏸';
-    clearInk(i); cur = -1;
+    clearInk(i); cur = -1; lastLine = i - 1;
     redrawBefore(i);
     audio.currentTime = Math.max(0, times[i][0] - 0.1);
     audio.play().catch(function () {});
