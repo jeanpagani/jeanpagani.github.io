@@ -89,7 +89,7 @@
     koliadki:  { items: ['etoileBaton', 'lanterne', 'moufleR', 'accordeon', 'chapka', 'moufleB'], n: 8, size: [28, 40], dur: [16, 24], sway: 40, spin: 140 },
     noel:      { items: ['renne', 'kdo1', 'traineau', 'kdo2', 'renne', 'kdo3'], n: 8, size: [30, 46], dur: [15, 22], sway: 45, spin: 50 },
     femme:     { items: ['mimosa', 'tulipe1', 'huit', 'tulipe2', 'perceneige', 'tulipe3', 'mimosa'], n: 9, size: [22, 36], dur: [12, 19], sway: 50, spin: 220 },
-    valentin:  { items: ['eiffel', 'coeur', 'coupes', 'champagne', 'arc', 'coeur', 'eiffel', 'coupes'], n: 9, size: [24, 38], dur: [14, 21], sway: 40, spin: 70 },
+    valentin:  { items: ['eiffel', 'coupes', 'champagne', 'arc', 'eiffel', 'coupes'], n: 7, size: [24, 38], dur: [14, 21], sway: 40, spin: 70 },
     victoire:  { items: ['oeillet', 'oeillet', 'ruban', 'etoileOr'], n: 10, size: [16, 28], dur: [20, 30], sway: 35, spin: 160 }
   }[type];
   if (!CONF) return;
