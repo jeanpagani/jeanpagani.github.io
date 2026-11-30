@@ -39,7 +39,7 @@ body { min-height:100vh; background:linear-gradient(160deg,#020818 0%,#0a1535 50
 .audio-label { font-size:14px; color:#7ab4ff; letter-spacing:1px; }
 .divider { display:flex; align-items:center; gap:12px; width:100%; animation:fadeUp 1.4s ease forwards 1.1s; opacity:0; }
 .divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(100,160,255,0.5),transparent); }
-.poem-fr { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(17px,4.5vw,22px); line-height:1.95; text-align:center; color:#e8f0ff; animation:fadeUp 1.6s ease forwards 1.4s; opacity:0; }
+.poem-fr { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(19px,5.3vw,24px); line-height:1.95; text-align:center; color:#e8f0ff; animation:fadeUp 1.6s ease forwards 1.4s; opacity:0; }
 .poem-ru { font-family:'Cormorant Garamond',serif; font-size:clamp(16px,4.5vw,21px); line-height:1.95; text-align:center; color:rgba(240,220,230,0.88); animation:fadeUp 1.6s ease forwards 1.2s; opacity:0; }
 .signature { display:flex; flex-direction:column; align-items:flex-end; gap:4px; animation:fadeUp 1.4s ease forwards 1.6s; opacity:0; width:100%; }
 .sig-name { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:#7ab4ff; letter-spacing:1px; }
@@ -91,7 +91,7 @@ audio { display:none; }
     С Новым годом от всего сердца!
   </div>
   <div class="divider"><div class="divider-line"></div><div style="color:#7ab4ff;font-size:16px;">❄️</div><div class="divider-line"></div></div>
-  <div class="poem-fr">
+  <div class="poem-fr" data-sync="0.97-3.25;4.28-7.13;8.53-11.07;12.21-14.56;17.18-20.57;21.10-22.93;24.24-26.39;27.77-31.33">
     Que cette nouvelle année soit lumière,<br>
     Pleine de rêves que l'on ose saisir,<br>
     Que chaque mois soit une belle prière<br>
@@ -178,5 +178,6 @@ audio.onended = function() {
   }, 3000);
 };
 </script>
+<script src="lecture-suivie.js?v=2"></script>
 </body>
 </html>
