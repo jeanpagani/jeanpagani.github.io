@@ -93,7 +93,7 @@
   var band = document.createElement('div');
   band.className = 'ls-band';
   band.innerHTML = '<div class="ls-bfr"><span class="ls-bq">' + QUILL + '</span><span class="ls-bt"></span></div><div class="ls-bru"></div><div class="ls-bar"><i></i></div>';
-  document.body.appendChild(band);
+  band.style.display = 'none'; // bandeau remplacé par l'interligne russe
   var bt = band.querySelector('.ls-bt'), bru = band.querySelector('.ls-bru'), bar = band.querySelector('.ls-bar i');
   function clean(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
 
