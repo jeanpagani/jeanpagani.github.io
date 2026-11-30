@@ -153,7 +153,7 @@
   }
   var ctl = document.createElement('div');
   ctl.className = 'ls-ctl';
-  ctl.innerHTML = '<button type="button" data-a="back"><b>⏪</b>5 сек</button><button type="button" class="main" data-a="pause"><b>⏸</b>Пауза</button><button type="button" data-a="line"><b>🔁</b>Строка</button>';
+  ctl.innerHTML = '<button type="button" data-a="back"><b>⏪</b>5 сек</button><button type="button" class="main" data-a="pause"><b>⏸</b>Пауза</button>';
   document.body.appendChild(ctl);
   var pBtn = ctl.querySelector('[data-a=pause]');
   function bgm() { return document.getElementById('bgMusic'); }
