@@ -59,8 +59,8 @@
     '.ls-play .ls-l.done,.ls-play-ru .ls-r.done{opacity:.75}' +
     '.ls-play-ru .ls-r.on{opacity:1;color:#fff;text-shadow:0 0 12px rgba(200,225,255,.7)}' +
     '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0}' +
-    '.ls-q{position:absolute;width:66px;height:22px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
-    '.ls-play .ls-q{opacity:.9}.ls-q svg,.ls-bq svg{display:block}' +
+    '.ls-q{position:absolute;width:46px;height:20px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
+    '.ls-play .ls-q{opacity:1}.ls-star{transform-origin:9px 8.5px;animation:lsTw 1.4s ease-in-out infinite}@keyframes lsTw{50%{transform:scale(1.25) rotate(18deg)}}.ls-q svg,.ls-bq svg{display:block}' +
     '.ls-ctl{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:5px;border-radius:30px;background:rgba(8,12,24,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(216,184,112,.3);opacity:.85;transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s .45s,opacity .3s}' +
     '.ls-ctl.show{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s,opacity .3s}.ls-ctl:active{opacity:1}' +
     '.ls-ctl button{width:42px;height:42px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(216,184,112,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -79,8 +79,8 @@
   document.head.appendChild(st);
 
   var QUILL = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
-  var QH = '<svg viewBox="0 0 90 30"><defs><linearGradient id="lsqv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".6" stop-color="#fbe8b8"/><stop offset="1" stop-color="#e8c27a"/></linearGradient><linearGradient id="lsqn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d9a640"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient></defs> <path d="M70 9C58 1 36-1 18 4 10 6 5 9 2 13c6-2 12-2 17-1-5 2-9 4-12 7 7-2 14-2 20-1-5 2-8 4-10 7 10-3 22-4 33-6 9-1 16-4 20-7z" fill="url(#lsqv)" stroke="#c9a15a" stroke-width=".6"/> <path d="M3 26C20 20 46 13 72 8" stroke="#b98a3e" stroke-width="1.1" fill="none" stroke-linecap="round"/> <g stroke="#d9b66e" stroke-width=".5" fill="none" opacity=".8"><path d="M30 18l-6-9M38 16l-5-11M46 14l-4-11M54 12l-3-10M62 10l-2-7M22 20l-6-6M38 16l-6 6M48 14l-5 5M58 12l-4 4"/></g> <path d="M72 8l6-3 11-2-9 6-6 3z" fill="url(#lsqn)" stroke="#7a5418" stroke-width=".6" stroke-linejoin="round"/> <path d="M81 5l-5 3" stroke="#5a3d10" stroke-width=".6"/><circle cx="78.5" cy="6.6" r=".9" fill="#5a3d10"/></svg>';
-  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QH; q.style.display = 'none'; box.appendChild(q); // plume retirée : seul le trait doré reste
+  var QH = '<svg viewBox="0 0 46 20" width="100%" height="100%"><defs><linearGradient id="lsw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8d8"/><stop offset=".5" stop-color="#f5cf5e"/><stop offset="1" stop-color="#c08a28"/></linearGradient></defs><path d="M14 11.5L44 17" stroke="#7a4f22" stroke-width="2.6" stroke-linecap="round"/><path d="M14 10.8L44 16.3" stroke="#c99760" stroke-width="1" stroke-linecap="round"/><circle cx="43.2" cy="16.8" r="1.6" fill="#f0c75e"/><g class="ls-star"><path d="M9 1.5l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L9 12.4l-4.4 2.5 1.1-4.9L1.9 6.6l5-.5z" fill="url(#lsw)" stroke="#a5761f" stroke-width=".6" stroke-linejoin="round"/></g></svg>';
+  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QH; box.appendChild(q); // petite baguette étoilée qui trace le trait doré
 
   // Petite aide au-dessus du poème français
   var hint = document.createElement('div');
@@ -144,7 +144,7 @@
         if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[idx * 4 + j] = ink; }
         ink.style.left = rs[j].l + 'px'; ink.style.top = (rs[j].b - 3) + 'px';
         ink.style.width = Math.max(0, Math.min(w, d)) + 'px';
-        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 65) + 'px'; q.style.top = (rs[j].b - 3) + 'px'; d = -1; }
+        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 9) + 'px'; q.style.top = (rs[j].b - 11) + 'px'; d = -1; }
         else if (d > w) d -= w;
       }
     }
