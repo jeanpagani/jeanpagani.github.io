@@ -59,13 +59,12 @@
     '.ls-play .ls-l.done,.ls-play-ru .ls-r.done{opacity:.75}' +
     '.ls-play-ru .ls-r.on{opacity:1;color:#fff;text-shadow:0 0 12px rgba(200,225,255,.7)}' +
     '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0}' +
-    '.ls-q{position:absolute;width:54px;height:20px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
+    '.ls-q{position:absolute;width:66px;height:22px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
     '.ls-play .ls-q{opacity:.9}.ls-q svg,.ls-bq svg{display:block}' +
-    '.ls-ctl{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:7px;border-radius:40px;background:rgba(8,12,24,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(216,184,112,.55);box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translate(-50%,160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s .45s}' +
-    '.ls-ctl.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s}' +
-    '.ls-ctl button{border:0;border-radius:22px;padding:7px 10px 6px;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px/1 system-ui,-apple-system,sans-serif;color:#f0d898;background:rgba(216,184,112,.12);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
-    '.ls-ctl button b{font-size:17px;line-height:1;font-weight:400}' +
-    '.ls-ctl button.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;min-width:76px}' +
+    '.ls-ctl{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:5px;border-radius:30px;background:rgba(8,12,24,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(216,184,112,.3);opacity:.85;transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s .45s,opacity .3s}' +
+    '.ls-ctl.show{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s,opacity .3s}.ls-ctl:active{opacity:1}' +
+    '.ls-ctl button{width:42px;height:42px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(216,184,112,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.ls-ctl button svg{width:22px;height:22px;display:block}' +
     '.ls-fold{overflow:hidden;transition:max-height .7s ease;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
     '.ls-fold.open{-webkit-mask-image:none;mask-image:none}' +
     '.ls-more{display:block;margin:6px auto 4px;border:1px solid rgba(216,184,112,.6);background:rgba(216,184,112,.12);color:#f0d898;border-radius:30px;padding:10px 20px;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -80,7 +79,7 @@
   document.head.appendChild(st);
 
   var QUILL = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
-  var QH = '<svg viewBox="0 0 64 24" width="100%" height="100%"><defs><linearGradient id="lsh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M54 6C40 5 18 9 2 21c12-2 22-3 30-4-6 3-11 5-16 7 14-1 28-7 38-13z" fill="url(#lsh)" stroke="#8a6424" stroke-width=".8"/><path d="M55 7C40 10 20 15 5 20" stroke="#8a6424" stroke-width="1" fill="none"/><path d="M54 6L63 2l-1 3-7 6z" fill="#3a2a12"/></svg>';
+  var QH = '<svg viewBox="0 0 90 30"><defs><linearGradient id="lsqv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".6" stop-color="#fbe8b8"/><stop offset="1" stop-color="#e8c27a"/></linearGradient><linearGradient id="lsqn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d9a640"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient></defs> <path d="M70 9C58 1 36-1 18 4 10 6 5 9 2 13c6-2 12-2 17-1-5 2-9 4-12 7 7-2 14-2 20-1-5 2-8 4-10 7 10-3 22-4 33-6 9-1 16-4 20-7z" fill="url(#lsqv)" stroke="#c9a15a" stroke-width=".6"/> <path d="M3 26C20 20 46 13 72 8" stroke="#b98a3e" stroke-width="1.1" fill="none" stroke-linecap="round"/> <g stroke="#d9b66e" stroke-width=".5" fill="none" opacity=".8"><path d="M30 18l-6-9M38 16l-5-11M46 14l-4-11M54 12l-3-10M62 10l-2-7M22 20l-6-6M38 16l-6 6M48 14l-5 5M58 12l-4 4"/></g> <path d="M72 8l6-3 11-2-9 6-6 3z" fill="url(#lsqn)" stroke="#7a5418" stroke-width=".6" stroke-linejoin="round"/> <path d="M81 5l-5 3" stroke="#5a3d10" stroke-width=".6"/><circle cx="78.5" cy="6.6" r=".9" fill="#5a3d10"/></svg>';
   var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QH; box.appendChild(q);
 
   // Petite aide au-dessus du poème français
@@ -145,7 +144,7 @@
         if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[idx * 4 + j] = ink; }
         ink.style.left = rs[j].l + 'px'; ink.style.top = (rs[j].b - 3) + 'px';
         ink.style.width = Math.max(0, Math.min(w, d)) + 'px';
-        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 53) + 'px'; q.style.top = (rs[j].b - 4) + 'px'; d = -1; }
+        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 65) + 'px'; q.style.top = (rs[j].b - 3) + 'px'; d = -1; }
         else if (d > w) d -= w;
       }
     }
@@ -153,7 +152,8 @@
   }
   var ctl = document.createElement('div');
   ctl.className = 'ls-ctl';
-  ctl.innerHTML = '<button type="button" data-a="back"><b>⏪</b>5 сек</button><button type="button" class="main" data-a="pause"><b>⏸</b>Пауза</button>';
+  var IC_P = '<svg viewBox="0 0 24 24" fill="#f0d898"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg>', IC_PL = '<svg viewBox="0 0 24 24" fill="#f0d898"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  ctl.innerHTML = '<button type="button" data-a="back" aria-label="Назад 5 секунд"><svg viewBox="0 0 24 24" fill="none" stroke="#f0d898" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><text x="12.2" y="15.6" font-size="8.5" font-family="system-ui,sans-serif" font-weight="700" fill="#f0d898" stroke="none" text-anchor="middle">5</text></svg></button><button type="button" data-a="pause" aria-label="Пауза">' + IC_P + '</button>';
   document.body.appendChild(ctl);
   var pBtn = ctl.querySelector('[data-a=pause]');
   function bgm() { return document.getElementById('bgMusic'); }
@@ -173,8 +173,8 @@
   });
   function lineAt(tm) { var k = 0; for (var i = 0; i < times.length; i++) if (tm >= times[i][0] - 0.15) k = i; return k; }
   var lastLine = -1;
-  audio.addEventListener('play', function () { pBtn.innerHTML = '<b>⏸</b>Пауза'; });
-  audio.addEventListener('pause', function () { if (audio.currentTime > 0) pBtn.innerHTML = '<b>▶</b>Дальше'; });
+  audio.addEventListener('play', function () { pBtn.innerHTML = IC_P; pBtn.setAttribute('aria-label', 'Пауза'); });
+  audio.addEventListener('pause', function () { if (audio.currentTime > 0) { pBtn.innerHTML = IC_PL; pBtn.setAttribute('aria-label', 'Дальше'); } });
   function start() {
     box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); ctl.classList.add('show');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);

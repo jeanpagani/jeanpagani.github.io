@@ -55,6 +55,9 @@
         '<path d="M9 16h6l-1 4h-4z" fill="#4f7d34"/>' + p +
         '<circle cx="12" cy="10" r="3" fill="#8e0014"/></svg>';
     },
+    etoileBaton: function () { return '<svg viewBox="0 0 30 60" width="100%" height="100%"><defs><linearGradient id="sgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f2c84b"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs> <rect x="13.6" y="22" width="2.8" height="37" rx="1.4" fill="#8a5a2b"/><rect x="13.6" y="22" width="1.1" height="37" fill="#b27a42"/> <path d="M15 26c-3 4-7 6-9 12M15 26c3 4 7 6 9 12" stroke="#d63a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/> <path d="M15 1l3.2 6.6 7.3-1.9-3.6 6.5 6.6 3.6-7.4 1.4 1.6 7.3L15 19.8l-5.7 4.7 1.6-7.3-7.4-1.4 6.6-3.6-3.6-6.5 7.3 1.9z" fill="url(#sgv)" stroke="#a5761f" stroke-width=".8" stroke-linejoin="round"/> <circle cx="15" cy="13.5" r="3.4" fill="#d63a3a"/><circle cx="14" cy="12.5" r="1" fill="#ff9a8a"/></svg>'; },
+    accordeon: function () { return '<svg viewBox="0 0 48 30" width="100%" height="100%"><defs><linearGradient id="ag1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0473f"/><stop offset="1" stop-color="#8e1c1c"/></linearGradient></defs> <rect x="1" y="4" width="11" height="22" rx="2.5" fill="url(#ag1v)" stroke="#f0c75e" stroke-width="1"/><rect x="36" y="4" width="11" height="22" rx="2.5" fill="url(#ag1v)" stroke="#f0c75e" stroke-width="1"/> <g fill="#f6e7c8" stroke="#3a2a12" stroke-width=".6"><path d="M12 5l3 3v14l-3 3zM15 8l3-3v20l-3-3zM18 5l3 3v14l-3 3zM21 8l3-3v20l-3-3zM24 5l3 3v14l-3 3zM27 8l3-3v20l-3-3zM30 5l3 3v14l-3 3zM33 8l3-3v20l-3-3z"/></g> <g fill="#fff4c2"><circle cx="4.5" cy="9" r="1.1"/><circle cx="8.5" cy="9" r="1.1"/><circle cx="4.5" cy="13" r="1.1"/><circle cx="8.5" cy="13" r="1.1"/><circle cx="4.5" cy="17" r="1.1"/><circle cx="8.5" cy="17" r="1.1"/><circle cx="41.5" cy="11" r="1.4"/><circle cx="41.5" cy="17" r="1.4"/></g> <path d="M6.5 22l1.5 1.5 1.5-1.5M40 22l1.5 1.5 1.5-1.5" stroke="#f0c75e" fill="none" stroke-width=".8"/></svg>'; },
+    chapka: function () { return '<svg viewBox="0 0 40 36" width="100%" height="100%"><defs><linearGradient id="hfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6a40"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient><linearGradient id="hcv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b07a"/><stop offset="1" stop-color="#a77a48"/></linearGradient></defs> <path d="M6 18c0-9 6-15 14-15s14 6 14 15z" fill="url(#hcv)"/> <path d="M20 3v15M13 5c1 4 1 9 0 13M27 5c-1 4-1 9 0 13" stroke="#8a5f33" stroke-width=".7" fill="none"/> <path d="M4 17c0-2 2-3 4-3h24c2 0 4 1 4 3v4c0 2-2 3-4 3H8c-2 0-4-1-4-3z" fill="url(#hfv)"/> <path d="M5 22c-2 3-2 8 0 11 2 1 4 0 5-2 1-3 0-7-1-9zM35 22c2 3 2 8 0 11-2 1-4 0-5-2-1-3 0-7 1-9z" fill="url(#hfv)"/> <g stroke="#b8865a" stroke-width=".7" stroke-linecap="round"><path d="M7 17l1 2M11 16l1 2M15 16l1 2M19 16l1 2M23 16l1 2M27 16l1 2M31 16l1 2M6 26l1 1M34 26l-1 1"/></g> <circle cx="20" cy="9" r="2.2" fill="#d63a3a" stroke="#f0c75e" stroke-width=".6"/></svg>'; },
     ruban: function () {
       return '<svg viewBox="0 0 12 40" width="100%" height="100%"><path d="M0 0h12v40l-6-5-6 5z" fill="#111"/>' +
         '<path d="M0 6h12v4H0zM0 15h12v4H0zM0 24h12v4H0z" fill="#ff8a00"/></svg>';
@@ -65,6 +68,7 @@
     bougies:   { items: ['bougie'], n: 12, size: [16, 26], dur: [16, 24], up: true, sway: 26, spin: 12 },
     mimosa:    { items: ['mimosa'], n: 18, size: [26, 42], dur: [10, 16], sway: 60, spin: 540 },
     defenseur: { items: ['etoileRouge', 'etoileOr', 'etoileOr', 'laurier'], n: 14, size: [12, 24], dur: [14, 22], sway: 45, spin: 360 },
+    koliadki:  { items: ['etoileBaton', 'accordeon', 'chapka'], n: 6, size: [28, 40], dur: [16, 24], sway: 40, spin: 140 },
     victoire:  { items: ['oeillet', 'oeillet', 'ruban', 'etoileOr'], n: 10, size: [16, 28], dur: [20, 30], sway: 35, spin: 160 }
   }[type];
   if (!CONF) return;
@@ -88,7 +92,7 @@
     for (var i = 0; i < CONF.n; i++) {
       var name = CONF.items[i % CONF.items.length];
       var w = rnd(CONF.size[0], CONF.size[1]);
-      var h = name === 'bougie' ? w * 2 : name === 'oeillet' ? w * 1.65 : name === 'ruban' ? w * 1.5 : name === 'etoileRouge' || name === 'etoileOr' ? w : w * 1.25;
+      var h = name === 'etoileBaton' ? w * 2 : name === 'accordeon' ? w * 0.62 : name === 'chapka' ? w * 0.9 : name === 'bougie' ? w * 2 : name === 'oeillet' ? w * 1.65 : name === 'ruban' ? w * 1.5 : name === 'etoileRouge' || name === 'etoileOr' ? w : w * 1.25;
       var el = document.createElement('div');
       el.className = 'dv-item';
       el.style.cssText = 'left:' + rnd(2, 94) + '%;top:' + (CONF.up ? H + 20 : -h - 20) + 'px;width:' + w + 'px;height:' + h + 'px';
