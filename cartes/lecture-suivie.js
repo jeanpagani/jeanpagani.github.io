@@ -149,7 +149,7 @@
   }
   var ctl = document.createElement('div');
   ctl.className = 'ls-ctl';
-  ctl.innerHTML = '<button type="button" data-a="back">⏪ 5 сек</button><button type="button" class="main" data-a="pause">⏸ Пауза</button>';
+  ctl.innerHTML = '<button type="button" data-a="back">⏪ 5 сек</button><button type="button" class="main" data-a="pause">⏸ Пауза</button><button type="button" data-a="line">🔁 Строка</button>';
   document.body.appendChild(ctl);
   var pBtn = ctl.querySelector('[data-a=pause]');
   function bgm() { return document.getElementById('bgMusic'); }
