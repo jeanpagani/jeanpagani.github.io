@@ -80,7 +80,8 @@
 
   var QUILL = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
   var QH = '<svg viewBox="0 0 46 20" width="100%" height="100%"><defs><linearGradient id="lsw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8d8"/><stop offset=".5" stop-color="#f5cf5e"/><stop offset="1" stop-color="#c08a28"/></linearGradient></defs><path d="M14 11.5L44 17" stroke="#7a4f22" stroke-width="2.6" stroke-linecap="round"/><path d="M14 10.8L44 16.3" stroke="#c99760" stroke-width="1" stroke-linecap="round"/><circle cx="43.2" cy="16.8" r="1.6" fill="#f0c75e"/><g class="ls-star"><path d="M9 1.5l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L9 12.4l-4.4 2.5 1.1-4.9L1.9 6.6l5-.5z" fill="url(#lsw)" stroke="#a5761f" stroke-width=".6" stroke-linejoin="round"/></g></svg>';
-  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QH; box.appendChild(q); // petite baguette étoilée qui trace le trait doré
+  var PT = window.LS_POINTER || null; // pointeur personnalisé : {svg, w, h, dx, dy}
+  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = PT ? PT.svg : QH; if (PT) { q.style.width = PT.w + 'px'; q.style.height = PT.h + 'px'; } box.appendChild(q); // petite baguette étoilée qui trace le trait doré
 
   // Petite aide au-dessus du poème français
   var hint = document.createElement('div');
@@ -144,7 +145,7 @@
         if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[idx * 4 + j] = ink; }
         ink.style.left = rs[j].l + 'px'; ink.style.top = (rs[j].b - 3) + 'px';
         ink.style.width = Math.max(0, Math.min(w, d)) + 'px';
-        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 9) + 'px'; q.style.top = (rs[j].b - 11) + 'px'; d = -1; }
+        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - (PT ? PT.dx : 9)) + 'px'; q.style.top = (rs[j].b - (PT ? PT.dy : 11)) + 'px'; d = -1; }
         else if (d > w) d -= w;
       }
     }
