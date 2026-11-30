@@ -49,7 +49,7 @@
   var st = document.createElement('style');
   st.textContent =
     '.poem-fr{position:relative}' +
-    '.ls-t{display:inline-block;font-size:.72em;line-height:1.35;margin:0 0 .55em;color:#c9d6e2;opacity:.8;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
+    '.ls-t{display:inline-block;font-size:.86em;line-height:1.35;margin:0 0 .6em;color:#d4dee8;opacity:.9;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
     '.ls-play .ls-t{opacity:.35}.ls-play .ls-t.done{opacity:.6}.ls-play .ls-t.on{opacity:1}' +
     '.ls-t .w{transition:color .35s,text-shadow .35s,opacity .35s}.ls-play .ls-t.on .w{opacity:.45}' +
     '.ls-play .ls-t.on .w.lit{opacity:1;color:#fff;text-shadow:0 0 10px rgba(200,225,255,.75)}' +
@@ -188,22 +188,11 @@
   audio.addEventListener('ended', function () { setTimeout(function () { if (audio.paused) reset(); }, 2500); });
   audio.addEventListener('seeked', function () { if (audio.currentTime === 0 && audio.paused) reset(); });
 
-  // Poème russe complet : replié (aperçu de 3 vers + « Читать полностью »)
+  // Le poème russe complet est masqué : la traduction est déjà en interligne sous chaque vers
   if (ruBox && tLines.length) {
-    ruBox.classList.add('ls-fold');
-    var more = document.createElement('button');
-    more.type = 'button'; more.className = 'ls-more'; more.textContent = '📖 Читать полностью ▾';
-    ruBox.parentNode.insertBefore(more, ruBox.nextSibling);
-    var foldH = function () {
-      var top = ruBox.getBoundingClientRect().top, l = ruLines[Math.min(2, ruLines.length - 1)];
-      return l ? Math.ceil(l.getBoundingClientRect().bottom - top + 6) : 120;
-    };
-    var setFold = function () { if (!ruBox.classList.contains('open')) ruBox.style.maxHeight = foldH() + 'px'; };
-    setFold(); addEventListener('load', setFold); if (document.fonts) document.fonts.ready.then(setFold);
-    more.addEventListener('click', function () {
-      if (ruBox.classList.toggle('open')) { ruBox.style.maxHeight = ruBox.scrollHeight + 'px'; more.textContent = 'Свернуть ▴'; }
-      else { ruBox.style.maxHeight = foldH() + 'px'; more.textContent = '📖 Читать полностью ▾'; }
-    });
+    ruBox.style.display = 'none';
+    var prev = ruBox.previousElementSibling, next = ruBox.nextElementSibling;
+    if (next && /divider/.test(next.className) && prev && /divider/.test(prev.className)) next.style.display = 'none';
   }
 
   // Toucher un vers : réécouter depuis ce vers
