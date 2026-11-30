@@ -61,10 +61,14 @@
     '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0}' +
     '.ls-q{position:absolute;width:54px;height:20px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
     '.ls-play .ls-q{opacity:.9}.ls-q svg,.ls-bq svg{display:block}' +
-    '.ls-ctl{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:7px;border-radius:40px;background:rgba(8,12,24,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(216,184,112,.55);box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.3,.9,.3,1)}' +
-    '.ls-ctl.show{transform:translate(-50%,0)}' +
-    '.ls-ctl button{border:0;border-radius:30px;padding:10px 14px;font:600 14px/1 system-ui,-apple-system,sans-serif;color:#f0d898;background:rgba(216,184,112,.12);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
-    '.ls-ctl button.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;min-width:118px}' +
+    '.ls-ctl{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:7px;border-radius:40px;background:rgba(8,12,24,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(216,184,112,.55);box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translate(-50%,160%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s .45s}' +
+    '.ls-ctl.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,.9,.3,1),visibility 0s}' +
+    '.ls-ctl button{border:0;border-radius:22px;padding:7px 10px 6px;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px/1 system-ui,-apple-system,sans-serif;color:#f0d898;background:rgba(216,184,112,.12);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+    '.ls-ctl button b{font-size:17px;line-height:1;font-weight:400}' +
+    '.ls-ctl button.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;min-width:76px}' +
+    '.ls-fold{overflow:hidden;transition:max-height .7s ease;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}' +
+    '.ls-fold.open{-webkit-mask-image:none;mask-image:none}' +
+    '.ls-more{display:block;margin:6px auto 4px;border:1px solid rgba(216,184,112,.6);background:rgba(216,184,112,.12);color:#f0d898;border-radius:30px;padding:10px 20px;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ls-hint{text-align:center;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:rgba(240,216,152,.8);margin:4px 0 10px;letter-spacing:.3px}' +
     '.ls-band{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,12,24,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(216,184,112,.55);box-shadow:0 -10px 30px rgba(0,0,0,.45);text-align:center;transform:translateY(110%);transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}' +
     '.ls-band.show{transform:none}' +
@@ -149,7 +153,7 @@
   }
   var ctl = document.createElement('div');
   ctl.className = 'ls-ctl';
-  ctl.innerHTML = '<button type="button" data-a="back">⏪ 5 сек</button><button type="button" class="main" data-a="pause">⏸ Пауза</button><button type="button" data-a="line">🔁 Строка</button>';
+  ctl.innerHTML = '<button type="button" data-a="start"><b>⏮</b>С начала</button><button type="button" data-a="back"><b>⏪</b>5 сек</button><button type="button" class="main" data-a="pause"><b>⏸</b>Пауза</button><button type="button" data-a="line"><b>🔁</b>Строка</button>';
   document.body.appendChild(ctl);
   var pBtn = ctl.querySelector('[data-a=pause]');
   function bgm() { return document.getElementById('bgMusic'); }
@@ -161,14 +165,16 @@
     } else if (a === 'back') {
       var nt = Math.max(0.01, audio.currentTime - 5); clearInk(0); cur = -1; redrawBefore(lineAt(nt)); audio.currentTime = nt;
       if (audio.paused) { audio.play().catch(function () {}); if (bgm()) bgm().play().catch(function () {}); }
+    } else if (a === 'start') {
+      playFrom(0);
     } else if (a === 'line') {
       var i = cur >= 0 ? cur : lastLine; if (i < 0) i = 0; playFrom(i);
     }
   });
   function lineAt(tm) { var k = 0; for (var i = 0; i < times.length; i++) if (tm >= times[i][0] - 0.15) k = i; return k; }
   var lastLine = -1;
-  audio.addEventListener('play', function () { pBtn.textContent = '⏸ Пауза'; });
-  audio.addEventListener('pause', function () { if (audio.currentTime > 0) pBtn.textContent = '▶ Дальше'; });
+  audio.addEventListener('play', function () { pBtn.innerHTML = '<b>⏸</b>Пауза'; });
+  audio.addEventListener('pause', function () { if (audio.currentTime > 0) pBtn.innerHTML = '<b>▶</b>Дальше'; });
   function start() {
     box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); ctl.classList.add('show');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
@@ -181,6 +187,24 @@
   audio.addEventListener('pause', function () { if (audio.currentTime === 0) reset(); });
   audio.addEventListener('ended', function () { setTimeout(function () { if (audio.paused) reset(); }, 2500); });
   audio.addEventListener('seeked', function () { if (audio.currentTime === 0 && audio.paused) reset(); });
+
+  // Poème russe complet : replié (aperçu de 3 vers + « Читать полностью »)
+  if (ruBox && tLines.length) {
+    ruBox.classList.add('ls-fold');
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'ls-more'; more.textContent = '📖 Читать полностью ▾';
+    ruBox.parentNode.insertBefore(more, ruBox.nextSibling);
+    var foldH = function () {
+      var top = ruBox.getBoundingClientRect().top, l = ruLines[Math.min(2, ruLines.length - 1)];
+      return l ? Math.ceil(l.getBoundingClientRect().bottom - top + 6) : 120;
+    };
+    var setFold = function () { if (!ruBox.classList.contains('open')) ruBox.style.maxHeight = foldH() + 'px'; };
+    setFold(); addEventListener('load', setFold); if (document.fonts) document.fonts.ready.then(setFold);
+    more.addEventListener('click', function () {
+      if (ruBox.classList.toggle('open')) { ruBox.style.maxHeight = ruBox.scrollHeight + 'px'; more.textContent = 'Свернуть ▴'; }
+      else { ruBox.style.maxHeight = foldH() + 'px'; more.textContent = '📖 Читать полностью ▾'; }
+    });
+  }
 
   // Toucher un vers : réécouter depuis ce vers
   function playFrom(i) {
