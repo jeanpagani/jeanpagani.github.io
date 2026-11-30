@@ -1,44 +1,76 @@
-/* Lecture suivie : le vers lu s'illumine et une plume dorée glisse dessous.
+/* Lecture suivie :
+   - le vers français lu s'illumine (doré) et une plume dorée glisse dessous ;
+   - le vers russe correspondant s'illumine aussi (argenté) ;
+   - un bandeau en bas de l'écran montre les deux vers ensemble ;
+   - toucher un vers (français ou russe) le fait réécouter.
    Usage : <div class="poem-fr" data-sync="debut-fin;debut-fin;...">  (secondes, un couple par vers)
            <script src="lecture-suivie.js"></script>  (après #poemAudio) */
 (function () {
   var box = document.querySelector('.poem-fr[data-sync]');
+  var ruBox = document.querySelector('.poem-ru');
   var audio = document.getElementById('poemAudio');
   if (!box || !audio) return;
   var times = box.dataset.sync.split(';').map(function (p) { return p.split('-').map(parseFloat); });
 
-  // Découpe le poème en vers (séparés par <br>)
-  var parts = box.innerHTML.split(/<br\s*\/?>/i), html = '', n = 0;
-  parts.forEach(function (p, i) {
-    var txt = p.trim();
-    if (txt) { html += '<span class="ls-l" data-i="' + n + '">' + txt + '</span>'; n++; }
-    if (i < parts.length - 1) html += '<br>';
-  });
-  box.innerHTML = html;
-  var lines = box.querySelectorAll('.ls-l');
+  function split(el, cls) {
+    var parts = el.innerHTML.split(/<br\s*\/?>/i), html = '', n = 0;
+    parts.forEach(function (p, i) {
+      var txt = p.trim();
+      if (txt) { html += '<span class="' + cls + '" data-i="' + n + '">' + txt + '</span>'; n++; }
+      if (i < parts.length - 1) html += '<br>';
+    });
+    el.innerHTML = html;
+    return el.querySelectorAll('.' + cls);
+  }
+  var lines = split(box, 'ls-l');
+  var ruLines = ruBox ? split(ruBox, 'ls-r') : [];
+  function ruOf(i) {
+    if (!ruLines.length) return null;
+    if (ruLines.length === lines.length) return ruLines[i];
+    return ruLines[Math.min(ruLines.length - 1, Math.round(i * ruLines.length / lines.length))];
+  }
 
   var st = document.createElement('style');
   st.textContent =
     '.poem-fr{position:relative}' +
-    '.ls-l{transition:color .5s,opacity .5s,text-shadow .5s;border-radius:6px}' +
-    '.ls-play .ls-l{opacity:.45}' +
+    '.ls-l,.ls-r{transition:color .5s,opacity .5s,text-shadow .5s;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.ls-play .ls-l,.ls-play-ru .ls-r{opacity:.45}' +
     '.ls-play .ls-l.on{opacity:1;color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}' +
-    '.ls-play .ls-l.done{opacity:.75}' +
-    '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0;transition:opacity .6s}' +
+    '.ls-play .ls-l.done,.ls-play-ru .ls-r.done{opacity:.75}' +
+    '.ls-play-ru .ls-r.on{opacity:1;color:#fff;text-shadow:0 0 12px rgba(200,225,255,.7)}' +
+    '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0}' +
     '.ls-q{position:absolute;width:38px;height:38px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 6px rgba(255,210,120,.9));z-index:3}' +
-    '.ls-play .ls-q{opacity:1}.ls-q svg{display:block}';
+    '.ls-play .ls-q{opacity:1}.ls-q svg,.ls-bq svg{display:block}' +
+    '.ls-hint{text-align:center;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:rgba(240,216,152,.8);margin:4px 0 10px;letter-spacing:.3px}' +
+    '.ls-band{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,12,24,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(216,184,112,.55);box-shadow:0 -10px 30px rgba(0,0,0,.45);text-align:center;transform:translateY(110%);transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}' +
+    '.ls-band.show{transform:none}' +
+    '.ls-bfr{display:flex;align-items:flex-end;justify-content:center;gap:6px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:21px;line-height:1.25;color:#fff0b8;text-shadow:0 0 10px rgba(255,210,120,.45);transition:opacity .3s}' +
+    '.ls-bq{width:26px;height:26px;flex:none;margin-bottom:2px}' +
+    '.ls-bru{margin-top:5px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:17px;line-height:1.3;color:#e6edf5;opacity:.92;transition:opacity .3s}' +
+    '.ls-bar{height:2px;margin:9px auto 0;max-width:260px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}' +
+    '.ls-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a45,#fff0b8)}';
   document.head.appendChild(st);
 
-  var q = document.createElement('div');
-  q.className = 'ls-q';
-  q.innerHTML = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
-  box.appendChild(q);
-  var inks = [];
+  var QUILL = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
+  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QUILL; box.appendChild(q);
 
-  var cur = -1, raf = 0;
+  // Petite aide au-dessus du poème français
+  var hint = document.createElement('div');
+  hint.className = 'ls-hint';
+  hint.textContent = '👆 Нажмите на строку — и послушайте её · Touchez un vers pour l’écouter';
+  box.parentNode.insertBefore(hint, box);
+
+  // Bandeau de sous-titres
+  var band = document.createElement('div');
+  band.className = 'ls-band';
+  band.innerHTML = '<div class="ls-bfr"><span class="ls-bq">' + QUILL + '</span><span class="ls-bt"></span></div><div class="ls-bru"></div><div class="ls-bar"><i></i></div>';
+  document.body.appendChild(band);
+  var bt = band.querySelector('.ls-bt'), bru = band.querySelector('.ls-bru'), bar = band.querySelector('.ls-bar i');
+  function clean(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+  var inks = [], cur = -1, raf = 0;
   function rectsOf(el) {
-    var b = box.getBoundingClientRect();
-    var out = [];
+    var b = box.getBoundingClientRect(), out = [];
     Array.prototype.forEach.call(el.getClientRects(), function (r) {
       if (r.width < 1) return;
       var o = { l: r.left - b.left, r: r.right - b.left, b: r.bottom - b.top };
@@ -47,24 +79,33 @@
     });
     return out.sort(function (x, y) { return x.b - y.b; });
   }
+  function clearInk(from) { for (var k = from * 4; k < inks.length; k++) if (inks[k]) { inks[k].remove(); inks[k] = null; } }
+  function setStates(idx) {
+    lines.forEach(function (l, i) {
+      l.classList.toggle('on', i === idx); l.classList.toggle('done', idx >= 0 && i < idx);
+      var r = ruOf(i);
+      if (r) { r.classList.toggle('on', i === idx); r.classList.toggle('done', idx >= 0 && i < idx); }
+    });
+  }
+  function show(idx) {
+    if (idx < 0) return;
+    bt.parentNode.style.opacity = 0; bru.style.opacity = 0;
+    setTimeout(function () { bt.textContent = clean(lines[idx]); bru.textContent = clean(ruOf(idx)); bt.parentNode.style.opacity = 1; bru.style.opacity = .92; }, 150);
+    var r = lines[idx].getBoundingClientRect(), bandH = band.offsetHeight || 120;
+    if (r.top < innerHeight * 0.2 || r.bottom > innerHeight - bandH - 40) {
+      scrollTo({ top: scrollY + r.top - (innerHeight - bandH) / 2 + r.height / 2, behavior: 'smooth' });
+    }
+  }
   function frame() {
     var t = audio.currentTime, idx = -1;
     for (var i = 0; i < times.length; i++) if (t >= times[i][0] - 0.15 && t <= times[i][1] + 0.35) { idx = i; break; }
-    if (idx !== cur) {
-      if (cur >= 0 && lines[cur]) lines[cur].classList.replace('on', 'done');
-      cur = idx;
-      if (idx >= 0 && lines[idx]) {
-        lines[idx].classList.add('on');
-        var r = lines[idx].getBoundingClientRect();
-        if (r.top < innerHeight * 0.3 || r.bottom > innerHeight * 0.75) lines[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-    if (idx >= 0 && lines[idx]) {
+    if (idx !== cur) { cur = idx; setStates(idx); show(idx); }
+    if (idx >= 0) {
       var a = times[idx], k = Math.max(0, Math.min(1, (t - a[0]) / (a[1] - a[0])));
+      bar.style.width = (k * 100) + '%';
       var rs = rectsOf(lines[idx]), tot = rs.reduce(function (s, r) { return s + r.r - r.l; }, 0), d = k * tot;
       for (var j = 0; j < rs.length; j++) {
-        var w = rs[j].r - rs[j].l;
-        var ink = inks[idx * 4 + j];
+        var w = rs[j].r - rs[j].l, ink = inks[idx * 4 + j];
         if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[idx * 4 + j] = ink; }
         ink.style.left = rs[j].l + 'px'; ink.style.top = (rs[j].b - 3) + 'px';
         ink.style.width = Math.max(0, Math.min(w, d)) + 'px';
@@ -74,13 +115,45 @@
     }
     if (!audio.paused) raf = requestAnimationFrame(frame);
   }
-  function reset() {
-    box.classList.remove('ls-play'); cur = -1;
-    lines.forEach(function (l) { l.classList.remove('on', 'done'); });
-    inks.forEach(function (i) { if (i) i.remove(); }); inks = [];
+  function start() {
+    box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); band.classList.add('show');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   }
-  audio.addEventListener('play', function () { box.classList.add('ls-play'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); });
+  function reset() {
+    box.classList.remove('ls-play'); if (ruBox) ruBox.classList.remove('ls-play-ru'); band.classList.remove('show');
+    cur = -1; setStates(-1); clearInk(0); inks = [];
+  }
+  audio.addEventListener('play', start);
   audio.addEventListener('pause', function () { if (audio.currentTime === 0) reset(); });
-  audio.addEventListener('ended', function () { setTimeout(reset, 2500); });
-  audio.addEventListener('seeked', function () { if (audio.currentTime === 0) reset(); });
+  audio.addEventListener('ended', function () { setTimeout(function () { if (audio.paused) reset(); }, 2500); });
+  audio.addEventListener('seeked', function () { if (audio.currentTime === 0 && audio.paused) reset(); });
+
+  // Toucher un vers : réécouter depuis ce vers
+  function playFrom(i) {
+    if (!times[i]) return;
+    try { clearTimeout(voiceTimer); clearTimeout(endTimer); clearInterval(fadeIv); } catch (e) {}
+    var bg = document.getElementById('bgMusic');
+    if (bg) { bg.volume = 0.04; if (bg.paused) bg.play().catch(function () {}); }
+    try { isPlaying = true; } catch (e) {}
+    var pi = document.getElementById('playIcon'); if (pi) pi.textContent = '⏸';
+    clearInk(i); cur = -1;
+    for (var k = 0; k < i; k++) {           // les vers d'avant restent soulignés
+      var rs = rectsOf(lines[k]);
+      rs.forEach(function (r, j) {
+        var ink = inks[k * 4 + j];
+        if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[k * 4 + j] = ink; }
+        ink.style.left = r.l + 'px'; ink.style.top = (r.b - 3) + 'px'; ink.style.width = (r.r - r.l) + 'px';
+      });
+    }
+    audio.currentTime = Math.max(0, times[i][0] - 0.1);
+    audio.play().catch(function () {});
+    start();
+  }
+  lines.forEach(function (l, i) { l.addEventListener('click', function () { playFrom(i); }); });
+  ruLines.forEach(function (r, ri) {
+    r.addEventListener('click', function () {
+      var i = ruLines.length === lines.length ? ri : Math.round(ri * lines.length / ruLines.length);
+      playFrom(Math.min(i, lines.length - 1));
+    });
+  });
 })();
