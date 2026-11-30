@@ -86,7 +86,7 @@
   var hint = document.createElement('div');
   hint.className = 'ls-hint';
   hint.textContent = '👆 Нажмите на строку — и послушайте её';
-  box.parentNode.insertBefore(hint, box);
+  // (aide retirée : le bouton « Слушать стихотворение » suffit)
 
   // Bandeau de sous-titres
   var band = document.createElement('div');
