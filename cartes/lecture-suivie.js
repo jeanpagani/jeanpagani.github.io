@@ -75,7 +75,7 @@
   // Petite aide au-dessus du poème français
   var hint = document.createElement('div');
   hint.className = 'ls-hint';
-  hint.textContent = '👆 Нажмите на строку — и послушайте её · Touchez un vers pour l’écouter';
+  hint.textContent = '👆 Нажмите на строку — и послушайте её';
   box.parentNode.insertBefore(hint, box);
 
   // Bandeau de sous-titres
