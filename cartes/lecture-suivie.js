@@ -31,7 +31,7 @@
       if (txt) {
         var ri = ruLines.length === nFr ? n : Math.min(ruLines.length - 1, Math.round(n * ruLines.length / nFr));
         var ru = ruLines[ri] ? ruLines[ri].textContent.replace(/\s+/g, ' ').trim() : '';
-        html += '<span class="ls-l" data-i="' + n + '">' + txt + '</span>' + (ru ? '<br><span class="ls-t" data-i="' + n + '">' + ru + '</span>' : '');
+        html += '<span class="ls-l" data-i="' + n + '">' + txt + '</span>' + (ru ? '<br><span class="ls-t" data-i="' + n + '">' + ru.split(' ').map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ') + '</span>' : '');
         n++;
       }
       if (i < parts.length - 1) html += '<br>';
@@ -50,7 +50,9 @@
   st.textContent =
     '.poem-fr{position:relative}' +
     '.ls-t{display:inline-block;font-size:.72em;line-height:1.35;margin:0 0 .55em;color:#c9d6e2;opacity:.8;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
-    '.ls-play .ls-t{opacity:.35}.ls-play .ls-t.done{opacity:.6}.ls-play .ls-t.on{opacity:1;color:#fff;text-shadow:0 0 10px rgba(200,225,255,.6)}' +
+    '.ls-play .ls-t{opacity:.35}.ls-play .ls-t.done{opacity:.6}.ls-play .ls-t.on{opacity:1}' +
+    '.ls-t .w{transition:color .35s,text-shadow .35s,opacity .35s}.ls-play .ls-t.on .w{opacity:.45}' +
+    '.ls-play .ls-t.on .w.lit{opacity:1;color:#fff;text-shadow:0 0 10px rgba(200,225,255,.75)}' +
     '.ls-l,.ls-r{transition:color .5s,opacity .5s,text-shadow .5s;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ls-play .ls-l,.ls-play-ru .ls-r{opacity:.45}' +
     '.ls-play .ls-l.on{opacity:1;color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}' +
@@ -122,6 +124,12 @@
     if (idx >= 0) {
       var a = times[idx], k = Math.max(0, Math.min(1, (t - a[0]) / (a[1] - a[0])));
       bar.style.width = (k * 100) + '%';
+      var tl = tLines[idx];
+      if (tl) {
+        var ws = tl.querySelectorAll('.w'), tot2 = 0, acc = 0;
+        ws.forEach(function (w) { tot2 += w.textContent.length + 1; });
+        ws.forEach(function (w) { acc += w.textContent.length + 1; w.classList.toggle('lit', acc - (w.textContent.length + 1) * 0.5 <= k * tot2 + 0.5); });
+      }
       var rs = rectsOf(lines[idx]), tot = rs.reduce(function (s, r) { return s + r.r - r.l; }, 0), d = k * tot;
       for (var j = 0; j < rs.length; j++) {
         var w = rs[j].r - rs[j].l, ink = inks[idx * 4 + j];
