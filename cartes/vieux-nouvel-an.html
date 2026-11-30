@@ -378,7 +378,7 @@ function fadeVol(from,to,ms,cb){
 }
 // Tant que poeme-vieux-nouvel-an.mp3 n'existe pas, le bouton joue seulement la musique.
 let noVoice=false;
-function setNoVoice(){ if(noVoice) return; noVoice=true; document.getElementById('audioLabel').textContent='🎵 Музыка — musique'; }
+function setNoVoice(){ if(noVoice) return; noVoice=true; const _l=document.getElementById('audioLabel'); _l.textContent='🎵 Музыка — musique'; if(_l.nextElementSibling) _l.nextElementSibling.textContent='Нажмите · Appuyez pour écouter'; }
 audio.addEventListener('error',setNoVoice);
 if(audio.error) setNoVoice();
 function toggleAudio(){

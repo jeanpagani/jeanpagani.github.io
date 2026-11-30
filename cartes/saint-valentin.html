@@ -226,7 +226,7 @@
 
 <div class="card">
 
-  <div class="ribbon"><span class="ribbon-ru">14 февраля</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Saint-Valentin</span></div>
+  <div class="ribbon"><span class="ribbon-ru">14 февраля</span><span class="hero-sub" style="display:block;margin:6px 0 2px;opacity:1;animation:none;">День влюблённых · Amour · Paris</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Saint-Valentin</span></div>
 
   <!-- Photo -->
   <div class="photo-wrap">
@@ -241,14 +241,13 @@
 
   <!-- Nom -->
   <div class="hero-name" id="clientName">Мои стихи · ваш подарок<br><span style="font-size:0.7em;letter-spacing:4px;-webkit-text-fill-color:#f4a0b4;color:#f4a0b4;font-style:normal;">— Louis Yvon —</span></div>
-  <div class="hero-sub">День влюблённых · Amour · Paris</div>
 
   <!-- Audio -->
   <div class="audio-btn" onclick="toggleAudio()">
     <div class="play-circle" id="playIcon">▶</div>
     <div>
-      <div class="audio-label" id="audioLabel">🎙️ Голос живой — voix du poète</div>
-      <div style="font-size:10px;color:#8a5a66;margin-top:2px;">Нажмите · Appuyez pour écouter</div>
+      <div class="audio-label" id="audioLabel">🎙️ Слушать стихотворение</div>
+      <div style="font-size:11.5px;color:rgba(255,244,225,.78);margin-top:3px;letter-spacing:.2px;">Читает Луи Ивон</div>
     </div>
   </div>
   <audio id="poemAudio" src="poeme-saint-valentin.mp3"></audio>
@@ -379,7 +378,7 @@ function fadeVol(from,to,ms,cb){
 }
 // Tant que poeme-saint-valentin.mp3 n'existe pas, le bouton joue seulement la musique.
 let noVoice=false;
-function setNoVoice(){ if(noVoice) return; noVoice=true; document.getElementById('audioLabel').textContent='🎵 Музыка — musique'; }
+function setNoVoice(){ if(noVoice) return; noVoice=true; const _l=document.getElementById('audioLabel'); _l.textContent='🎵 Музыка — musique'; if(_l.nextElementSibling) _l.nextElementSibling.textContent='Нажмите · Appuyez pour écouter'; }
 audio.addEventListener('error',setNoVoice);
 if(audio.error) setNoVoice();
 function toggleAudio(){

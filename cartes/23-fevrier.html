@@ -226,7 +226,7 @@
 
 <div class="card">
 
-  <div class="ribbon"><span class="ribbon-ru">23 февраля</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr" style="color:#e6c27a;letter-spacing:3px;font-weight:500;font-size:clamp(19px,5.2vw,23px);text-shadow:0 0 12px rgba(216,184,112,.35)">День защитника Отечества</span></div>
+  <div class="ribbon"><span class="ribbon-ru">23 февраля</span><span class="hero-sub" style="display:block;margin:6px 0 2px;opacity:1;animation:none;color:#d8b870;font-size:15px;">Защитникам Отечества</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr" style="color:#e6c27a;letter-spacing:3px;font-weight:500;font-size:clamp(19px,5.2vw,23px);text-shadow:0 0 12px rgba(216,184,112,.35)">День защитника Отечества</span></div>
 
   <svg class="red-star" viewBox="-52 -52 104 100" width="78" height="75" aria-hidden="true" style="display:block;margin:0 auto -4px;overflow:visible;filter:drop-shadow(0 0 14px rgba(220,40,20,.55))">
     <defs>
@@ -246,14 +246,13 @@
 
   <!-- Nom -->
   <div class="hero-name" id="clientName">Мои стихи · ваш подарок<br><span style="font-size:0.7em;letter-spacing:4px;-webkit-text-fill-color:#9fb4e0;color:#9fb4e0;font-style:normal;">— Louis Yvon —</span></div>
-  <div class="hero-sub" style="color:#d8b870;font-size:15px">Защитникам Отечества</div>
 
   <!-- Audio -->
   <div class="audio-btn" onclick="toggleAudio()">
     <div class="play-circle" id="playIcon">▶</div>
     <div>
-      <div class="audio-label" id="audioLabel">🎙️ Голос живой — voix du poète</div>
-      <div style="font-size:10px;color:#5a6a8f;margin-top:2px;">Нажмите · Appuyez pour écouter</div>
+      <div class="audio-label" id="audioLabel">🎙️ Слушать стихотворение</div>
+      <div style="font-size:11.5px;color:rgba(255,244,225,.78);margin-top:3px;letter-spacing:.2px;">Читает Луи Ивон</div>
     </div>
   </div>
   <audio id="poemAudio" src="poeme-23-fevrier.mp3"></audio>
@@ -384,7 +383,7 @@ function fadeVol(from,to,ms,cb){
 }
 // Tant que poeme-23-fevrier.mp3 n'existe pas, le bouton joue seulement la musique.
 let noVoice=false;
-function setNoVoice(){ if(noVoice) return; noVoice=true; document.getElementById('audioLabel').textContent='🎵 Музыка — musique'; }
+function setNoVoice(){ if(noVoice) return; noVoice=true; const _l=document.getElementById('audioLabel'); _l.textContent='🎵 Музыка — musique'; if(_l.nextElementSibling) _l.nextElementSibling.textContent='Нажмите · Appuyez pour écouter'; }
 audio.addEventListener('error',setNoVoice);
 if(audio.error) setNoVoice();
 function toggleAudio(){
