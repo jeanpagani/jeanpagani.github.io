@@ -22,8 +22,24 @@
     el.innerHTML = html;
     return el.querySelectorAll('.' + cls);
   }
-  var lines = split(box, 'ls-l');
   var ruLines = ruBox ? split(ruBox, 'ls-r') : [];
+  // Poème français en interligne : chaque vers français suivi de sa traduction russe
+  (function () {
+    var parts = box.innerHTML.split(/<br\s*\/?>/i), html = '', n = 0, nFr = parts.filter(function (p) { return p.trim(); }).length;
+    parts.forEach(function (p, i) {
+      var txt = p.trim();
+      if (txt) {
+        var ri = ruLines.length === nFr ? n : Math.min(ruLines.length - 1, Math.round(n * ruLines.length / nFr));
+        var ru = ruLines[ri] ? ruLines[ri].textContent.replace(/\s+/g, ' ').trim() : '';
+        html += '<span class="ls-l" data-i="' + n + '">' + txt + '</span>' + (ru ? '<br><span class="ls-t" data-i="' + n + '">' + ru + '</span>' : '');
+        n++;
+      }
+      if (i < parts.length - 1) html += '<br>';
+    });
+    box.innerHTML = html;
+  })();
+  var lines = box.querySelectorAll('.ls-l');
+  var tLines = box.querySelectorAll('.ls-t');
   function ruOf(i) {
     if (!ruLines.length) return null;
     if (ruLines.length === lines.length) return ruLines[i];
@@ -33,6 +49,8 @@
   var st = document.createElement('style');
   st.textContent =
     '.poem-fr{position:relative}' +
+    '.ls-t{display:inline-block;font-size:.72em;line-height:1.35;margin:0 0 .55em;color:#c9d6e2;opacity:.8;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
+    '.ls-play .ls-t{opacity:.35}.ls-play .ls-t.done{opacity:.6}.ls-play .ls-t.on{opacity:1;color:#fff;text-shadow:0 0 10px rgba(200,225,255,.6)}' +
     '.ls-l,.ls-r{transition:color .5s,opacity .5s,text-shadow .5s;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ls-play .ls-l,.ls-play-ru .ls-r{opacity:.45}' +
     '.ls-play .ls-l.on{opacity:1;color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}' +
@@ -83,6 +101,7 @@
   function setStates(idx) {
     lines.forEach(function (l, i) {
       l.classList.toggle('on', i === idx); l.classList.toggle('done', idx >= 0 && i < idx);
+      var tt = tLines[i]; if (tt) { tt.classList.toggle('on', i === idx); tt.classList.toggle('done', idx >= 0 && i < idx); }
       var r = ruOf(i);
       if (r) { r.classList.toggle('on', i === idx); r.classList.toggle('done', idx >= 0 && i < idx); }
     });
@@ -91,7 +110,7 @@
     if (idx < 0) return;
     bt.parentNode.style.opacity = 0; bru.style.opacity = 0;
     setTimeout(function () { bt.textContent = clean(lines[idx]); bru.textContent = clean(ruOf(idx)); bt.parentNode.style.opacity = 1; bru.style.opacity = .92; }, 150);
-    var r = lines[idx].getBoundingClientRect(), bandH = band.offsetHeight || 120;
+    var r = lines[idx].getBoundingClientRect(), bandH = 0;
     if (r.top < innerHeight * 0.2 || r.bottom > innerHeight - bandH - 40) {
       scrollTo({ top: scrollY + r.top - (innerHeight - bandH) / 2 + r.height / 2, behavior: 'smooth' });
     }
@@ -116,7 +135,7 @@
     if (!audio.paused) raf = requestAnimationFrame(frame);
   }
   function start() {
-    box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); band.classList.add('show');
+    box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); 
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   }
   function reset() {
@@ -150,6 +169,7 @@
     start();
   }
   lines.forEach(function (l, i) { l.addEventListener('click', function () { playFrom(i); }); });
+  tLines.forEach(function (l) { l.addEventListener('click', function () { playFrom(+l.dataset.i); }); });
   ruLines.forEach(function (r, ri) {
     r.addEventListener('click', function () {
       var i = ruLines.length === lines.length ? ri : Math.round(ri * lines.length / ruLines.length);
