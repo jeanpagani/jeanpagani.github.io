@@ -69,6 +69,10 @@ a{color:inherit}
 .usp{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:14px;font-weight:600;color:var(--ink);text-align:center}
 .usp span{white-space:nowrap}
 .soon-line{text-align:center;font-family:var(--poem);font-style:italic;font-size:18px;line-height:1.35;color:var(--gold-hi)}
+.soon-wrap{text-align:center}.soon-wrap[style*="block"]{display:flex!important;flex-direction:column;align-items:center;gap:6px}
+.soon-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:30px;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(243,220,156,.18),rgba(216,184,112,.08));color:var(--gold-hi);font-weight:800;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 0 18px rgba(216,184,112,.25),inset 0 0 12px rgba(240,216,152,.08);animation:soonGlow 2.6s ease-in-out infinite}
+@keyframes soonGlow{50%{box-shadow:0 0 26px rgba(216,184,112,.45),inset 0 0 12px rgba(240,216,152,.12)}}
+@media (prefers-reduced-motion:reduce){.soon-badge{animation:none}}
 .tiles-hint{margin-top:-6px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .chip{font-size:12px;font-weight:700;letter-spacing:1.5px;padding:6px 14px;border-radius:50px;background:transparent;border:1px solid var(--gold);color:var(--gold-hi);text-transform:uppercase}
 .chip.fr{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:var(--poem);font-style:italic;font-size:14px;letter-spacing:.5px;text-transform:none;font-weight:500}
@@ -206,7 +210,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
   <section class="hero reveal" style="animation-delay:.1s">
     <h1>Подарите индивидуальный <em class="gold-shine">французский стих</em><span data-vente> в&nbsp;один&nbsp;клик</span></h1>
     <div class="usp"><span>🇫🇷 Стих на французском</span><span>🇷🇺 Перевод на русский</span><span>🎙 Мой голос</span></div>
-    <p data-vitrine class="soon-line" style="display:none;">Магазин скоро откроется — слушайте примеры уже сейчас</p>
+    <div data-vitrine class="soon-wrap" style="display:none;"><span class="soon-badge">✨ Скоро открытие</span><p class="soon-line">Слушайте примеры уже сейчас</p></div>
 
     <div class="poet">
       <div class="ph"><img id="poetPhoto" src="photo-poete.jpg" alt="Louis Yvon"><span class="orb"></span><span class="orb b"></span><span class="orb c"></span></div>
