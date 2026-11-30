@@ -49,10 +49,10 @@
   var st = document.createElement('style');
   st.textContent =
     '.poem-fr{position:relative}' +
-    '.ls-t{display:inline-block;font-size:.86em;line-height:1.35;margin:0 0 .6em;color:#d4dee8;opacity:.9;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
-    '.ls-play .ls-t{opacity:.35}.ls-play .ls-t.done{opacity:.6}.ls-play .ls-t.on{opacity:1}' +
+    '.ls-t{display:inline-block;font-size:.97em;line-height:1.35;margin:0 0 .6em;color:#e2e9f1;opacity:.95;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
+    '.ls-play .ls-t{opacity:.5}.ls-play .ls-t.done,.ls-play .ls-t.on{opacity:1}' +
     '.ls-t .w{transition:color .35s,text-shadow .35s,opacity .35s}.ls-play .ls-t.on .w{opacity:.45}' +
-    '.ls-play .ls-t.on .w.lit{opacity:1;color:#fff;text-shadow:0 0 10px rgba(200,225,255,.75)}' +
+    '.ls-play .ls-t.on .w.lit,.ls-play .ls-t.done .w{opacity:1;color:#fff;text-shadow:0 0 12px rgba(210,230,255,.9),0 0 3px rgba(255,255,255,.6)}' +
     '.ls-l,.ls-r{transition:color .5s,opacity .5s,text-shadow .5s;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ls-play .ls-l,.ls-play-ru .ls-r{opacity:.45}' +
     '.ls-play .ls-l.on{opacity:1;color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}' +
