@@ -59,8 +59,12 @@
     '.ls-play .ls-l.done,.ls-play-ru .ls-r.done{opacity:.75}' +
     '.ls-play-ru .ls-r.on{opacity:1;color:#fff;text-shadow:0 0 12px rgba(200,225,255,.7)}' +
     '.ls-ink{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,#c99a45,#fff0b8);box-shadow:0 0 8px rgba(255,200,90,.9);pointer-events:none;width:0}' +
-    '.ls-q{position:absolute;width:38px;height:38px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 6px rgba(255,210,120,.9));z-index:3}' +
-    '.ls-play .ls-q{opacity:1}.ls-q svg,.ls-bq svg{display:block}' +
+    '.ls-q{position:absolute;width:54px;height:20px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 5px rgba(255,210,120,.8));z-index:3}' +
+    '.ls-play .ls-q{opacity:.9}.ls-q svg,.ls-bq svg{display:block}' +
+    '.ls-ctl{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:8px;padding:7px;border-radius:40px;background:rgba(8,12,24,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(216,184,112,.55);box-shadow:0 8px 28px rgba(0,0,0,.5);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.3,.9,.3,1)}' +
+    '.ls-ctl.show{transform:translate(-50%,0)}' +
+    '.ls-ctl button{border:0;border-radius:30px;padding:10px 14px;font:600 14px/1 system-ui,-apple-system,sans-serif;color:#f0d898;background:rgba(216,184,112,.12);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+    '.ls-ctl button.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;min-width:118px}' +
     '.ls-hint{text-align:center;font:500 13px/1.4 system-ui,-apple-system,sans-serif;color:rgba(240,216,152,.8);margin:4px 0 10px;letter-spacing:.3px}' +
     '.ls-band{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(8,12,24,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(216,184,112,.55);box-shadow:0 -10px 30px rgba(0,0,0,.45);text-align:center;transform:translateY(110%);transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}' +
     '.ls-band.show{transform:none}' +
@@ -72,7 +76,8 @@
   document.head.appendChild(st);
 
   var QUILL = '<svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="lsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M10 54C18 36 34 14 60 3c-6 13-16 25-27 33 6-1 10-2 14-5-6 9-18 16-30 20z" fill="url(#lsg)" stroke="#8a6424" stroke-width="1"/><path d="M12 52C24 38 40 20 56 7" stroke="#8a6424" stroke-width="1.2" fill="none"/><path d="M10 54L4 61l3-1 1 1 4-6z" fill="#3a2a12"/></svg>';
-  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QUILL; box.appendChild(q);
+  var QH = '<svg viewBox="0 0 64 24" width="100%" height="100%"><defs><linearGradient id="lsh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8863a"/><stop offset=".45" stop-color="#f6dc95"/><stop offset="1" stop-color="#fff8e0"/></linearGradient></defs><path d="M54 6C40 5 18 9 2 21c12-2 22-3 30-4-6 3-11 5-16 7 14-1 28-7 38-13z" fill="url(#lsh)" stroke="#8a6424" stroke-width=".8"/><path d="M55 7C40 10 20 15 5 20" stroke="#8a6424" stroke-width="1" fill="none"/><path d="M54 6L63 2l-1 3-7 6z" fill="#3a2a12"/></svg>';
+  var q = document.createElement('div'); q.className = 'ls-q'; q.innerHTML = QH; box.appendChild(q);
 
   // Petite aide au-dessus du poème français
   var hint = document.createElement('div');
@@ -120,7 +125,7 @@
   function frame() {
     var t = audio.currentTime, idx = -1;
     for (var i = 0; i < times.length; i++) if (t >= times[i][0] - 0.15 && t <= times[i][1] + 0.35) { idx = i; break; }
-    if (idx !== cur) { cur = idx; setStates(idx); show(idx); }
+    if (idx !== cur) { cur = idx; if (idx >= 0) lastLine = idx; setStates(idx); show(idx); }
     if (idx >= 0) {
       var a = times[idx], k = Math.max(0, Math.min(1, (t - a[0]) / (a[1] - a[0])));
       bar.style.width = (k * 100) + '%';
@@ -136,18 +141,40 @@
         if (!ink) { ink = document.createElement('div'); ink.className = 'ls-ink'; box.appendChild(ink); inks[idx * 4 + j] = ink; }
         ink.style.left = rs[j].l + 'px'; ink.style.top = (rs[j].b - 3) + 'px';
         ink.style.width = Math.max(0, Math.min(w, d)) + 'px';
-        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 4) + 'px'; q.style.top = (rs[j].b - 36) + 'px'; d = -1; }
+        if (d >= 0 && d <= w) { q.style.left = (rs[j].l + d - 53) + 'px'; q.style.top = (rs[j].b - 4) + 'px'; d = -1; }
         else if (d > w) d -= w;
       }
     }
     if (!audio.paused) raf = requestAnimationFrame(frame);
   }
+  var ctl = document.createElement('div');
+  ctl.className = 'ls-ctl';
+  ctl.innerHTML = '<button type="button" data-a="back">⏪ 5 сек</button><button type="button" class="main" data-a="pause">⏸ Пауза</button><button type="button" data-a="line">🔁 Строка</button>';
+  document.body.appendChild(ctl);
+  var pBtn = ctl.querySelector('[data-a=pause]');
+  function bgm() { return document.getElementById('bgMusic'); }
+  ctl.addEventListener('click', function (e) {
+    var a = e.target.closest('button'); if (!a) return; a = a.dataset.a;
+    if (a === 'pause') {
+      if (audio.paused) { audio.play().catch(function () {}); if (bgm()) bgm().play().catch(function () {}); }
+      else { audio.pause(); if (bgm()) bgm().pause(); }
+    } else if (a === 'back') {
+      var nt = Math.max(0.01, audio.currentTime - 5); clearInk(0); cur = -1; redrawBefore(lineAt(nt)); audio.currentTime = nt;
+      if (audio.paused) { audio.play().catch(function () {}); if (bgm()) bgm().play().catch(function () {}); }
+    } else if (a === 'line') {
+      var i = cur >= 0 ? cur : lastLine; if (i < 0) i = 0; playFrom(i);
+    }
+  });
+  function lineAt(tm) { var k = 0; for (var i = 0; i < times.length; i++) if (tm >= times[i][0] - 0.15) k = i; return k; }
+  var lastLine = -1;
+  audio.addEventListener('play', function () { pBtn.textContent = '⏸ Пауза'; });
+  audio.addEventListener('pause', function () { if (audio.currentTime > 0) pBtn.textContent = '▶ Дальше'; });
   function start() {
-    box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); 
+    box.classList.add('ls-play'); if (ruBox) ruBox.classList.add('ls-play-ru'); ctl.classList.add('show');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   }
   function reset() {
-    box.classList.remove('ls-play'); if (ruBox) ruBox.classList.remove('ls-play-ru'); band.classList.remove('show');
+    box.classList.remove('ls-play'); if (ruBox) ruBox.classList.remove('ls-play-ru'); band.classList.remove('show'); ctl.classList.remove('show'); lastLine = -1;
     cur = -1; setStates(-1); clearInk(0); inks = [];
   }
   audio.addEventListener('play', start);
@@ -164,6 +191,12 @@
     try { isPlaying = true; } catch (e) {}
     var pi = document.getElementById('playIcon'); if (pi) pi.textContent = '⏸';
     clearInk(i); cur = -1;
+    redrawBefore(i);
+    audio.currentTime = Math.max(0, times[i][0] - 0.1);
+    audio.play().catch(function () {});
+    start();
+  }
+  function redrawBefore(i) {
     for (var k = 0; k < i; k++) {           // les vers d'avant restent soulignés
       var rs = rectsOf(lines[k]);
       rs.forEach(function (r, j) {
@@ -172,9 +205,6 @@
         ink.style.left = r.l + 'px'; ink.style.top = (r.b - 3) + 'px'; ink.style.width = (r.r - r.l) + 'px';
       });
     }
-    audio.currentTime = Math.max(0, times[i][0] - 0.1);
-    audio.play().catch(function () {});
-    start();
   }
   lines.forEach(function (l, i) { l.addEventListener('click', function () { playFrom(i); }); });
   tLines.forEach(function (l) { l.addEventListener('click', function () { playFrom(+l.dataset.i); }); });
