@@ -163,7 +163,7 @@
   .poem-fr {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(15px, 4vw, 19px);
+    font-size: clamp(19px, 5.3vw, 24px);
     line-height: 1.9;
     text-align: center;
     color: #f5f1fb;
@@ -240,7 +240,7 @@
   </div>
 
   <!-- Nom -->
-  <div class="hero-name" id="clientName">Мои стихи · ваш подарок<br><span style="font-size:0.7em;letter-spacing:4px;-webkit-text-fill-color:#cdb8ee;color:#cdb8ee;font-style:normal;">— Louis Yvon —</span></div>
+  <div class="hero-name" id="clientName">Мой голос · ваш подарок<br><span style="font-size:0.7em;letter-spacing:4px;-webkit-text-fill-color:#cdb8ee;color:#cdb8ee;font-style:normal;">— Louis Yvon —</span></div>
 
   <!-- Audio -->
   <div class="audio-btn" onclick="toggleAudio()">
@@ -250,7 +250,7 @@
       <div style="font-size:11.5px;color:rgba(255,244,225,.78);margin-top:3px;letter-spacing:.2px;">Читает Луи Ивон</div>
     </div>
   </div>
-  <audio id="poemAudio" src="poeme-tatiana.mp3"></audio>
+  <audio id="poemAudio" src="poeme-tatiana.mp3?v=1"></audio>
   <audio id="bgMusic" src="muzaproduction-russian-folk-vo-kuznitse-108673.mp3" loop></audio>
 
   <div class="divider">
@@ -278,7 +278,7 @@
   </div>
 
   <!-- Poème français -->
-  <div class="poem-fr">
+  <div class="poem-fr" data-sync="0.25-4.83;7.59-9.87;11.73-14.51;16.79-18.74;22.32-25.26;26.32-30.40;32.51-34.90;36.17-39.09">
     Tatiana, ton nom chante comme un poème,<br>
     Pouchkine l'a écrit à l'encre du cœur,<br>
     Ta lettre en français fut un aveu suprême<br>
@@ -399,5 +399,6 @@ audio.onended=()=>{isPlaying=false;playIcon.textContent='▶';endTimer=setTimeou
 
 
 </script>
+<script src="lecture-suivie.js?v=3"></script>
 </body>
 </html>
