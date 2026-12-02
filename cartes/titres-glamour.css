@@ -16,7 +16,7 @@
 
 .ribbon .ribbon-ru{
   font-family:'Marck Script','Playfair Display',cursive !important; font-style:normal !important; font-weight:400 !important;
-  font-size:clamp(42px,12.5vw,62px) !important; letter-spacing:.5px !important; line-height:1.15 !important;
+  font-size:clamp(36px,10.8vw,58px) !important; text-wrap:balance; letter-spacing:.5px !important; line-height:1.15 !important;
   padding:0 .15em;
   background:linear-gradient(100deg,#9c7330 0%,#e8c46c 22%,#fff6d4 38%,#e8c46c 52%,#b8892e 68%,#f6e2a6 84%,#9c7330 100%) !important;
   background-size:220% 100% !important;
