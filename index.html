@@ -307,6 +307,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .poet-gift .usp{font-family:var(--serif)!important;font-style:italic;font-weight:500!important;font-size:15.5px!important;color:#efe6d2!important;gap:6px 12px!important}
 .poet-gift .usp .usp-dot{display:none!important}
 .poet-gift .usp{gap:6px 18px!important}
+.fr-mark{position:relative;display:inline-block;color:#fff6d4;text-shadow:0 0 14px rgba(255,230,170,.55)}
+.fr-mark::after{content:"";position:absolute;left:4%;right:4%;bottom:.02em;height:2px;border-radius:2px;background:linear-gradient(90deg,#2f56b0 0 33.3%,#f4f1ea 33.3% 66.6%,#d8323e 66.6% 100%);opacity:.9}
 </style>
 <script src="vitrine.js"></script>
 </head>
@@ -335,8 +337,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
         <div class="bars" id="audioBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="poet-gift">
-        <p class="hero-kick">Стих на&nbsp;французском,<br>написанный для&nbsp;вас</p>
-      <div class="usp"><span>с переводом и голосом поэта</span></div>
+        <p class="hero-kick">Стих <span class="fr-mark">на&nbsp;французском</span>,<br>написанный для&nbsp;вас</p>
+      <div class="usp"><span>с русским переводом и голосом поэта</span></div>
       </div>
       <p class="subs" id="subs" aria-live="polite"></p>
       <button type="button" class="play" id="playBtn" onclick="toggleVoice()" aria-label="Слушать представление поэта"><span class="ms" id="playIcon">play_arrow</span><span class="play-lbl">Слушать поэта</span><span class="play-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
