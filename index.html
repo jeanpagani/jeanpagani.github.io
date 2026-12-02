@@ -334,7 +334,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <div class="hero-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
     <h1><span class="h1-script h1-name">Louis Yvon</span><span data-vente class="h1-sub"> в&nbsp;один&nbsp;клик</span></h1>
     <p class="name-sub">поэт</p>
-    <svg class="tri-line coeur" aria-hidden="true" viewBox="0 0 40 36"><defs><linearGradient id="parGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e8c46c"/><stop offset="1" stop-color="#b8892e"/></linearGradient><radialGradient id="coeurRouge" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ff6b7a"/><stop offset=".6" stop-color="#d8323e"/><stop offset="1" stop-color="#8e1424"/></radialGradient></defs><path class="coeur-fond" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 Z"/><path id="paraphe" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 C24 32.6 28 33.4 32 33.4"/></svg>
+    <svg class="tri-line coeur" aria-hidden="true" viewBox="0 0 40 36"><defs><linearGradient id="parGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e8c46c"/><stop offset="1" stop-color="#b8892e"/></linearGradient><radialGradient id="coeurRouge" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ff6b7a"/><stop offset=".6" stop-color="#d8323e"/><stop offset="1" stop-color="#8e1424"/></radialGradient></defs><path class="coeur-fond" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 Z"/><path id="paraphe" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32"/></svg>
         <svg class="pen" aria-hidden="true" viewBox="-11 0 131 20"><defs><linearGradient id="penLaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a58"/><stop offset=".3" stop-color="#16161e"/><stop offset="1" stop-color="#050508"/></linearGradient><linearGradient id="penOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d8b870"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M-11 10 C-5 9.4 3 7 8.6 5.4 C11.6 4.6 13.8 4.6 15.4 4.6 L15.4 15.4 C13.8 15.4 11.6 15.4 8.6 14.6 C3 13 -5 10.6 -11 10 Z" fill="url(#penOr)" stroke="#8a6420" stroke-width=".4"/><path d="M-9.4 10 L6 10" stroke="#5a4010" stroke-width=".6" stroke-linecap="round"/><circle cx="6.9" cy="10" r="1.15" fill="#2a1d08"/><path d="M-1.5 8.7 C0.4 9.3 0.4 10.7 -1.5 11.3 M2 8 C4.4 8.9 4.4 11.1 2 12" fill="none" stroke="#9c7330" stroke-width=".45"/><path d="M10.4 6.2 C9.2 8.4 9.2 11.6 10.4 13.8 M12.8 5.4 C11.8 8 11.8 12 12.8 14.6" fill="none" stroke="#9c7330" stroke-width=".45"/><rect x="15" y="5" width="11" height="10" rx="1.5" fill="url(#penLaq)"/><rect x="26" y="4.4" width="2.2" height="11.2" fill="url(#penOr)"/><rect x="28.2" y="4" width="50" height="12" rx="2" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><rect x="78.2" y="3.4" width="4" height="13.2" fill="url(#penOr)"/><rect x="82.2" y="3.4" width="34" height="13.2" rx="5" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><path d="M86 1.6 H111 a1.6 1.6 0 0 1 0 3.2 H90 Z" fill="url(#penOr)"/><rect x="113.8" y="4.6" width="2" height="10.8" rx="1" fill="url(#penOr)"/><rect x="30" y="5.6" width="46" height="1.1" rx=".5" fill="rgba(255,255,255,.18)"/></svg>
 
     <div class="poet">
@@ -599,7 +599,8 @@ async function partagerSite(){
   var par=document.getElementById('paraphe'), paths=[par], fond=line.querySelector('.coeur-fond'), PL=par?par.getTotalLength():0;
   function placer(){var T=rel(name,true), w=T.x1-T.x0, h=T.y1-T.y0; line.style.left=(T.x1-w*.06-22)+'px'; line.style.top=(T.y1-h*.27+6)+'px';}
   function ppt(len){var p=par.getPointAtLength(len),L=rel(line),sc=(L.x1-L.x0)/40;return {x:L.x0+p.x*sc,y:L.y0+p.y*sc};}
-  function poser(){placer();var q=ppt(PL);pen.style.left=q.x+'px';pen.style.top=q.y+'px';pen.style.opacity=1;}
+  function repos(){var L=rel(line),sc=(L.x1-L.x0)/40;return {x:L.x0+31*sc,y:L.y0+33.5*sc};}
+  function poser(){placer();var q=repos();pen.style.left=q.x+'px';pen.style.top=q.y+'px';pen.style.opacity=1;}
   function fin(){fait=true;html.classList.remove('signe');if(fond)fond.style.opacity='';poser();}
   function go(){
     if(fait) return;
@@ -617,14 +618,15 @@ async function partagerSite(){
     var p0=ppt(0);
     k.push({left:(S.x1+p0.x)/2+'px',top:(p0.y-h*.3)+'px',opacity:1,offset:(T1+G1+T2+G2*.5)/T});
     var t0=T1+G1+T2+G2, NP=70;
-    for(var i=0;i<=NP;i++){var u=i/NP, e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, q=ppt(PL*e);k.push({left:q.x+'px',top:q.y+'px',opacity:1,offset:(t0+T3*u)/T});}
+    for(var i=0;i<=NP;i++){var u=i/NP, e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, q=ppt(PL*e);k.push({left:q.x+'px',top:q.y+'px',opacity:1,offset:(t0+(T3-180)*u)/T});}
+    var rp=repos(); k.push({left:rp.x+'px',top:rp.y+'px',opacity:1,offset:1});
     [name,sub].forEach(function(e){e.style.clipPath='inset(0 100% 0 0)';});
     paths.forEach(function(pa){pa.style.strokeDasharray=PL+1;pa.style.strokeDashoffset=PL+1;}); if(fond)fond.style.opacity=0; html.classList.remove('signe');
     pen.animate(k,{duration:T,easing:'linear',fill:'forwards'});
     function joue(el,kf,dur,delay){el.animate(kf,{duration:dur,delay:delay,easing:'linear',fill:'forwards'}).onfinish=function(){el.style.clipPath='';};}
     joue(name,clip(Nb.x1,N.x0,N.x1,60),T1,0);
     joue(sub,clip(Sb.x1,S.x0,S.x1,24),T2,T1+G1);
-    var pas=paths.map(function(pa){return pa.animate([{strokeDashoffset:PL+1},{strokeDashoffset:0}],{duration:T3,delay:T-T3,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});});
+    var pas=paths.map(function(pa){return pa.animate([{strokeDashoffset:PL+1},{strokeDashoffset:0}],{duration:T3-180,delay:T-T3,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});});
     if(fond)pas.push(fond.animate([{opacity:0},{opacity:.9}],{duration:450,delay:T-T3*.45,easing:'ease-out',fill:'forwards'}));
     setTimeout(function(){pen.getAnimations().forEach(function(a){a.cancel();});pas.forEach(function(a){a.cancel();});paths.forEach(function(pa){pa.style.strokeDasharray='';pa.style.strokeDashoffset='';});fin();},T+80);
   }
