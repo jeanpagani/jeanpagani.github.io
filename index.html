@@ -115,9 +115,9 @@ a{color:inherit}
 .name-sub{position:relative;z-index:1;text-align:center;margin:-22px 0 8px;padding-left:7px;transform:translateX(calc(-1 * clamp(30px,9vw,44px)));font:700 12px/1 var(--sans);letter-spacing:7px;text-transform:uppercase;color:#e8d3a0;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @media (min-width:600px){.name-sub{margin-top:-26px;font-size:13px;letter-spacing:9px}}
 .hero{position:relative}
-.tri-line{display:block;width:70%;aspect-ratio:300/27;height:auto;margin:-6px auto 0;overflow:visible}
-.tri-line path{fill:none;stroke:url(#parGold);stroke-width:1.7px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(255,214,120,.55))}
-.tri-line .par-ombre{stroke-width:3.4px;opacity:.22;filter:blur(1.5px)}
+.hero .coeur{position:absolute;left:0;top:0;width:34px;height:30.6px;overflow:visible;pointer-events:none;z-index:2}
+.coeur #paraphe{fill:none;stroke:url(#parGold);stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(255,214,120,.6))}
+.coeur .coeur-fond{fill:url(#coeurRouge);opacity:.9;filter:drop-shadow(0 0 6px rgba(255,80,100,.45))}
 .hero .pen{position:absolute;left:0;top:0;width:84px;height:13px;transform-origin:0 50%;transform:translateY(-50%) rotate(-34deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));pointer-events:none;z-index:3;opacity:0}
 .signe .h1-name,.signe .name-sub{clip-path:inset(0 100% 0 0)}
 .signe .tri-line{opacity:0}
@@ -334,7 +334,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <div class="hero-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
     <h1><span class="h1-script h1-name">Louis Yvon</span><span data-vente class="h1-sub"> в&nbsp;один&nbsp;клик</span></h1>
     <p class="name-sub">поэт</p>
-    <svg class="tri-line" aria-hidden="true" viewBox="0 0 300 27"><defs><linearGradient id="parGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8892e"/><stop offset=".35" stop-color="#f3dc9c"/><stop offset=".6" stop-color="#fff2c4"/><stop offset="1" stop-color="#d8b870"/></linearGradient></defs><path class="par-ombre" d="M20 17 C8 14 6 2 18 2 C30 2 28 22 14 24 C6 25 8 15 22 14 C52 11 72 25 108 20 C146 15 162 4 200 8 C232 11 250 21 278 16 C287 14 292 12 297 9"/><path id="paraphe" d="M20 17 C8 14 6 2 18 2 C30 2 28 22 14 24 C6 25 8 15 22 14 C52 11 72 25 108 20 C146 15 162 4 200 8 C232 11 250 21 278 16 C287 14 292 12 297 9"/></svg>
+    <svg class="tri-line coeur" aria-hidden="true" viewBox="0 0 40 36"><defs><linearGradient id="parGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e8c46c"/><stop offset="1" stop-color="#b8892e"/></linearGradient><radialGradient id="coeurRouge" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ff6b7a"/><stop offset=".6" stop-color="#d8323e"/><stop offset="1" stop-color="#8e1424"/></radialGradient></defs><path class="coeur-fond" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 Z"/><path id="paraphe" d="M2 27 C8 31 14 33 20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 C25 31 31 33.5 39 33.5"/></svg>
         <svg class="pen" aria-hidden="true" viewBox="-11 0 131 20"><defs><linearGradient id="penLaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a58"/><stop offset=".3" stop-color="#16161e"/><stop offset="1" stop-color="#050508"/></linearGradient><linearGradient id="penOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d8b870"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M-11 10 C-5 9.4 3 7 8.6 5.4 C11.6 4.6 13.8 4.6 15.4 4.6 L15.4 15.4 C13.8 15.4 11.6 15.4 8.6 14.6 C3 13 -5 10.6 -11 10 Z" fill="url(#penOr)" stroke="#8a6420" stroke-width=".4"/><path d="M-9.4 10 L6 10" stroke="#5a4010" stroke-width=".6" stroke-linecap="round"/><circle cx="6.9" cy="10" r="1.15" fill="#2a1d08"/><path d="M-1.5 8.7 C0.4 9.3 0.4 10.7 -1.5 11.3 M2 8 C4.4 8.9 4.4 11.1 2 12" fill="none" stroke="#9c7330" stroke-width=".45"/><path d="M10.4 6.2 C9.2 8.4 9.2 11.6 10.4 13.8 M12.8 5.4 C11.8 8 11.8 12 12.8 14.6" fill="none" stroke="#9c7330" stroke-width=".45"/><rect x="15" y="5" width="11" height="10" rx="1.5" fill="url(#penLaq)"/><rect x="26" y="4.4" width="2.2" height="11.2" fill="url(#penOr)"/><rect x="28.2" y="4" width="50" height="12" rx="2" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><rect x="78.2" y="3.4" width="4" height="13.2" fill="url(#penOr)"/><rect x="82.2" y="3.4" width="34" height="13.2" rx="5" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><path d="M86 1.6 H111 a1.6 1.6 0 0 1 0 3.2 H90 Z" fill="url(#penOr)"/><rect x="113.8" y="4.6" width="2" height="10.8" rx="1" fill="url(#penOr)"/><rect x="30" y="5.6" width="46" height="1.1" rx=".5" fill="rgba(255,255,255,.18)"/></svg>
 
     <div class="poet">
@@ -582,29 +582,31 @@ async function partagerSite(){
 <script>
 // Liseré tricolore : de la boucle du « L » de Louis à la fin du « n » d'Yvon
 (function(){
-  function fit(){ var h=document.querySelector('.h1-name'), l=document.querySelector('.tri-line'); if(!h||!l||!h.firstChild) return;
+  function fit(){ var h=document.querySelector('.h1-name'), l=document.querySelector('.tri-line:not(.coeur)'); if(!h||!l||!h.firstChild) return;
     var r=document.createRange(); r.selectNodeContents(h); var b=r.getBoundingClientRect(), c=l.parentNode.getBoundingClientRect();
     l.style.width=Math.round(b.width*0.94)+'px'; l.style.marginLeft=Math.round(b.left-c.left+b.width*0.03)+'px'; l.style.marginRight='0'; }
   fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit); addEventListener('load',fit);
 })();
 </script>
 <script>
-// Le stylo signe « Louis Yvon », écrit « ПОЭТ », souligne d'un trait doré et reste posé en oblique au bout du trait
+// Le stylo signe « Louis Yvon », écrit « ПОЭТ », dessine un petit cœur et reste posé en oblique au bout
 (function(){
   var html=document.documentElement, hero=document.querySelector('.hero'), name=document.querySelector('.h1-name'),
       sub=document.querySelector('.name-sub'), line=document.querySelector('.tri-line'), pen=hero&&hero.querySelector('.pen'), fait=false;
   if(!hero||!name||!sub||!line||!pen||!document.getElementById('paraphe')){html.classList.remove('signe');return;}
   function rel(e,range){var H=hero.getBoundingClientRect(),b;if(range){var r=document.createRange();r.selectNodeContents(e);b=r.getBoundingClientRect();}else b=e.getBoundingClientRect();
     return {x0:b.left-H.left,x1:b.right-H.left,y0:b.top-H.top,y1:b.bottom-H.top};}
-  var par=document.getElementById('paraphe'), paths=[].slice.call(line.querySelectorAll('path')), PL=par?par.getTotalLength():0;
-  function ppt(len){var p=par.getPointAtLength(len),L=rel(line),sc=(L.x1-L.x0)/300;return {x:L.x0+p.x*sc,y:L.y0+p.y*sc};}
-  function poser(){var q=ppt(PL);pen.style.left=q.x+'px';pen.style.top=q.y+'px';pen.style.opacity=1;}
-  function fin(){fait=true;html.classList.remove('signe');poser();}
+  var par=document.getElementById('paraphe'), paths=[par], fond=line.querySelector('.coeur-fond'), PL=par?par.getTotalLength():0;
+  function placer(){var T=rel(name,true), w=T.x1-T.x0, h=T.y1-T.y0; line.style.left=(T.x1-w*.06-22)+'px'; line.style.top=(T.y1-h*.27+6)+'px';}
+  function ppt(len){var p=par.getPointAtLength(len),L=rel(line),sc=(L.x1-L.x0)/40;return {x:L.x0+p.x*sc,y:L.y0+p.y*sc};}
+  function poser(){placer();var q=ppt(PL);pen.style.left=q.x+'px';pen.style.top=q.y+'px';pen.style.opacity=1;}
+  function fin(){fait=true;html.classList.remove('signe');if(fond)fond.style.opacity='';poser();}
   function go(){
     if(fait) return;
+    placer();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pen.animate){fin();return;}
     var N=rel(name,true), Nb=rel(name), S=rel(sub,true), Sb=rel(sub);
-    var h=N.y1-N.y0, T1=1500,G1=280,T2=550,G2=300,T3=1100,T=T1+G1+T2+G2+T3, k=[];
+    var h=N.y1-N.y0, T1=1500,G1=280,T2=550,G2=350,T3=1000,T=T1+G1+T2+G2+T3, k=[];
     function ecrit(x0,x1,ymid,amp,cycles,t0,dur,n){for(var i=0;i<=n;i++){var u=i/n;
       k.push({left:x0+(x1-x0)*u+'px',top:ymid+amp*Math.sin(u*Math.PI*2*cycles)+'px',opacity:(t0||i)?1:0,offset:(t0+u*dur)/T});}}
     function clip(elR,x0,x1,n){var c=[];for(var i=0;i<=n;i++){var u=i/n,x=x0+(x1-x0)*u;
@@ -617,12 +619,13 @@ async function partagerSite(){
     var t0=T1+G1+T2+G2, NP=70;
     for(var i=0;i<=NP;i++){var u=i/NP, e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, q=ppt(PL*e);k.push({left:q.x+'px',top:q.y+'px',opacity:1,offset:(t0+T3*u)/T});}
     [name,sub].forEach(function(e){e.style.clipPath='inset(0 100% 0 0)';});
-    paths.forEach(function(pa){pa.style.strokeDasharray=PL+1;pa.style.strokeDashoffset=PL+1;}); html.classList.remove('signe');
+    paths.forEach(function(pa){pa.style.strokeDasharray=PL+1;pa.style.strokeDashoffset=PL+1;}); if(fond)fond.style.opacity=0; html.classList.remove('signe');
     pen.animate(k,{duration:T,easing:'linear',fill:'forwards'});
     function joue(el,kf,dur,delay){el.animate(kf,{duration:dur,delay:delay,easing:'linear',fill:'forwards'}).onfinish=function(){el.style.clipPath='';};}
     joue(name,clip(Nb.x1,N.x0,N.x1,60),T1,0);
     joue(sub,clip(Sb.x1,S.x0,S.x1,24),T2,T1+G1);
     var pas=paths.map(function(pa){return pa.animate([{strokeDashoffset:PL+1},{strokeDashoffset:0}],{duration:T3,delay:T-T3,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});});
+    if(fond)pas.push(fond.animate([{opacity:0},{opacity:.9}],{duration:450,delay:T-T3*.45,easing:'ease-out',fill:'forwards'}));
     setTimeout(function(){pen.getAnimations().forEach(function(a){a.cancel();});pas.forEach(function(a){a.cancel();});paths.forEach(function(pa){pa.style.strokeDasharray='';pa.style.strokeDashoffset='';});fin();},T+80);
   }
   var lance=function(){setTimeout(go,300);};
