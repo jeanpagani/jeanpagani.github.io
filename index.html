@@ -117,7 +117,10 @@ a{color:inherit}
 .hero{position:relative}
 .tri-line{display:block;height:2px;width:70%;margin:-2px auto 6px;border-radius:2px;background:linear-gradient(90deg,#2f56b0 0 33.3%,#f4f1ea 33.3% 66.6%,#d8323e 66.6% 100%);box-shadow:0 0 6px rgba(255,255,255,.15);opacity:.95}
 .hero .pen{position:absolute;left:0;top:0;width:74px;height:13px;transform-origin:0 50%;transform:translateY(-50%) rotate(-34deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));pointer-events:none;z-index:3;opacity:0}
-.signe .h1-name,.signe .name-sub,.signe .tri-line{clip-path:inset(0 100% 0 0)}
+.signe .h1-name,.signe .name-sub{clip-path:inset(0 100% 0 0)}
+.signe .kremlin{opacity:0}
+.hero .kremlin{position:absolute;left:0;top:0;width:27px;height:42px;overflow:visible;pointer-events:none;z-index:2}
+.kremlin path{fill:none;stroke:url(#kremGold);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,214,120,.55))}
 .poet-gift .hero-kick{letter-spacing:2.2px;font-size:11.5px}
 .poet-gift{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(216,184,112,.18);width:100%}
 .hero-kick{text-align:center;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:0}
@@ -312,6 +315,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @keyframes flagShine{0%{stroke-dashoffset:20;opacity:0}15%{opacity:1}55%{stroke-dashoffset:calc(-1px * var(--L));opacity:1}70%,100%{stroke-dashoffset:calc(-1px * var(--L));opacity:0}}
 .flag-star{font-size:8px;fill:#f3dc9c;text-anchor:middle;filter:drop-shadow(0 0 3px rgba(255,220,140,.9))}
 @media (prefers-reduced-motion:reduce){.flag-shine{display:none}}
+.hero .poet{margin-top:8px}
 </style>
 <script src="vitrine.js"></script>
 </head>
@@ -330,13 +334,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <div class="hero-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
     <h1><span class="h1-script h1-name">Louis Yvon</span><span data-vente class="h1-sub"> в&nbsp;один&nbsp;клик</span></h1>
     <p class="name-sub">поэт</p>
-    <span class="tri-line" aria-hidden="true"></span>
+    <svg class="kremlin" aria-hidden="true" viewBox="0 0 40 62"><defs><linearGradient id="kremGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e8c46c"/><stop offset="1" stop-color="#b8892e"/></linearGradient></defs><path id="kremPath" d="M20 1.2 L21.2 3.4 L23.6 3.6 L21.8 5 L22.4 7.4 L20 6.1 L17.6 7.4 L18.2 5 L16.4 3.6 L18.8 3.4 Z M20 8 L22 16 L22 21 L24 21 L24 25 L26 25 L26 32 L28.5 32 L28.5 41 L31 41 L31 38 L33.5 38 L33.5 41 L36 41 L36 61 L23 61 L23 55 A3 3 0 0 0 17 55 L17 61 L4 61 L4 41 L6.5 41 L6.5 38 L9 38 L9 41 L11.5 41 L11.5 32 L14 32 L14 25 L16 25 L16 21 L18 21 L18 16 Z M22.6 28.5 A2.6 2.6 0 1 1 22.6 28.49"/></svg>
     <svg class="pen" aria-hidden="true" viewBox="0 0 120 20"><defs><linearGradient id="penLaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a58"/><stop offset=".3" stop-color="#16161e"/><stop offset="1" stop-color="#050508"/></linearGradient><linearGradient id="penOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d8b870"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M0 10 L15 5.2 L15 14.8 Z" fill="url(#penOr)"/><path d="M1.5 10 L11 10" stroke="#5a4010" stroke-width=".7"/><circle cx="10" cy="10" r=".9" fill="#5a4010"/><rect x="15" y="5" width="11" height="10" rx="1.5" fill="url(#penLaq)"/><rect x="26" y="4.4" width="2.2" height="11.2" fill="url(#penOr)"/><rect x="28.2" y="4" width="50" height="12" rx="2" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><rect x="78.2" y="3.4" width="4" height="13.2" fill="url(#penOr)"/><rect x="82.2" y="3.4" width="34" height="13.2" rx="5" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><path d="M86 1.6 H111 a1.6 1.6 0 0 1 0 3.2 H90 Z" fill="url(#penOr)"/><rect x="113.8" y="4.6" width="2" height="10.8" rx="1" fill="url(#penOr)"/><rect x="30" y="5.6" width="46" height="1.1" rx=".5" fill="rgba(255,255,255,.18)"/></svg>
 
     <div class="poet">
-      <div class="ph"><img id="poetPhoto" src="photo-poete.jpg" alt="Louis Yvon"><span class="orb"></span><span class="orb b"></span><span class="orb c"></span><svg class="ph-ring" viewBox="0 0 250 250" aria-hidden="true"><defs><path id="arcTop" d="M 21 125 A 104 104 0 0 1 229 125"/><path id="arcBot" d="M 13 125 A 112 112 0 0 0 237 125"/><linearGradient id="flagShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8892e"/><stop offset=".5" stop-color="#fff2c4"/><stop offset="1" stop-color="#b8892e"/></linearGradient></defs><text class="ring-name"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Французский стих</textPath></text><g class="ring-flags" fill="none"><path d="M 25.59 167.20 A 108.0 108.0 0 0 1 25.59 82.80" stroke="#2f56b0" stroke-width="4"/><path d="M 29.27 165.64 A 104.0 104.0 0 0 1 29.27 84.36" stroke="#f4f1ea" stroke-width="4"/><path d="M 32.95 164.07 A 100.0 100.0 0 0 1 32.95 85.93" stroke="#d8323e" stroke-width="4"/><path d="M 23.19 168.21 A 110.6 110.6 0 0 1 23.19 81.79" stroke="url(#ringGold)" stroke-width=".9"/><path d="M 35.34 163.06 A 97.4 97.4 0 0 1 35.34 86.94" stroke="url(#ringGold)" stroke-width=".9"/><path class="flag-shine" d="M 29.27 165.64 A 104.0 104.0 0 0 1 29.27 84.36" stroke="url(#flagShine)" stroke-width="12" stroke-dasharray="14 103" style="animation-delay:0s;--L:117"/><path d="M 220.73 84.36 A 104.0 104.0 0 0 1 228.07 111.13" stroke="#f4f1ea" stroke-width="12"/><path d="M 228.07 111.13 A 104.0 104.0 0 0 1 228.07 138.87" stroke="#2b5bb0" stroke-width="12"/><path d="M 228.07 138.87 A 104.0 104.0 0 0 1 220.73 165.64" stroke="#d8323e" stroke-width="12"/><path d="M 226.81 81.79 A 110.6 110.6 0 0 1 226.81 168.21" stroke="url(#ringGold)" stroke-width=".9"/><path d="M 214.66 86.94 A 97.4 97.4 0 0 1 214.66 163.06" stroke="url(#ringGold)" stroke-width=".9"/><path class="flag-shine" d="M 220.73 84.36 A 104.0 104.0 0 0 1 220.73 165.64" stroke="url(#flagShine)" stroke-width="12" stroke-dasharray="14 103" style="animation-delay:1.5s;--L:117"/><text x="32.3" y="175.2" class="flag-star">✦</text><text x="32.3" y="80.8" class="flag-star">✦</text><text x="217.7" y="80.8" class="flag-star">✦</text><text x="217.7" y="175.2" class="flag-star">✦</text></g><text class="ring-job"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">индивидуальный подарок</textPath></text></svg></div>
+      <div class="ph"><img id="poetPhoto" src="photo-poete.jpg" alt="Louis Yvon"><span class="orb"></span><span class="orb b"></span><span class="orb c"></span><svg class="ph-ring" viewBox="0 0 250 250" aria-hidden="true"><defs><path id="arcTop" d="M 21 125 A 104 104 0 0 1 229 125"/><path id="arcBot" d="M 13 125 A 112 112 0 0 0 237 125"/><linearGradient id="flagShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8892e"/><stop offset=".5" stop-color="#fff2c4"/><stop offset="1" stop-color="#b8892e"/></linearGradient></defs><text class="ring-name"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Французский стих</textPath></text><g class="ring-flags" fill="none"><path d="M 25.59 167.20 A 108.0 108.0 0 0 1 25.59 82.80" stroke="#2f56b0" stroke-width="4"/><path d="M 29.27 165.64 A 104.0 104.0 0 0 1 29.27 84.36" stroke="#f4f1ea" stroke-width="4"/><path d="M 32.95 164.07 A 100.0 100.0 0 0 1 32.95 85.93" stroke="#d8323e" stroke-width="4"/><path d="M 23.19 168.21 A 110.6 110.6 0 0 1 23.19 81.79" stroke="url(#ringGold)" stroke-width=".9"/><path d="M 35.34 163.06 A 97.4 97.4 0 0 1 35.34 86.94" stroke="url(#ringGold)" stroke-width=".9"/><path class="flag-shine" d="M 29.27 165.64 A 104.0 104.0 0 0 1 29.27 84.36" stroke="url(#flagShine)" stroke-width="12" stroke-dasharray="14 103" style="animation-delay:0s;--L:117"/><path d="M 220.73 84.36 A 104.0 104.0 0 0 1 228.07 111.13" stroke="#f4f1ea" stroke-width="12"/><path d="M 228.07 111.13 A 104.0 104.0 0 0 1 228.07 138.87" stroke="#2b5bb0" stroke-width="12"/><path d="M 228.07 138.87 A 104.0 104.0 0 0 1 220.73 165.64" stroke="#d8323e" stroke-width="12"/><path d="M 226.81 81.79 A 110.6 110.6 0 0 1 226.81 168.21" stroke="url(#ringGold)" stroke-width=".9"/><path d="M 214.66 86.94 A 97.4 97.4 0 0 1 214.66 163.06" stroke="url(#ringGold)" stroke-width=".9"/><path class="flag-shine" d="M 220.73 84.36 A 104.0 104.0 0 0 1 220.73 165.64" stroke="url(#flagShine)" stroke-width="12" stroke-dasharray="14 103" style="animation-delay:1.5s;--L:117"/><text x="32.3" y="175.2" class="flag-star">✦</text><text x="32.3" y="80.8" class="flag-star">✦</text><text x="217.7" y="80.8" class="flag-star">✦</text><text x="217.7" y="175.2" class="flag-star">✦</text></g><text class="ring-job"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">ваш личный поэт</textPath></text></svg></div>
       <div class="poet-txt">
-        <span class="sr-only">Louis Yvon — французский поэт. Французский стих — индивидуальный подарок.</span>
+        <span class="sr-only">Louis Yvon — французский поэт. Французский стих — ваш личный поэт.</span>
         <div class="bars" id="audioBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="poet-gift">
@@ -585,42 +589,45 @@ async function partagerSite(){
 })();
 </script>
 <script>
-// Le stylo signe « Louis Yvon », puis souligne d'un trait tricolore, et reste posé au bout
+// Le stylo signe « Louis Yvon », écrit « ПОЭТ », puis dessine une petite tour du Kremlin et reste posé à côté
 (function(){
   var html=document.documentElement, hero=document.querySelector('.hero'), name=document.querySelector('.h1-name'),
-      line=document.querySelector('.tri-line'), pen=hero&&hero.querySelector('.pen'), fait=false;
-  if(!hero||!name||!line||!pen){html.classList.remove('signe');return;}
-  function rects(){var H=hero.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(name);
-    var t=r.getBoundingClientRect(),n=name.getBoundingClientRect(),l=line.getBoundingClientRect();
-    return {tx0:t.left-H.left,tx1:t.right-H.left,ty0:t.top-H.top,ty1:t.bottom-H.top,nl:n.left-H.left,nr:n.right-H.left,
-            lx0:l.left-H.left,lx1:l.right-H.left,ly:l.top-H.top+1};}
-  function poser(){var R=rects();pen.style.left=R.lx1+'px';pen.style.top=R.ly+'px';pen.style.opacity=1;}
-  function fin(){fait=true;html.classList.remove('signe');poser();}
+      sub=document.querySelector('.name-sub'), krem=hero&&hero.querySelector('.kremlin'), kp=document.getElementById('kremPath'),
+      pen=hero&&hero.querySelector('.pen'), fait=false;
+  if(!hero||!name||!sub||!krem||!kp||!pen){html.classList.remove('signe');return;}
+  function rel(e,range){var H=hero.getBoundingClientRect(),b;if(range){var r=document.createRange();r.selectNodeContents(e);b=r.getBoundingClientRect();}else b=e.getBoundingClientRect();
+    return {x0:b.left-H.left,x1:b.right-H.left,y0:b.top-H.top,y1:b.bottom-H.top};}
+  function placer(){var T=rel(name,true), w=T.x1-T.x0, h=T.y1-T.y0;
+    krem.style.left=(T.x1-w*.06-14)+'px'; krem.style.top=(T.y1-h*.27)+'px';}
+  var KW=27/40;
+  function kpt(len){var p=kp.getPointAtLength(len),K=rel(krem);return {x:K.x0+p.x*KW,y:K.y0+p.y*KW};}
+  function repos(){var K=rel(krem);return {x:K.x1+4,y:K.y1-2};}
+  function poser(){placer();var p=repos();pen.style.left=p.x+'px';pen.style.top=p.y+'px';pen.style.opacity=1;}
+  function fin(){fait=true;html.classList.remove('signe');kp.style.strokeDasharray='';kp.style.strokeDashoffset='';poser();}
   function go(){
     if(fait) return;
-    var sub=document.querySelector('.name-sub');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pen.animate||!sub){fin();return;}
-    var R=rects(), H=hero.getBoundingClientRect(), r=document.createRange(); r.selectNodeContents(sub);
-    var st=r.getBoundingClientRect(), sb=sub.getBoundingClientRect();
-    var S={x0:st.left-H.left,x1:st.right-H.left,y0:st.top-H.top,y1:st.bottom-H.top,l:sb.left-H.left,r:sb.right-H.left};
-    var h=R.ty1-R.ty0, T1=1500,G1=280,T2=550,G2=280,T3=800,T=T1+G1+T2+G2+T3, k=[];
+    placer();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pen.animate||!kp.getTotalLength){fin();return;}
+    var N=rel(name,true), Nb=rel(name), S=rel(sub,true), Sb=rel(sub), L=kp.getTotalLength();
+    var h=N.y1-N.y0, T1=1500,G1=280,T2=550,G2=300,T3=1400,T=T1+G1+T2+G2+T3, k=[];
     function ecrit(x0,x1,ymid,amp,cycles,t0,dur,n){for(var i=0;i<=n;i++){var u=i/n;
       k.push({left:x0+(x1-x0)*u+'px',top:ymid+amp*Math.sin(u*Math.PI*2*cycles)+'px',opacity:(t0||i)?1:0,offset:(t0+u*dur)/T});}}
-    function clip(el,elL,elR,x0,x1,n){var c=[];for(var i=0;i<=n;i++){var u=i/n,x=x0+(x1-x0)*u;
+    function clip(elR,x0,x1,n){var c=[];for(var i=0;i<=n;i++){var u=i/n,x=x0+(x1-x0)*u;
       c.push({clipPath:'inset(0 '+Math.max(0,elR-x-3)+'px 0 0)',offset:u});}return c;}
-    ecrit(R.tx0,R.tx1,R.ty0+h*.6,h*.2,10,0,T1,60);
-    k.push({left:(R.tx1+S.x0)/2+'px',top:(S.y0-h*.35)+'px',opacity:1,offset:(T1+G1*.5)/T});
+    ecrit(N.x0,N.x1,N.y0+h*.6,h*.2,10,0,T1,60);
+    k.push({left:(N.x1+S.x0)/2+'px',top:(S.y0-h*.35)+'px',opacity:1,offset:(T1+G1*.5)/T});
     ecrit(S.x0,S.x1,(S.y0+S.y1)/2,(S.y1-S.y0)*.3,4,T1+G1,T2,24);
-    k.push({left:(S.x1+R.lx0)/2+'px',top:(R.ly-h*.3)+'px',opacity:1,offset:(T1+G1+T2+G2*.5)/T});
-    k.push({left:R.lx0+'px',top:R.ly+'px',opacity:1,offset:(T1+G1+T2+G2)/T});
-    k.push({left:R.lx1+'px',top:R.ly+'px',opacity:1,offset:1});
-    [name,sub,line].forEach(function(e){e.style.clipPath='inset(0 100% 0 0)';}); html.classList.remove('signe');
+    var p0=kpt(0); k.push({left:p0.x+'px',top:p0.y+'px',opacity:1,offset:(T1+G1+T2+G2)/T});
+    for(var i=1;i<=80;i++){var p=kpt(L*i/80);k.push({left:p.x+'px',top:p.y+'px',opacity:1,offset:(T1+G1+T2+G2+(T3-120)*i/80)/T});}
+    var R=repos(); k.push({left:R.x+'px',top:R.y+'px',opacity:1,offset:1});
+    name.style.clipPath='inset(0 100% 0 0)'; sub.style.clipPath='inset(0 100% 0 0)';
+    kp.style.strokeDasharray=L; kp.style.strokeDashoffset=L; html.classList.remove('signe');
     pen.animate(k,{duration:T,easing:'linear',fill:'forwards'});
     function joue(el,kf,dur,delay){el.animate(kf,{duration:dur,delay:delay,easing:'linear',fill:'forwards'}).onfinish=function(){el.style.clipPath='';};}
-    joue(name,clip(name,R.nl,R.nr,R.tx0,R.tx1,60),T1,0);
-    joue(sub,clip(sub,S.l,S.r,S.x0,S.x1,24),T2,T1+G1);
-    var la=line.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:T3,delay:T-T3,easing:'ease-in-out',fill:'forwards'});
-    la.onfinish=function(){line.style.clipPath='';pen.getAnimations().forEach(function(a){a.cancel();});fin();};
+    joue(name,clip(Nb.x1,N.x0,N.x1,60),T1,0);
+    joue(sub,clip(Sb.x1,S.x0,S.x1,24),T2,T1+G1);
+    var ka=kp.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:T3-120,delay:T1+G1+T2+G2,easing:'linear',fill:'forwards'});
+    setTimeout(function(){pen.getAnimations().forEach(function(a){a.cancel();});ka.cancel();fin();},T+80);
   }
   var lance=function(){setTimeout(go,300);};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(lance);});
