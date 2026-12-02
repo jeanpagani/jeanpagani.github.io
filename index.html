@@ -111,7 +111,7 @@ a{color:inherit}
 .ring-name{font-size:27px!important}.ring-job{letter-spacing:3px!important}
 .name-sub{position:relative;z-index:1;text-align:center;margin:-22px 0 8px;padding-left:7px;transform:translateX(calc(-1 * clamp(30px,9vw,44px)));font:700 12px/1 var(--sans);letter-spacing:7px;text-transform:uppercase;color:#e8d3a0;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @media (min-width:600px){.name-sub{margin-top:-26px;font-size:13px;letter-spacing:9px}}
-.name-sub::after{content:"";display:block;width:48px;height:2px;margin:9px auto 0;transform:translateX(-3px);border-radius:2px;background:linear-gradient(90deg,#2f56b0 0 33.3%,#f4f1ea 33.3% 66.6%,#d8323e 66.6% 100%);box-shadow:0 0 6px rgba(255,255,255,.18);opacity:.95}
+.tri-line{display:block;height:2px;width:70%;margin:-2px auto 6px;border-radius:2px;background:linear-gradient(90deg,#2f56b0 0 33.3%,#f4f1ea 33.3% 66.6%,#d8323e 66.6% 100%);box-shadow:0 0 6px rgba(255,255,255,.15);opacity:.95}
 .poet-gift .hero-kick{letter-spacing:2.2px;font-size:11.5px}
 .poet-gift{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(216,184,112,.18);width:100%}
 .hero-kick{text-align:center;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:0}
@@ -311,6 +311,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <div class="hero-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
     <h1><span class="h1-script h1-name">Louis Yvon</span><span data-vente class="h1-sub"> в&nbsp;один&nbsp;клик</span></h1>
     <p class="name-sub">поэт</p>
+    <span class="tri-line" aria-hidden="true"></span>
 
     <div class="poet">
       <div class="ph"><img id="poetPhoto" src="photo-poete.jpg" alt="Louis Yvon"><span class="orb"></span><span class="orb b"></span><span class="orb c"></span><svg class="ph-ring" viewBox="0 0 250 250" aria-hidden="true"><defs><path id="arcTop" d="M 27 125 A 98 98 0 0 1 223 125"/><path id="arcBot" d="M 13 125 A 112 112 0 0 0 237 125"/><linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8892e"/><stop offset=".5" stop-color="#fff2c4"/><stop offset="1" stop-color="#b8892e"/></linearGradient></defs><text class="ring-name"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Французский стих</textPath></text><text class="ring-job"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">индивидуальный подарок</textPath></text></svg></div>
@@ -553,6 +554,15 @@ async function partagerSite(){
   document.getElementById('nfName').textContent=f.n;
   document.getElementById('nfWhen').textContent=quand;
   var a=document.getElementById('nextFete'); a.href=f.u; a.style.display='flex';
+})();
+</script>
+<script>
+// Liseré tricolore : de la boucle du « L » de Louis à la fin du « n » d'Yvon
+(function(){
+  function fit(){ var h=document.querySelector('.h1-name'), l=document.querySelector('.tri-line'); if(!h||!l||!h.firstChild) return;
+    var r=document.createRange(); r.selectNodeContents(h); var b=r.getBoundingClientRect(), c=l.parentNode.getBoundingClientRect();
+    l.style.width=Math.round(b.width*0.94)+'px'; l.style.marginLeft=Math.round(b.left-c.left+b.width*0.03)+'px'; l.style.marginRight='0'; }
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit); addEventListener('load',fit);
 })();
 </script>
 <script src="fetes.js"></script>
