@@ -598,7 +598,7 @@ async function partagerSite(){
     var R=rects(), H=hero.getBoundingClientRect(), r=document.createRange(); r.selectNodeContents(sub);
     var st=r.getBoundingClientRect(), sb=sub.getBoundingClientRect();
     var S={x0:st.left-H.left,x1:st.right-H.left,y0:st.top-H.top,y1:st.bottom-H.top,l:sb.left-H.left,r:sb.right-H.left};
-    var h=R.ty1-R.ty0, T1=2400,G1=450,T2=900,G2=450,T3=1300,T=T1+G1+T2+G2+T3, k=[];
+    var h=R.ty1-R.ty0, T1=1500,G1=280,T2=550,G2=280,T3=800,T=T1+G1+T2+G2+T3, k=[];
     function ecrit(x0,x1,ymid,amp,cycles,t0,dur,n){for(var i=0;i<=n;i++){var u=i/n;
       k.push({left:x0+(x1-x0)*u+'px',top:ymid+amp*Math.sin(u*Math.PI*2*cycles)+'px',opacity:(t0||i)?1:0,offset:(t0+u*dur)/T});}}
     function clip(el,elL,elR,x0,x1,n){var c=[];for(var i=0;i<=n;i++){var u=i/n,x=x0+(x1-x0)*u;
@@ -617,7 +617,7 @@ async function partagerSite(){
     var la=line.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:T3,delay:T-T3,easing:'ease-in-out',fill:'forwards'});
     la.onfinish=function(){line.style.clipPath='';pen.getAnimations().forEach(function(a){a.cancel();});fin();};
   }
-  var lance=function(){setTimeout(go,600);};
+  var lance=function(){setTimeout(go,300);};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(lance);});
   addEventListener('resize',function(){if(fait)poser();});
 })();
