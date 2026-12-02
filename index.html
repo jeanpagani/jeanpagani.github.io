@@ -120,7 +120,7 @@ a{color:inherit}
 .signe .h1-name,.signe .name-sub{clip-path:inset(0 100% 0 0)}
 .signe .kremlin{opacity:0}
 .hero .kremlin{position:absolute;left:0;top:0;width:27px;height:42px;overflow:visible;pointer-events:none;z-index:2}
-.kremlin path{fill:none;stroke:url(#kremGold);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,214,120,.55))}
+.kremlin path{fill:none;stroke:url(#kremGold);stroke-width:1.15px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,214,120,.55))}
 .poet-gift .hero-kick{letter-spacing:2.2px;font-size:11.5px}
 .poet-gift{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(216,184,112,.18);width:100%}
 .hero-kick{text-align:center;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:0}
@@ -589,27 +589,29 @@ async function partagerSite(){
 })();
 </script>
 <script>
-// Le stylo signe « Louis Yvon », écrit « ПОЭТ », puis dessine une petite matriochka et reste posé à côté
+// Le stylo signe « Louis Yvon », écrit « ПОЭТ », puis dessine 5 matriochkas (de la toute petite à la grande)
 (function(){
   var html=document.documentElement, hero=document.querySelector('.hero'), name=document.querySelector('.h1-name'),
-      sub=document.querySelector('.name-sub'), krem=hero&&hero.querySelector('.kremlin'), kp=document.getElementById('kremPath'),
-      pen=hero&&hero.querySelector('.pen'), fait=false;
-  if(!hero||!name||!sub||!krem||!kp||!pen){html.classList.remove('signe');return;}
+      sub=document.querySelector('.name-sub'), base=hero&&hero.querySelector('.kremlin'), pen=hero&&hero.querySelector('.pen'), fait=false;
+  if(!hero||!name||!sub||!base||!pen){html.classList.remove('signe');return;}
+  var TAILLES=[10,13,17,22,27], dolls=[];
+  TAILLES.forEach(function(w,i){var sv=i===TAILLES.length-1?base:base.cloneNode(true);
+    if(sv!==base){var df=sv.querySelector('defs');if(df)df.remove();var pp=sv.querySelector('path');pp.removeAttribute('id');hero.insertBefore(sv,base);}
+    sv.style.width=w+'px';sv.style.height=(w*62/40)+'px';dolls.push({sv:sv,p:sv.querySelector('path'),w:w});});
   function rel(e,range){var H=hero.getBoundingClientRect(),b;if(range){var r=document.createRange();r.selectNodeContents(e);b=r.getBoundingClientRect();}else b=e.getBoundingClientRect();
     return {x0:b.left-H.left,x1:b.right-H.left,y0:b.top-H.top,y1:b.bottom-H.top};}
-  function placer(){var T=rel(name,true), w=T.x1-T.x0, h=T.y1-T.y0;
-    krem.style.left=(T.x1-w*.06-14)+'px'; krem.style.top=(T.y1-h*.27)+'px';}
-  var KW=27/40;
-  function kpt(len){var p=kp.getPointAtLength(len),K=rel(krem);return {x:K.x0+p.x*KW,y:K.y0+p.y*KW};}
-  function repos(){var K=rel(krem);return {x:K.x1+4,y:K.y1-2};}
+  function placer(){var T=rel(name,true), w=T.x1-T.x0, h=T.y1-T.y0, droite=T.x1-w*.06+13, bas=T.y1-h*.27+42, x=droite;
+    for(var i=dolls.length-1;i>=0;i--){var d=dolls[i];x-=d.w;d.sv.style.left=x+'px';d.sv.style.top=(bas-d.w*62/40)+'px';x-=3;}}
+  function dpt(d,len){var p=d.p.getPointAtLength(len),K=rel(d.sv),s=d.w/40;return {x:K.x0+p.x*s,y:K.y0+p.y*s};}
+  function repos(){var K=rel(dolls[dolls.length-1].sv);return {x:K.x1+4,y:K.y1-2};}
   function poser(){placer();var p=repos();pen.style.left=p.x+'px';pen.style.top=p.y+'px';pen.style.opacity=1;}
-  function fin(){fait=true;html.classList.remove('signe');kp.style.strokeDasharray='';kp.style.strokeDashoffset='';poser();}
+  function fin(){fait=true;html.classList.remove('signe');dolls.forEach(function(d){d.p.style.strokeDasharray='';d.p.style.strokeDashoffset='';});poser();}
   function go(){
     if(fait) return;
     placer();
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pen.animate||!kp.getTotalLength){fin();return;}
-    var N=rel(name,true), Nb=rel(name), S=rel(sub,true), Sb=rel(sub), L=kp.getTotalLength();
-    var h=N.y1-N.y0, T1=1500,G1=280,T2=550,G2=300,T3=1400,T=T1+G1+T2+G2+T3, k=[];
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pen.animate||!dolls[0].p.getTotalLength){fin();return;}
+    var N=rel(name,true), Nb=rel(name), S=rel(sub,true), Sb=rel(sub);
+    var h=N.y1-N.y0, T1=1500,G1=280,T2=550,G2=300,T3=2000,GD=90,T=T1+G1+T2+G2+T3, k=[];
     function ecrit(x0,x1,ymid,amp,cycles,t0,dur,n){for(var i=0;i<=n;i++){var u=i/n;
       k.push({left:x0+(x1-x0)*u+'px',top:ymid+amp*Math.sin(u*Math.PI*2*cycles)+'px',opacity:(t0||i)?1:0,offset:(t0+u*dur)/T});}}
     function clip(elR,x0,x1,n){var c=[];for(var i=0;i<=n;i++){var u=i/n,x=x0+(x1-x0)*u;
@@ -617,17 +619,24 @@ async function partagerSite(){
     ecrit(N.x0,N.x1,N.y0+h*.6,h*.2,10,0,T1,60);
     k.push({left:(N.x1+S.x0)/2+'px',top:(S.y0-h*.35)+'px',opacity:1,offset:(T1+G1*.5)/T});
     ecrit(S.x0,S.x1,(S.y0+S.y1)/2,(S.y1-S.y0)*.3,4,T1+G1,T2,24);
-    var p0=kpt(0); k.push({left:p0.x+'px',top:p0.y+'px',opacity:1,offset:(T1+G1+T2+G2)/T});
-    for(var i=1;i<=80;i++){var p=kpt(L*i/80);k.push({left:p.x+'px',top:p.y+'px',opacity:1,offset:(T1+G1+T2+G2+(T3-120)*i/80)/T});}
+    // durée de chaque poupée proportionnelle à sa taille
+    var tot=0; dolls.forEach(function(d){d.L=d.p.getTotalLength();tot+=d.w;});
+    var dispo=T3-120-GD*(dolls.length-1), t=T1+G1+T2+G2, anims=[];
+    dolls.forEach(function(d,j){var dur=dispo*d.w/tot, p0=dpt(d,0);
+      if(j>0) t+=GD;
+      k.push({left:p0.x+'px',top:p0.y+'px',opacity:1,offset:t/T});
+      var n=Math.max(20,Math.round(60*d.w/27));
+      for(var i=1;i<=n;i++){var p=dpt(d,d.L*i/n);k.push({left:p.x+'px',top:p.y+'px',opacity:1,offset:(t+dur*i/n)/T});}
+      d.p.style.strokeDasharray=d.L; d.p.style.strokeDashoffset=d.L;
+      anims.push([d,t,dur]); t+=dur;});
     var R=repos(); k.push({left:R.x+'px',top:R.y+'px',opacity:1,offset:1});
-    name.style.clipPath='inset(0 100% 0 0)'; sub.style.clipPath='inset(0 100% 0 0)';
-    kp.style.strokeDasharray=L; kp.style.strokeDashoffset=L; html.classList.remove('signe');
+    name.style.clipPath='inset(0 100% 0 0)'; sub.style.clipPath='inset(0 100% 0 0)'; html.classList.remove('signe');
     pen.animate(k,{duration:T,easing:'linear',fill:'forwards'});
     function joue(el,kf,dur,delay){el.animate(kf,{duration:dur,delay:delay,easing:'linear',fill:'forwards'}).onfinish=function(){el.style.clipPath='';};}
     joue(name,clip(Nb.x1,N.x0,N.x1,60),T1,0);
     joue(sub,clip(Sb.x1,S.x0,S.x1,24),T2,T1+G1);
-    var ka=kp.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:T3-120,delay:T1+G1+T2+G2,easing:'linear',fill:'forwards'});
-    setTimeout(function(){pen.getAnimations().forEach(function(a){a.cancel();});ka.cancel();fin();},T+80);
+    var da=anims.map(function(a){return a[0].p.animate([{strokeDashoffset:a[0].L},{strokeDashoffset:0}],{duration:a[2],delay:a[1],easing:'linear',fill:'forwards'});});
+    setTimeout(function(){pen.getAnimations().forEach(function(a){a.cancel();});da.forEach(function(a){a.cancel();});fin();},T+80);
   }
   var lance=function(){setTimeout(go,300);};
   (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(lance);});
