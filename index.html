@@ -145,6 +145,21 @@ a{color:inherit}
 .play{position:relative;overflow:hidden;width:auto;height:54px;padding:0 28px 0 8px;gap:12px;border-radius:50px!important;font:inherit;border:1px solid rgba(255,240,200,.55);background:linear-gradient(135deg,#f3dc9c 0%,#dfc07a 55%,#c9a45e 100%);color:#1a1626;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;box-shadow:0 6px 22px rgba(216,184,112,.28),inset 0 1px 0 rgba(255,255,255,.55);animation:pulse 3.2s ease-out infinite}.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}.play .ms{width:38px;height:38px;border-radius:50%;background:#141626;color:#f0d898;display:grid;place-items:center;font-size:26px!important;font-variation-settings:"FILL" 1}.play .play-lbl{font-family:var(--serif);font-style:italic;font-weight:600;font-size:18px;letter-spacing:.5px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,184,112,.45)}70%{box-shadow:0 0 0 12px rgba(216,184,112,0)}100%{box-shadow:0 0 0 0 rgba(216,184,112,0)}}
 
+/* ── Bouton « Слушать » discret et original ── */
+.poet .play{overflow:visible;height:44px;padding:0 16px 0 5px;gap:10px;background:rgba(216,184,112,.06);border:1px solid rgba(240,216,152,.45);color:#f0d898;box-shadow:none;animation:none}
+.poet .play::after{background:linear-gradient(100deg,transparent,rgba(255,240,200,.18),transparent);animation-duration:6s}
+.poet .play:hover{background:rgba(216,184,112,.12);border-color:rgba(240,216,152,.75)}
+.poet .play .ms{width:34px;height:34px;font-size:20px!important;background:linear-gradient(135deg,#f3dc9c,#c9a45e);color:#141626;box-shadow:0 0 0 0 rgba(240,216,152,.5);animation:playRing 2.8s ease-out infinite}
+@keyframes playRing{0%{box-shadow:0 0 0 0 rgba(240,216,152,.5)}70%,100%{box-shadow:0 0 0 9px rgba(240,216,152,0)}}
+.poet .play .play-lbl{font-family:'Great Vibes',var(--serif),cursive;font-style:normal;font-weight:400;font-size:24px;letter-spacing:.2px;color:#f3dc9c;line-height:1}
+.play-wave{display:inline-flex;align-items:center;gap:2px;height:16px;margin-left:2px}
+.play-wave i{width:2px;height:5px;border-radius:2px;background:#d8b870;opacity:.7}
+.play-wave i:nth-child(2){height:9px}.play-wave i:nth-child(3){height:13px}.play-wave i:nth-child(4){height:8px}.play-wave i:nth-child(5){height:4px}
+.play.is-on .play-wave i{animation:waveB .7s ease-in-out infinite alternate;opacity:1}
+.play.is-on .play-wave i:nth-child(2){animation-delay:.12s}.play.is-on .play-wave i:nth-child(3){animation-delay:.24s}.play.is-on .play-wave i:nth-child(4){animation-delay:.36s}.play.is-on .play-wave i:nth-child(5){animation-delay:.48s}
+@keyframes waveB{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.play.is-on .ms{animation:none}
+@media (prefers-reduced-motion:reduce){.poet .play .ms,.play-wave i{animation:none!important}}
 .ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 10px;border-radius:14px;font-weight:700;font-size:14px;text-decoration:none;text-align:center;line-height:1.2;transition:transform .2s}
 .btn:active{transform:scale(.97)}
@@ -299,7 +314,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
         <div class="bars" id="audioBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <p class="subs" id="subs" aria-live="polite"></p>
-      <button type="button" class="play" id="playBtn" onclick="toggleVoice()" aria-label="Слушать представление поэта"><span class="ms" id="playIcon">play_arrow</span><span class="play-lbl">Слушать</span></button>
+      <button type="button" class="play" id="playBtn" onclick="toggleVoice()" aria-label="Слушать представление поэта"><span class="ms" id="playIcon">play_arrow</span><span class="play-lbl">Слушать поэта</span><span class="play-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
     </div>
     <audio id="voiceAudio" src="presentation-poete.mp3" preload="auto"></audio>
     <audio id="bgMusic" src="musique-bg.mp3" loop preload="auto"></audio>
@@ -434,7 +449,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
 // ── Lecteur : musique puis voix du poète ──
 const voiceAudio=document.getElementById('voiceAudio');
 const bgMusic=document.getElementById('bgMusic');
-const playIcon=document.getElementById('playIcon');
+const playIcon=document.getElementById('playIcon'), playBtn=document.getElementById('playBtn');
 const audioBars=document.getElementById('audioBars');
 let playing=false, voiceTimer=null; const BG_VOL=0.28;
 function fadeVol(from,to,ms,cb){ const steps=40,delay=ms/steps; let i=0; bgMusic.volume=from;
@@ -475,13 +490,13 @@ voiceAudio.addEventListener('play',()=>{ ph.classList.add('speaking'); if(actx&&
 ['pause','ended'].forEach(ev=>voiceAudio.addEventListener(ev,()=>{ ph.classList.remove('speaking'); cancelAnimationFrame(raf); ph.style.setProperty('--lvl','0'); }));
 function toggleVoice(){
   initAnalyser(); if(actx&&actx.state==='suspended') actx.resume();
-  if(!playing){ playing=true; playIcon.textContent='pause'; audioBars.classList.add('on');
+  if(!playing){ playing=true; playIcon.textContent='pause'; playBtn.classList.add('is-on'); audioBars.classList.add('on');
     bgMusic.volume=BG_VOL; bgMusic.play().catch(()=>{});
     voiceTimer=setTimeout(()=>{ fadeVol(BG_VOL,0.06,2000,()=>{ voiceAudio.play().catch(()=>{}); }); },5000);
   } else { clearTimeout(voiceTimer); voiceAudio.pause(); fadeVol(BG_VOL,0,1500,()=>{ bgMusic.pause(); bgMusic.currentTime=0; });
-    playIcon.textContent='play_arrow'; audioBars.classList.remove('on'); playing=false; }
+    playIcon.textContent='play_arrow'; playBtn.classList.remove('is-on'); audioBars.classList.remove('on'); playing=false; }
 }
-voiceAudio.onended=()=>{ playIcon.textContent='play_arrow'; audioBars.classList.remove('on'); playing=false;
+voiceAudio.onended=()=>{ playIcon.textContent='play_arrow'; playBtn.classList.remove('is-on'); audioBars.classList.remove('on'); playing=false;
   fadeVol(BG_VOL,0,3000,()=>{ bgMusic.pause(); bgMusic.currentTime=0; }); };
 
 // ── Partager ──
