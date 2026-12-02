@@ -486,7 +486,7 @@ async function partagerSite(){
   FP_FETES.prochaines().forEach(function(f){
     if(n>=3 || vus[f.u]) return; vus[f.u]=1;
     var en_cours = f.fin && f.jours<=0;
-    if(f.jours>21 && !en_cours) return;
+    if(f.jours>31 && !en_cours) return;
     var tile=document.querySelector('a.tile[href="'+f.u+'"]'); if(!tile) return;
     var txt = en_cours ? 'сейчас!' : f.jours===0 ? 'сегодня!' : f.jours===1 ? 'завтра' : f.jours+' дн.';
     var b=document.createElement('span'); b.className='tile-soon'+(f.jours<=3?' urgent':''); b.innerHTML='<svg class="hg" viewBox="0 0 10 14" aria-hidden="true"><path d="M1 .6h8M1 13.4h8" stroke="#f0d898" stroke-width="1.2" stroke-linecap="round"/><path d="M2 1.2c0 3 2.2 4 2.6 5.8C4.2 8.8 2 9.8 2 12.8h6c0-3-2.2-4-2.6-5.8C5.8 5.2 8 4.2 8 1.2z" fill="rgba(240,216,152,.12)" stroke="#f0d898" stroke-width=".7"/><g class="st"><path d="M3 2.6h4c-.3 1.8-1.6 2.6-2 4.2-.4-1.6-1.7-2.4-2-4.2z" fill="#f6d27a"/></g><path class="fl" d="M5 6.8v5" stroke="#f6d27a" stroke-width=".6"/><g class="sb"><path d="M2.6 12.6c.4-1.6 1.6-2.2 2.4-2.6.8.4 2 1 2.4 2.6z" fill="#f6d27a"/></g></svg><span>'+txt+'</span>';
