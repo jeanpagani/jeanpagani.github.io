@@ -158,6 +158,10 @@ h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;
 .tile:hover .art,.tile:focus-visible .art{transform:scale(1.06) rotate(-4deg)}
 .tile.has-art{justify-content:flex-start;gap:8px;padding:8px 8px 10px}
 .tile-soon{position:relative;align-self:flex-start;margin:-4px 0 0 2px;max-width:100%;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 7px;border-radius:20px;font:800 14px/1.1 var(--sans);letter-spacing:.3px;color:#f6e2a6;background:rgba(10,12,24,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(240,216,152,.7);box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tile-soon.dore{color:#fff0b8;border-color:rgba(255,225,140,.95);background:rgba(20,16,6,.45);box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 12px rgba(255,214,120,.4)}
+.tile-soon.dore.pulse{animation:soonPulseG 1.4s ease-in-out infinite}
+@keyframes soonPulseG{50%{box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 20px rgba(255,214,120,.9)}}
+.tile.is-soon.dore-t{border-color:rgba(255,225,140,.9)!important;box-shadow:0 0 18px rgba(255,214,120,.35)}
 .tile-soon.vert{color:#8fe3a8;border-color:rgba(90,200,120,.9);background:rgba(8,40,20,.4);box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 10px rgba(80,200,120,.25)}
 .tile-soon.vert .hg path{stroke:#8fe3a8}.tile-soon.vert .hg .st path,.tile-soon.vert .hg .sb path{fill:#5fd17f}
 .tile.is-soon.vert-t{border-color:rgba(90,200,120,.8)!important;box-shadow:0 0 16px rgba(80,200,120,.25)}
@@ -498,7 +502,11 @@ async function partagerSite(){
     if(f.jours>31 && !en_cours) return;
     var tile=document.querySelector('a.tile[href="'+f.u+'"]'); if(!tile) return;
     var txt = en_cours ? 'сейчас!' : f.jours===0 ? 'сегодня!' : f.jours===1 ? 'завтра' : f.jours+' '+FP_FETES.jours(f.jours);
-    var b=document.createElement('span'); var niv = (en_cours||f.jours<=3) ? 'urgent' : f.jours<=10 ? 'orange' : 'vert'; b.className='tile-soon'+(niv?' '+niv:''); if(niv) tile.classList.add(niv+'-t'); b.innerHTML='<svg class="hg" viewBox="0 0 10 14" aria-hidden="true"><path d="M1 .6h8M1 13.4h8" stroke="#f0d898" stroke-width="1.2" stroke-linecap="round"/><path d="M2 1.2c0 3 2.2 4 2.6 5.8C4.2 8.8 2 9.8 2 12.8h6c0-3-2.2-4-2.6-5.8C5.8 5.2 8 4.2 8 1.2z" fill="rgba(240,216,152,.12)" stroke="#f0d898" stroke-width=".7"/><g class="st"><path d="M3 2.6h4c-.3 1.8-1.6 2.6-2 4.2-.4-1.6-1.7-2.4-2-4.2z" fill="#f6d27a"/></g><path class="fl" d="M5 6.8v5" stroke="#f6d27a" stroke-width=".6"/><g class="sb"><path d="M2.6 12.6c.4-1.6 1.6-2.2 2.4-2.6.8.4 2 1 2.4 2.6z" fill="#f6d27a"/></g></svg><span>'+txt+'</span>';
+    var b=document.createElement('span'); var niv = (en_cours||f.jours<=3) ? 'urgent' : f.jours<=10 ? 'orange' : 'vert';
+    // couleur de badge trop proche de celle de la tuile → doré, pour bien ressortir
+    var proche = { vert:['e'], orange:['o','c','g'], urgent:['r','p','c'] };
+    if (proche[niv].some(function(k){ return tile.classList.contains(k); })) niv = niv==='urgent' ? 'dore pulse' : 'dore';
+    b.className='tile-soon '+niv; tile.classList.add(niv.split(' ')[0]+'-t'); b.innerHTML='<svg class="hg" viewBox="0 0 10 14" aria-hidden="true"><path d="M1 .6h8M1 13.4h8" stroke="#f0d898" stroke-width="1.2" stroke-linecap="round"/><path d="M2 1.2c0 3 2.2 4 2.6 5.8C4.2 8.8 2 9.8 2 12.8h6c0-3-2.2-4-2.6-5.8C5.8 5.2 8 4.2 8 1.2z" fill="rgba(240,216,152,.12)" stroke="#f0d898" stroke-width=".7"/><g class="st"><path d="M3 2.6h4c-.3 1.8-1.6 2.6-2 4.2-.4-1.6-1.7-2.4-2-4.2z" fill="#f6d27a"/></g><path class="fl" d="M5 6.8v5" stroke="#f6d27a" stroke-width=".6"/><g class="sb"><path d="M2.6 12.6c.4-1.6 1.6-2.2 2.4-2.6.8.4 2 1 2.4 2.6z" fill="#f6d27a"/></g></svg><span>'+txt+'</span>';
     tile.appendChild(b); tile.classList.add('is-soon'); n++;
   });
 })();
