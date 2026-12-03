@@ -278,14 +278,6 @@ h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;
 .poem a{align-self:flex-start;font-weight:700;font-size:13px;color:var(--gold);text-decoration:none;padding:12px 0;margin:-8px 0}
 
 /* Mot du jour */
-.songs-card{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,rgba(216,184,112,.10),rgba(216,184,112,.02)),var(--soft);border:1px solid rgba(216,184,112,.45);border-radius:20px;padding:16px 18px;text-decoration:none;color:inherit}
-.songs-card .sc-play{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(216,184,112,.12)}
-.songs-card .sc-play svg{width:24px;height:24px;fill:#141626;margin-left:3px}
-.songs-card .sc-t{display:flex;flex-direction:column;min-width:0;gap:2px}
-.songs-card small{font-style:normal;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
-.songs-card b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:var(--gold-hi,#f0d898);line-height:1.2}
-.songs-card .sc-t>span{color:var(--muted);font-size:13px;font-style:italic}
-.songs-card .sc-go{margin-left:auto;color:var(--gold);font-size:22px}
 .word{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 16px}
 .word .l{display:flex;flex-direction:column;min-width:0}
 .word small{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
@@ -423,16 +415,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     </div>
   </section>
 
-  <!-- Chansons -->
-  <section class="reveal" style="display:flex;flex-direction:column;gap:14px">
-    <h2>Песни Louis Yvon</h2>
-    <a class="songs-card" href="pesni.html">
-      <span class="sc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="sc-t"><b>Мои стихи под музыку</b><span>Petit Miracle · Un monde qui ne demande rien · Bonne fête, papa</span></span>
-      <span class="sc-go">›</span>
-    </a>
-  </section>
-
   <!-- Mot du jour -->
   <section id="motJour" class="word reveal" style="display:none">
     <div class="l"><small>🇫🇷 СЛОВО ДНЯ</small><b id="mjWord"></b><span id="mjPron"></span></div>
@@ -458,7 +440,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     </div>
     <p class="seo-about" style="opacity:.62;font-size:12.5px;line-height:1.65;max-width:440px;text-align:center;margin:4px auto 6px">«Французская Поэзия» — стихи на французском языке с переводом на русский и живым голосом французского поэта Louis Yvon. Поздравления на день рождения, 8 Марта, Новый год, Рождество, свадьбу и юбилей. Подарок для тех, кто любит Францию и учит французский язык: слушайте произношение носителя языка и читайте перевод строка за строкой.</p>
     <div class="fb">Французская <em class="gold-shine" style="font-family:var(--serif)">Поэзия</em> · Louis Yvon</div>
-    <div style="opacity:.75;font-size:13px;line-height:1.7;max-width:420px"><a href="pesni.html" style="color:inherit">🎵 Песни</a> · <a href="kak-skazat.html" style="color:inherit">Как сказать по-французски →</a></div>
+    <div style="opacity:.75;font-size:13px;line-height:1.7;max-width:420px"><a href="kak-skazat.html" style="color:inherit">Как сказать по-французски →</a></div>
     <div style="opacity:.7">Poète Français · © <span id="annee">2026</span></div><script>document.getElementById("annee").textContent=new Date().getFullYear()</script>
   </footer>
 
