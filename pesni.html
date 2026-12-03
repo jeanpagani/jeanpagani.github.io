@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d0f1d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Песни Louis Yvon — французские стихи, ставшие песнями | Французская Поэзия</title>
+<meta name="description" content="Французские стихи Louis Yvon, ставшие песнями. Слушайте и читайте текст строка за строкой — на французском и с переводом на русский.">
+<link rel="canonical" href="https://jeanpagani.github.io/pesni.html">
+<meta property="og:title" content="Песни Louis Yvon">
+<meta property="og:image" content="https://jeanpagani.github.io/photo-poete.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1d;--card:#161a2e;--soft:#1c2138;--ink:#f3eee4;--muted:#b3b0bb;--gold:#d8b870;--gold-hi:#f0d898;--line:rgba(216,184,112,.22);
+--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Playfair Display',Georgia,serif;--poem:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:radial-gradient(60% 35% at 50% 0%,rgba(216,184,112,.10),transparent 70%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 60px;display:flex;flex-direction:column;gap:26px}
+a{color:var(--gold-hi)}
+.back{font-size:14px;text-decoration:none;color:var(--gold);align-self:flex-start;padding:8px 0}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+h1{font-size:clamp(28px,7.5vw,38px);line-height:1.15;font-weight:800;text-align:center;text-wrap:balance}
+h1 em{font-family:var(--serif);font-weight:600;color:var(--gold-hi)}
+h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;color:var(--gold-hi);text-wrap:balance}
+.lead{text-align:center;color:var(--muted)}
+.hero{background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.hero .fr{font-family:var(--serif);font-style:italic;font-size:clamp(44px,13vw,64px);color:var(--gold-hi);line-height:1.1}
+.hero .pr{font-size:22px;font-weight:700}
+.hero .ru{color:var(--muted)}
+.tip{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr;gap:2px}
+.ph .fr{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-hi)}
+.ph .pr{font-weight:700}
+.ph .ru{color:var(--muted);font-size:15px}
+.warn{background:rgba(224,96,79,.08);border:1px solid rgba(224,96,79,.45);border-radius:16px;padding:14px 16px}
+.warn b{color:#f2a090}
+.poem{background:var(--soft);border-radius:20px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.poem .fr{font-family:var(--poem);font-style:italic;font-size:21px;line-height:1.55;color:var(--gold-hi)}
+.poem .ru{font-family:var(--poem);font-style:italic;font-size:19px;line-height:1.55;color:var(--ink)}
+.poem .sig{font-size:14px;color:var(--gold)}
+.cta{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:50px;text-decoration:none;font-weight:700;border:1.5px solid var(--gold);color:var(--gold-hi);padding:0 20px;text-align:center}
+.btn.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;border:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+
+.song{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
+.song .num{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+.song h2{text-align:center;font-size:30px}
+.song .sub{text-align:center;color:var(--muted);font-style:italic;margin-top:-10px}
+.pl{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:50px;padding:8px 18px 8px 8px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center;cursor:pointer}
+.play svg{width:24px;height:24px;fill:#141626}
+.play .i-pause,.pl.on .i-play{display:none}.pl.on .i-pause{display:block}
+.bar{flex:1;height:4px;background:rgba(216,184,112,.2);border-radius:4px;cursor:pointer;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold-hi);border-radius:4px}
+.t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.lyr{text-align:center;padding:6px 0}
+.l{display:flex;flex-direction:column;margin:0 0 10px}
+.l .f{font-family:var(--poem);font-style:italic;font-size:clamp(19px,5.2vw,22px);color:var(--gold-hi);line-height:1.35}
+.l .r{font-style:italic;font-size:15px;color:#e2e9f1;opacity:.85;line-height:1.4}
+.gap{height:14px}
+.soon{text-align:center;color:var(--muted);font-style:italic}
+.sig{text-align:center;color:var(--gold);font-size:14px}
+</style>
+<script src="vitrine.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← Французская Поэзия</a>
+
+  <div class="kick">Стихи, ставшие песнями</div>
+  <h1>Песни <em>Louis Yvon</em></h1>
+  <p class="lead">Мои французские стихи — под музыку.<br>Слушайте и читайте строка за строкой, с переводом на русский.</p>
+
+  <section class="song">
+    <div class="num">Песня I</div>
+    <h2>Petit Miracle</h2>
+    <p class="sub">Маленькое чудо</p>
+    <div class="pl" data-src="chansons/petit-miracle.mp3">
+        <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="t">0:00</span>
+      </div>
+    <div class="lyr">
+        <p class="l"><span class="f">Derrière cette porte, le jour se repose,</span><span class="r">За этой дверью день прилёг устало,</span></p>
+        <p class="l"><span class="f">Le vent vient frôler les rideaux de lin,</span><span class="r">Ветер коснулся льняной бахромы,</span></p>
+        <p class="l"><span class="f">Et sur le vieux bois, comme des pétales de roses,</span><span class="r">И на старом дереве, как лепестки алые,</span></p>
+        <p class="l"><span class="f">La lumière danse… et s'efface en chemin.</span><span class="r">Свет танцует… и тает в объятьях тьмы.</span></p>
+        <div class="gap"></div>
+        <p class="l"><span class="f">Une ombre de feuilles respire sur le mur,</span><span class="r">Тень от листвы на стене оживает,</span></p>
+        <p class="l"><span class="f">Fragile, vivante, elle tremble… et s'en va…</span><span class="r">Хрупкая, тёплая — вздрогнет… и вновь уйдёт…</span></p>
+        <p class="l"><span class="f">Rien ne bouge, et pourtant tout murmure :</span><span class="r">Всё неподвижно, но всё что-то шепчет:</span></p>
+        <p class="l"><span class="f">L'instant est un souffle — il ne reviendra pas.</span><span class="r">Миг — только вздох, и он больше не придёт.</span></p>
+        <div class="gap"></div>
+        <p class="l"><span class="f">Alors je me tais, et je regarde encore</span><span class="r">И я замолкаю, и снова гляжу</span></p>
+        <p class="l"><span class="f">Ce petit miracle que personne ne voit :</span><span class="r">На маленькое чудо, незримое многим:</span></p>
+        <p class="l"><span class="f">Un rayon, un vent, une ombre d'or…</span><span class="r">Луч, ветерок, золотистая тень…</span></p>
+        <p class="l"><span class="f">La beauté du monde… à cet endroit.</span><span class="r">Красота мира… вот здесь, в этом месте.</span></p>
+    </div>
+    <div class="sig">Слова — Louis Yvon · музыка создана с помощью ИИ</div>
+  </section>
+
+  <section class="song">
+    <div class="num">Песня II</div>
+    <h2>Un monde qui ne demande rien</h2>
+    <p class="sub">Мир, который ничего не просит</p>
+    <div class="pl" data-src="chansons/un-monde-qui-ne-demande-rien.mp3">
+        <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="bar"><div class="fill"></div></div>
+        <span class="t">0:00</span>
+      </div>
+    <p class="soon">Текст песни — скоро.</p>
+    <div class="sig">Слова — Louis Yvon · музыка создана с помощью ИИ</div>
+  </section>
+
+  <h2 style="text-align:center">Хотите песню для близкого человека?</h2>
+  <p style="text-align:center">Я напишу французское стихотворение с его именем — и оно может стать песней, с переводом на русский.</p>
+  <div class="cta">
+    <a class="btn main" href="cartes/poeme-sur-mesure.html">🎵 Заказать стих-песню</a>
+    <a class="btn" href="https://t.me/FrancuzskayaPoeziyaKanal" data-libre>Канал в Telegram</a>
+  </div>
+
+  <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
+</main>
+<script>
+document.querySelectorAll('.pl').forEach(function(pl){
+  var a=new Audio(pl.dataset.src);a.preload='none';
+  var f=pl.querySelector('.fill'),t=pl.querySelector('.t'),bar=pl.querySelector('.bar');
+  function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  pl.querySelector('.play').onclick=function(){
+    document.querySelectorAll('.pl.on').forEach(function(o){if(o!==pl)o.querySelector('.play').click()});
+    if(a.paused){a.play();pl.classList.add('on')}else{a.pause();pl.classList.remove('on')}
+  };
+  a.ontimeupdate=function(){f.style.width=(a.currentTime/a.duration*100||0)+'%';t.textContent=mm(a.currentTime)};
+  a.onended=function(){pl.classList.remove('on')};
+  bar.onclick=function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration};
+});
+</script>
+</body>
+</html>
