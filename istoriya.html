@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   var slug=new URLSearchParams(location.search).get('s');
   var i=HISTOIRES.findIndex(function(x){return x.slug===slug});if(i<0)i=0;var s=HISTOIRES[i];
   document.title=s.fr+' · '+s.ru+' — Louis Yvon | Французская Поэзия';
-  var ph=document.getElementById('photo');if(s.photo)ph.innerHTML='<img src="istorii/'+s.photo+'" alt="'+s.fr+'">';else ph.style.display='none';
+  var ph=document.getElementById('photo');if(s.photo){ph.style.aspectRatio='auto';ph.style.background='#000';ph.innerHTML='<img src="istorii/'+s.photo+'" alt="'+s.fr+'" style="height:auto;object-fit:contain">';}else ph.style.display='none';
   var rows=s.lines.map(function(l){return l?'<p class="l" data-t="'+l[2]+'"><span class="f">'+l[0]+'</span><span class="r">'+l[1]+'</span></p>':'<div class="gap"></div>'}).join('');
   document.getElementById('song').innerHTML='<div class="ribbon"><span class="ribbon-ru">'+s.ru+'</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">'+s.fr+'</span></div>'+
    '<p class="auteur">'+s.auteur+'</p>'+(s.intro?'<p class="intro">'+s.intro+'</p>':'')+

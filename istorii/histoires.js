@@ -2,7 +2,7 @@
    Pour ajouter une histoire : copier un bloc { … }.
    photo : image dans istorii/ (vide = cadre sans photo) ; lines : ["français","russe","début en secondes"], null = espace. */
 window.HISTOIRES = [
- {slug:"le-corbeau-et-le-renard", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"",
+ {slug:"le-corbeau-et-le-renard", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"le-corbeau-et-le-renard.jpg",
   intro:"Эту басню в России знают по Крылову — «Ворона и сыр». А вот оригинал Лафонтена (1668), на французском.", lines:[
   ["Maître Corbeau, sur un arbre perché,", "Господин Ворон, сидя на дереве,", "4.1"],
   ["Tenait en son bec un fromage.", "Держал в клюве сыр.", "7.9"],
