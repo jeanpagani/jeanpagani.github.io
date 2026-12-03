@@ -54,6 +54,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .song .ribbon{padding:16px 0 12px !important}
 .song .ribbon .ribbon-ru{font-size:clamp(30px,8.5vw,42px) !important}
 .song .ribbon .ribbon-fr{font-size:clamp(26px,7.4vw,34px) !important}
+.tagline{text-align:center;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(21px,5.8vw,26px);line-height:1.35;color:var(--gold-hi);text-wrap:balance;margin-top:-6px}
+.lyr .l{transition:opacity .5s}
+.lyr .l .f,.lyr .l .r{transition:color .5s,text-shadow .5s,opacity .5s}
+.lyr.lplay .l{opacity:.42}
+.lyr.lplay .l.done{opacity:.7}
+.lyr.lplay .l.on{opacity:1}
+.lyr .l.on .f{color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}
+.lyr .l.on .r{color:#fff;opacity:1;text-shadow:0 0 12px rgba(210,230,255,.8)}
+.lyr .l[data-t]{cursor:pointer}
+.band{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));background:rgba(13,15,29,.94);border:1px solid rgba(216,184,112,.55);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px);transition:transform .45s ease;z-index:50}
+.band.show{transform:translate(-50%,0)}
+.band .bf{display:block;font-family:var(--poem);font-style:italic;font-size:20px;color:#fff4c2;line-height:1.3}
+.band .br{display:block;font-style:italic;font-size:15px;color:#e2e9f1;line-height:1.35;margin-top:2px}
 .song{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
 .song .num{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
 .song h2{text-align:center;font-size:30px}
@@ -82,6 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <div class="kick">Стихи, ставшие песнями</div>
   <div class="ribbon"><h1 style="font-size:inherit;font-weight:inherit;margin:0"><span class="ribbon-ru">Песни</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Louis Yvon</span></h1></div>
+  <p class="tagline">Подарите близким стихотворение —<br>а теперь и песню, по любому поводу</p>
   <p class="lead">Мои французские стихи — под музыку.<br>Слушайте и читайте строка за строкой, с переводом на русский.</p>
 
   <section class="song">
@@ -93,20 +107,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
         <span class="t">0:00</span>
       </div>
     <div class="lyr">
-        <p class="l"><span class="f">Derrière cette porte, le jour se repose,</span><span class="r">За этой дверью день прилёг устало,</span></p>
-        <p class="l"><span class="f">Le vent vient frôler les rideaux de lin,</span><span class="r">Ветер коснулся льняной бахромы,</span></p>
-        <p class="l"><span class="f">Et sur le vieux bois, comme des pétales de roses,</span><span class="r">И на старом дереве, как лепестки алые,</span></p>
-        <p class="l"><span class="f">La lumière danse… et s'efface en chemin.</span><span class="r">Свет танцует… и тает в объятьях тьмы.</span></p>
+        <p class="l" data-t="24.5"><span class="f">Derrière cette porte, le jour se repose,</span><span class="r">За этой дверью день прилёг устало,</span></p>
+        <p class="l" data-t="31.1"><span class="f">Le vent vient frôler les rideaux de lin,</span><span class="r">Ветер коснулся льняной бахромы,</span></p>
+        <p class="l" data-t="36.8"><span class="f">Et sur le vieux bois, comme des pétales de roses,</span><span class="r">И на старом дереве, как лепестки алые,</span></p>
+        <p class="l" data-t="42.1"><span class="f">La lumière danse… et s'efface en chemin.</span><span class="r">Свет танцует… и тает в объятьях тьмы.</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">Une ombre de feuilles respire sur le mur,</span><span class="r">Тень от листвы на стене оживает,</span></p>
-        <p class="l"><span class="f">Fragile, vivante, elle tremble… et s'en va…</span><span class="r">Хрупкая, тёплая — вздрогнет… и вновь уйдёт…</span></p>
-        <p class="l"><span class="f">Rien ne bouge, et pourtant tout murmure :</span><span class="r">Всё неподвижно, но всё что-то шепчет:</span></p>
-        <p class="l"><span class="f">L'instant est un souffle — il ne reviendra pas.</span><span class="r">Миг — только вздох, и он больше не придёт.</span></p>
+        <p class="l" data-t="52.2"><span class="f">Une ombre de feuilles respire sur le mur,</span><span class="r">Тень от листвы на стене оживает,</span></p>
+        <p class="l" data-t="59.2"><span class="f">Fragile, vivante, elle tremble… et s'en va…</span><span class="r">Хрупкая, тёплая — вздрогнет… и вновь уйдёт…</span></p>
+        <p class="l" data-t="64.3"><span class="f">Rien ne bouge, et pourtant tout murmure :</span><span class="r">Всё неподвижно, но всё что-то шепчет:</span></p>
+        <p class="l" data-t="68.7"><span class="f">L'instant est un souffle — il ne reviendra pas.</span><span class="r">Миг — только вздох, и он больше не придёт.</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">Alors je me tais, et je regarde encore</span><span class="r">И я замолкаю, и снова гляжу</span></p>
-        <p class="l"><span class="f">Ce petit miracle que personne ne voit :</span><span class="r">На маленькое чудо, незримое многим:</span></p>
-        <p class="l"><span class="f">Un rayon, un vent, une ombre d'or…</span><span class="r">Луч, ветерок, золотистая тень…</span></p>
-        <p class="l"><span class="f">La beauté du monde… à cet endroit.</span><span class="r">Красота мира… вот здесь, в этом месте.</span></p>
+        <p class="l" data-t="77.0,129.6"><span class="f">Alors je me tais, et je regarde encore</span><span class="r">И я замолкаю, и снова гляжу</span></p>
+        <p class="l" data-t="83.3,135.6"><span class="f">Ce petit miracle que personne ne voit :</span><span class="r">На маленькое чудо, незримое многим:</span></p>
+        <p class="l" data-t="87.7,140.4"><span class="f">Un rayon, un vent, une ombre d'or…</span><span class="r">Луч, ветерок, золотистая тень…</span></p>
+        <p class="l" data-t="93.9,146.3"><span class="f">La beauté du monde… à cet endroit.</span><span class="r">Красота мира… вот здесь, в этом месте.</span></p>
     </div>
     <div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>
   </section>
@@ -120,57 +134,63 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
         <span class="t">0:00</span>
       </div>
     <div class="lyr">
-        <p class="l"><span class="f">J'ai traversé les saisons</span><span class="r">Я прошёл сквозь времена года,</span></p>
-        <p class="l"><span class="f">comme on traverse un salon,</span><span class="r">как проходят через гостиную,</span></p>
-        <p class="l"><span class="f">avec cette lenteur un peu moqueuse</span><span class="r">с той чуть насмешливой неспешностью</span></p>
-        <p class="l"><span class="f">de celui qui n'est plus surpris.</span><span class="r">того, кто уже ничему не удивляется.</span></p>
-        <p class="l"><span class="f">Je suis venu d'ailleurs, porté par des mots choisis,</span><span class="r">Я пришёл издалека, ведомый избранными словами,</span></p>
-        <p class="l"><span class="f">et j'ai posé mes pas ici, dans cette immensité.</span><span class="r">и ступил сюда, в этот бескрайний простор.</span></p>
+        <p class="l" data-t="24.0"><span class="f">J'ai traversé les saisons</span><span class="r">Я прошёл сквозь времена года</span></p>
+        <p class="l" data-t="27.1"><span class="f">Comme on traverse un salon</span><span class="r">Как проходят через гостиную</span></p>
+        <p class="l" data-t="30.4"><span class="f">Avec cette lenteur moqueuse</span><span class="r">С той насмешливой неспешностью</span></p>
+        <p class="l" data-t="32.7"><span class="f">De celui qui n'est plus surpris</span><span class="r">Того, кто уже не удивляется</span></p>
+        <p class="l" data-t="35.5"><span class="f">Je suis venu d'ailleurs</span><span class="r">Я пришёл издалека</span></p>
+        <p class="l" data-t="37.4"><span class="f">J'ai porté des mots choisis</span><span class="r">Я принёс избранные слова</span></p>
+        <p class="l" data-t="40.3"><span class="f">J'ai posé mes pas ici</span><span class="r">Я ступил сюда</span></p>
+        <p class="l" data-t="43.0"><span class="f">Dans toute cette immensité</span><span class="r">В этот бескрайний простор</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">Un monde qui ne demande rien à l'étranger,</span><span class="r">Мир, который ничего не просит у чужестранца,</span></p>
-        <p class="l"><span class="f">sinon le respect silencieux</span><span class="r">кроме молчаливого почтения,</span></p>
-        <p class="l"><span class="f">qu'on doit aux choses trop grandes.</span><span class="r">которого заслуживает всё слишком великое.</span></p>
+        <p class="l" data-t="47.6"><span class="f">Un monde qui ne demande rien</span><span class="r">Мир, который ничего не просит</span></p>
+        <p class="l" data-t="50.1"><span class="f">À celui qui vient d'ailleurs</span><span class="r">У того, кто пришёл издалека,</span></p>
+        <p class="l" data-t="52.6"><span class="f">Que d'aimer avec respect</span><span class="r">Лишь любить с почтением</span></p>
+        <p class="l" data-t="55.2"><span class="f">Les choses qui sont trop grandes</span><span class="r">Всё, что слишком велико</span></p>
+        <p class="l" data-t="57.8"><span class="f">Faire entendre ma musique</span><span class="r">Дать услышать мою музыку</span></p>
+        <p class="l" data-t="60.6"><span class="f">Sans en expliquer le sens</span><span class="r">Не объясняя её смысла</span></p>
+        <p class="l" data-t="63.2"><span class="f">Et laisser la beauté seule</span><span class="r">И пусть красота одна</span></p>
+        <p class="l" data-t="65.9"><span class="f">Expliquer la beauté</span><span class="r">Объясняет красоту</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">Faire entendre une langue</span><span class="r">Дать услышать язык,</span></p>
-        <p class="l"><span class="f">sans jamais en expliquer le sens,</span><span class="r">ни разу не объясняя его смысла,</span></p>
-        <p class="l"><span class="f">et laisser la beauté de ce son suffire.</span><span class="r">и пусть красоты звука будет довольно.</span></p>
+        <p class="l" data-t="93.4"><span class="f">J'admire humblement</span><span class="r">Я смиренно любуюсь</span></p>
+        <p class="l" data-t="94.9"><span class="f">Cette terre rude et sauvage</span><span class="r">Этой суровой и дикой землёй</span></p>
+        <p class="l" data-t="98.0"><span class="f">Ces bouleaux qui plient sous les vents</span><span class="r">Берёзами, что гнутся под ветрами</span></p>
+        <p class="l" data-t="101.3"><span class="f">De ces contrées lointaines</span><span class="r">Далёких краёв</span></p>
+        <p class="l" data-t="104.0"><span class="f">Ces rivières lentes et larges</span><span class="r">Реками, медленными и широкими,</span></p>
+        <p class="l" data-t="106.9"><span class="f">Portant le ciel sur leur dos</span><span class="r">Несущими небо на спине</span></p>
+        <p class="l" data-t="109.4"><span class="f">Ces petites églises, vieilles églises</span><span class="r">Маленькими церквями, старыми церквями</span></p>
+        <p class="l" data-t="112.0"><span class="f">Aux planches toutes vermoulues</span><span class="r">С досками, источенными временем</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">J'admire humblement cette terre rude et sauvage,</span><span class="r">Я смиренно любуюсь этой суровой и дикой землёй:</span></p>
-        <p class="l"><span class="f">les bouleaux pliant sous la force</span><span class="r">берёзы гнутся под силой</span></p>
-        <p class="l"><span class="f">des vents puissants des contrées lointaines,</span><span class="r">могучих ветров далёких краёв,</span></p>
-        <p class="l"><span class="f">ces rivières lentes et larges</span><span class="r">реки, медленные и широкие,</span></p>
-        <p class="l"><span class="f">portant le ciel sur leur dos sans jamais se presser,</span><span class="r">несут небо на спине, никуда не спеша,</span></p>
-        <p class="l"><span class="f">ces petites églises aux planches vermoulues par le temps,</span><span class="r">маленькие церкви с источенными временем досками —</span></p>
-        <p class="l"><span class="f">témoins muets de tant de larmes et de rires,</span><span class="r">немые свидетели стольких слёз и смеха,</span></p>
-        <p class="l"><span class="f">de noces célébrées, de morts pleurés,</span><span class="r">сыгранных свадеб, оплаканных мёртвых,</span></p>
-        <p class="l"><span class="f">de guerres passées sans jamais les abattre,</span><span class="r">прошедших войн, что так и не сломили их,</span></p>
-        <p class="l"><span class="f">gardiennes fidèles de tout ce que les hommes oublient.</span><span class="r">верные хранительницы всего, что забывают люди.</span></p>
+        <p class="l" data-t="115.6"><span class="f">Témoins de nos morts et nos guerres</span><span class="r">Свидетелями наших мёртвых и наших войн</span></p>
+        <p class="l" data-t="118.1"><span class="f">Des célébrations et des pleurs</span><span class="r">Праздников и слёз</span></p>
+        <p class="l" data-t="120.9"><span class="f">Qui ne les ont pas abattues</span><span class="r">Что так и не сломили их</span></p>
+        <p class="l" data-t="124.2"><span class="f">Gardiennes de nos oublis</span><span class="r">Хранительницами того, что мы забыли</span></p>
+        <p class="l" data-t="126.3"><span class="f">Quand l'hiver les frappe sans pitié</span><span class="r">Когда зима бьёт их без жалости</span></p>
+        <p class="l" data-t="128.8"><span class="f">Dans sa violence blanche</span><span class="r">Своей белой яростью</span></p>
+        <p class="l" data-t="131.7"><span class="f">Les plaines sont immaculées</span><span class="r">Равнины нетронуто чисты</span></p>
+        <p class="l" data-t="134.7"><span class="f">Et la lumière a froid</span><span class="r">И даже свету холодно</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">L'hiver les frappe sans pitié,</span><span class="r">Зима бьёт их без жалости,</span></p>
-        <p class="l"><span class="f">la violence blanche des flocons</span><span class="r">белая ярость снежинок</span></p>
-        <p class="l"><span class="f">s'abattant comme une armée silencieuse,</span><span class="r">обрушивается, как безмолвное войско,</span></p>
-        <p class="l"><span class="f">les plaines vastes, glacées, immaculées et cruelles,</span><span class="r">равнины — бескрайние, ледяные, нетронутые и жестокие,</span></p>
-        <p class="l"><span class="f">où même la lumière semble avoir froid.</span><span class="r">где даже свету, кажется, холодно.</span></p>
+        <p class="l" data-t="161.5"><span class="f">Quand le printemps arrive</span><span class="r">Когда приходит весна</span></p>
+        <p class="l" data-t="164.3"><span class="f">La rivière se déchire</span><span class="r">Река ломает лёд</span></p>
+        <p class="l" data-t="167.0"><span class="f">Les bouleaux retrouvent leur sève</span><span class="r">Берёзы вновь наполняются соком</span></p>
+        <p class="l" data-t="170.0"><span class="f">Comme on retrouve un ami</span><span class="r">Как встречают старого друга</span></p>
+        <p class="l" data-t="172.6"><span class="f">Quand l'été rend tout brûlant</span><span class="r">Когда лето всё раскаляет</span></p>
+        <p class="l" data-t="175.1"><span class="f">Les fleurs et les bourgeons éclatent</span><span class="r">Цветы и почки раскрываются</span></p>
+        <p class="l" data-t="178.2"><span class="f">Comme le doux baiser d'une femme</span><span class="r">Как нежный поцелуй женщины</span></p>
+        <p class="l" data-t="180.5"><span class="f">Les rivières vont d'écluse en écluse</span><span class="r">Реки бегут от шлюза к шлюзу</span></p>
+        <p class="l" data-t="184.8"><span class="f">Comme un serpent de rocher en rocher</span><span class="r">Как змея, с камня на камень</span></p>
+        <p class="l" data-t="187.6"><span class="f">Et le pêcheur tend sa canne</span><span class="r">И рыбак закидывает удочку</span></p>
+        <p class="l" data-t="190.5"><span class="f">Comme une prière silencieuse</span><span class="r">Как безмолвную молитву</span></p>
+        <p class="l" data-t="192.8"><span class="f">À la proie qui se débat</span><span class="r">Добыче, что бьётся на леске</span></p>
+        <p class="l" data-t="195.7"><span class="f">Les bêtes des forêts reviennent</span><span class="r">Лесные звери возвращаются</span></p>
+        <p class="l" data-t="198.4"><span class="f">S'abreuver sans aucune peur</span><span class="r">На водопой без всякого страха</span></p>
         <div class="gap"></div>
-        <p class="l"><span class="f">Puis le printemps arrive comme un pardon :</span><span class="r">А потом весна приходит, как прощение:</span></p>
-        <p class="l"><span class="f">la glace se déchirant sur la rivière</span><span class="r">лёд разрывается на реке</span></p>
-        <p class="l"><span class="f">avec un bruit sourd, presque douloureux,</span><span class="r">с глухим, почти болезненным звуком,</span></p>
-        <p class="l"><span class="f">et les bouleaux retrouvant leur sève</span><span class="r">и берёзы вновь наполняются соком,</span></p>
-        <p class="l"><span class="f">comme on retrouve un vieil ami.</span><span class="r">как встречают старого друга.</span></p>
-        <div class="gap"></div>
-        <p class="l"><span class="f">L'été rend tout brûlant et généreux,</span><span class="r">Лето делает всё жарким и щедрым:</span></p>
-        <p class="l"><span class="f">les fleurs s'ouvrant, les bourgeons éclatant</span><span class="r">раскрываются цветы, лопаются почки,</span></p>
-        <p class="l"><span class="f">comme le baiser doux d'une femme,</span><span class="r">как нежный поцелуй женщины,</span></p>
-        <p class="l"><span class="f">les rivières gonflées de vie</span><span class="r">реки, полные жизни,</span></p>
-        <p class="l"><span class="f">se faufilant de vallée en vallée,</span><span class="r">пробираются из долины в долину,</span></p>
-        <p class="l"><span class="f">tel un serpent, de rocher en rocher,</span><span class="r">как змея, с камня на камень,</span></p>
-        <p class="l"><span class="f">le pêcheur tendant sa canne comme une prière silencieuse,</span><span class="r">рыбак закидывает удочку, как безмолвную молитву,</span></p>
-        <p class="l"><span class="f">guettant la proie qui se débat avec courage au bout du fil,</span><span class="r">и ждёт добычу, что храбро бьётся на леске,</span></p>
-        <p class="l"><span class="f">les bêtes des forêts revenant s'abreuver sans peur.</span><span class="r">а лесные звери без страха приходят на водопой.</span></p>
-        <div class="gap"></div>
-        <p class="l"><span class="f">Et moi, je suis là, insignifiant face à cela,</span><span class="r">А я — здесь, ничтожный перед всем этим,</span></p>
-        <p class="l"><span class="f">trop vieux déjà pour m'étonner,</span><span class="r">уже слишком старый, чтобы удивляться,</span></p>
-        <p class="l"><span class="f">trop vivant encore pour m'en aller.</span><span class="r">ещё слишком живой, чтобы уйти.</span></p>
+        <p class="l" data-t="201.2"><span class="f">Et moi je reste là</span><span class="r">А я остаюсь здесь</span></p>
+        <p class="l" data-t="204.6"><span class="f">Je reste là</span><span class="r">Остаюсь здесь</span></p>
+        <p class="l" data-t="208.0"><span class="f">Trop vieux déjà</span><span class="r">Уже слишком старый</span></p>
+        <p class="l" data-t="211.1"><span class="f">Pour m'étonner</span><span class="r">Чтобы удивляться</span></p>
+        <p class="l" data-t="213.6"><span class="f">Trop vivant encore</span><span class="r">Ещё слишком живой</span></p>
+        <p class="l" data-t="217.0"><span class="f">Pour m'en aller</span><span class="r">Чтобы уйти</span></p>
     </div>
     <div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>
   </section>
@@ -195,18 +215,39 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
+<div class="band" id="band"><span class="bf"></span><span class="br"></span></div>
 <script>
+var band=document.getElementById('band'),bf=band.querySelector('.bf'),br=band.querySelector('.br');
 document.querySelectorAll('.pl').forEach(function(pl){
   var a=new Audio(pl.dataset.src);a.preload='none';
   var f=pl.querySelector('.fill'),t=pl.querySelector('.t'),bar=pl.querySelector('.bar');
+  var lyr=pl.parentNode.querySelector('.lyr');
+  var tl=[];
+  if(lyr) lyr.querySelectorAll('.l[data-t]').forEach(function(l){
+    l.dataset.t.split(',').forEach(function(s){tl.push([parseFloat(s),l])});
+    l.onclick=function(){a.currentTime=parseFloat(l.dataset.t);if(a.paused)pl.querySelector('.play').click()};
+  });
+  tl.sort(function(x,y){return x[0]-y[0]});
+  var cur=null;
   function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function sync(){
+    if(!tl.length)return;
+    var now=a.currentTime,on=null;
+    for(var i=0;i<tl.length;i++){var nx=tl[i+1]?tl[i+1][0]:1e9;if(now>=tl[i][0]-.15&&now<Math.min(nx,tl[i][0]+7))on=tl[i][1]}
+    if(on===cur)return;cur=on;
+    lyr.querySelectorAll('.l').forEach(function(l){l.classList.remove('on')});
+    lyr.querySelectorAll('.l[data-t]').forEach(function(l){var s=parseFloat(l.dataset.t);l.classList.toggle('done',s<now&&l!==on)});
+    if(on){on.classList.add('on');bf.textContent=on.querySelector('.f').textContent;br.textContent=on.querySelector('.r').textContent;band.classList.add('show')}
+    else band.classList.remove('show');
+  }
   pl.querySelector('.play').onclick=function(){
     document.querySelectorAll('.pl.on').forEach(function(o){if(o!==pl)o.querySelector('.play').click()});
-    if(a.paused){a.play();pl.classList.add('on')}else{a.pause();pl.classList.remove('on')}
+    if(a.paused){a.play();pl.classList.add('on');if(tl.length)lyr.classList.add('lplay')}
+    else{a.pause();pl.classList.remove('on');band.classList.remove('show')}
   };
-  a.ontimeupdate=function(){f.style.width=(a.currentTime/a.duration*100||0)+'%';t.textContent=mm(a.currentTime)};
-  a.onended=function(){pl.classList.remove('on')};
-  bar.onclick=function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration};
+  a.ontimeupdate=function(){f.style.width=(a.currentTime/a.duration*100||0)+'%';t.textContent=mm(a.currentTime);if(!a.paused)sync()};
+  a.onended=function(){pl.classList.remove('on');band.classList.remove('show');if(lyr){lyr.classList.remove('lplay');lyr.querySelectorAll('.l').forEach(function(l){l.classList.remove('on','done')})}cur=null};
+  bar.onclick=function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;cur=undefined;sync()};
 });
 </script>
 </body>
