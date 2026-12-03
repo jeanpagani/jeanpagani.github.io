@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d0f1d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Песня — Louis Yvon | Французская Поэзия</title>
+<meta name="description" content="Французские стихи Louis Yvon, ставшие песнями. Слушайте и читайте текст строка за строкой — на французском и с переводом на русский.">
+<link rel="canonical" href="https://jeanpagani.github.io/pesnya.html">
+<meta property="og:title" content="Песни Louis Yvon">
+<meta property="og:image" content="https://jeanpagani.github.io/photo-poete.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1d;--card:#161a2e;--soft:#1c2138;--ink:#f3eee4;--muted:#b3b0bb;--gold:#d8b870;--gold-hi:#f0d898;--line:rgba(216,184,112,.22);
+--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Playfair Display',Georgia,serif;--poem:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:radial-gradient(60% 35% at 50% 0%,rgba(216,184,112,.10),transparent 70%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 60px;display:flex;flex-direction:column;gap:26px}
+a{color:var(--gold-hi)}
+.back{font-size:14px;text-decoration:none;color:var(--gold);align-self:flex-start;padding:8px 0}
+.kick{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+h1{font-size:clamp(28px,7.5vw,38px);line-height:1.15;font-weight:800;text-align:center;text-wrap:balance}
+h1 em{font-family:var(--serif);font-weight:600;color:var(--gold-hi)}
+h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;color:var(--gold-hi);text-wrap:balance}
+.lead{text-align:center;color:var(--muted)}
+.hero{background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.hero .fr{font-family:var(--serif);font-style:italic;font-size:clamp(44px,13vw,64px);color:var(--gold-hi);line-height:1.1}
+.hero .pr{font-size:22px;font-weight:700}
+.hero .ru{color:var(--muted)}
+.tip{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr;gap:2px}
+.ph .fr{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-hi)}
+.ph .pr{font-weight:700}
+.ph .ru{color:var(--muted);font-size:15px}
+.warn{background:rgba(224,96,79,.08);border:1px solid rgba(224,96,79,.45);border-radius:16px;padding:14px 16px}
+.warn b{color:#f2a090}
+.poem{background:var(--soft);border-radius:20px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.poem .fr{font-family:var(--poem);font-style:italic;font-size:21px;line-height:1.55;color:var(--gold-hi)}
+.poem .ru{font-family:var(--poem);font-style:italic;font-size:19px;line-height:1.55;color:var(--ink)}
+.poem .sig{font-size:14px;color:var(--gold)}
+.cta{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:50px;text-decoration:none;font-weight:700;border:1.5px solid var(--gold);color:var(--gold-hi);padding:0 20px;text-align:center}
+.btn.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;border:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+
+.ribbon{width:100%;text-align:center}
+.ribbon-ru,.ribbon-sep,.ribbon-fr{display:block}
+.song .ribbon{padding:16px 0 12px !important}
+.song .ribbon .ribbon-ru{font-size:clamp(30px,8.5vw,42px) !important}
+.song .ribbon .ribbon-fr{font-size:clamp(26px,7.4vw,34px) !important}
+.tagline{text-align:center;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(19px,5.2vw,23px);line-height:1.3;color:var(--gold-hi);text-wrap:balance;margin-top:-12px}
+.lyr .l{transition:opacity .5s}
+.lyr .l .f,.lyr .l .r{transition:color .5s,text-shadow .5s,opacity .5s}
+.lyr.lplay .l{opacity:.42}
+.lyr.lplay .l.done{opacity:.7}
+.lyr.lplay .l.on{opacity:1}
+.lyr .l.on .f{color:#fff4c2;text-shadow:0 0 14px rgba(255,214,120,.75)}
+.lyr .l.on .r{color:#fff;opacity:1;text-shadow:0 0 12px rgba(210,230,255,.8)}
+.lyr .l[data-t]{cursor:pointer}
+.band{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));background:rgba(13,15,29,.94);border:1px solid rgba(216,184,112,.55);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px);transition:transform .45s ease;z-index:50}
+.band.show{transform:translate(-50%,0)}
+.band .bf{display:block;font-family:var(--poem);font-style:italic;font-size:20px;color:#fff4c2;line-height:1.3}
+.band .br{display:block;font-style:italic;font-size:15px;color:#e2e9f1;line-height:1.35;margin-top:2px}
+.ribbon.top{padding:10px 0 8px !important}
+.ribbon.top h1{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap}
+.ribbon.top .ribbon-ru{font-size:clamp(34px,9.5vw,44px) !important;padding:0 !important}
+.ribbon.top .ribbon-fr{font-size:clamp(26px,7vw,32px) !important}
+.song{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
+.song .num{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+.song h2{text-align:center;font-size:30px}
+.song .sub{text-align:center;color:var(--muted);font-style:italic;margin-top:-10px}
+.pl{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:50px;padding:8px 18px 8px 8px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center;cursor:pointer}
+.play svg{width:24px;height:24px;fill:#141626}
+.play .i-pause,.pl.on .i-play{display:none}.pl.on .i-pause{display:block}
+.bar{flex:1;height:4px;background:rgba(216,184,112,.2);border-radius:4px;cursor:pointer;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold-hi);border-radius:4px}
+.t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.lyr{text-align:center;padding:6px 0}
+.l{display:flex;flex-direction:column;margin:0 0 10px}
+.l .f{font-family:var(--poem);font-style:italic;font-size:clamp(19px,5.2vw,22px);color:var(--gold-hi);line-height:1.35}
+.l .r{font-style:italic;font-size:15px;color:#e2e9f1;opacity:.85;line-height:1.4}
+.gap{height:14px}
+.soon{text-align:center;color:var(--muted);font-style:italic}
+.sig{text-align:center;color:var(--gold);font-size:14px}
+.songlist{display:flex;flex-direction:column;gap:10px}
+.srow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
+.srow:hover,.srow:active{border-color:rgba(216,184,112,.6);background:#1a1f36}
+.srow .sp{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center}
+.srow .sp svg{width:20px;height:20px;fill:#141626;margin-left:2px}
+.srow .st{display:flex;flex-direction:column;min-width:0;flex:1}
+.srow .sru{font-family:'Marck Script',var(--serif),cursive;font-size:24px;line-height:1.15;color:var(--gold-hi)}
+.srow .sfr{font-family:'Great Vibes',var(--poem),cursive;font-size:21px;line-height:1.2;color:#ead39b;opacity:.9}
+.srow .sd{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.back2{font-size:14px;text-decoration:none;color:var(--gold);align-self:flex-start;padding:8px 0}
+</style>
+<link rel="stylesheet" href="cartes/titres-glamour.css">
+<script src="vitrine.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="pesni.html">← Все песни</a>
+
+  <section class="song" id="song"></section>
+
+  <div class="cta">
+    <a class="btn main" href="cartes/poeme-sur-mesure.html">🎵 Заказать стих-песню</a>
+    <a class="btn" href="pesni.html">Все песни Louis Yvon</a>
+  </div>
+
+  <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
+</main>
+<script src="chansons/songs.js?v=1"></script>
+<script>
+(function(){
+  var slug=new URLSearchParams(location.search).get('s');
+  var i=SONGS.findIndex(function(x){return x.slug===slug});if(i<0)i=0;var s=SONGS[i];
+  document.title=s.fr+' · '+s.ru+' — Louis Yvon | Французская Поэзия';
+  var rows=s.lines.map(function(l){return l?'<p class="l" data-t="'+l[2]+'"><span class="f">'+l[0]+'</span><span class="r">'+l[1]+'</span></p>':'<div class="gap"></div>'}).join('');
+  document.getElementById('song').innerHTML='<div class="num">Песня '+['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][i]+'</div>'+
+   '<div class="ribbon"><span class="ribbon-ru">'+s.ru+'</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">'+s.fr+'</span></div>'+
+   '<div class="pl" data-src="chansons/'+s.slug+'.mp3"><button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="bar"><div class="fill"></div></div><span class="t">0:00</span></div>'+
+   '<div class="lyr">'+rows+'</div><div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>';
+})();
+</script>
+<div class="band" id="band"><span class="bf"></span><span class="br"></span></div>
+<script>
+var band=document.getElementById('band'),bf=band.querySelector('.bf'),br=band.querySelector('.br');
+document.querySelectorAll('.pl').forEach(function(pl){
+  var a=new Audio(pl.dataset.src);a.preload='none';
+  var f=pl.querySelector('.fill'),t=pl.querySelector('.t'),bar=pl.querySelector('.bar');
+  var lyr=pl.parentNode.querySelector('.lyr');
+  var tl=[];
+  if(lyr) lyr.querySelectorAll('.l[data-t]').forEach(function(l){
+    l.dataset.t.split(',').forEach(function(s){tl.push([parseFloat(s),l])});
+    l.onclick=function(){a.currentTime=parseFloat(l.dataset.t);if(a.paused)pl.querySelector('.play').click()};
+  });
+  tl.sort(function(x,y){return x[0]-y[0]});
+  var cur=null;
+  function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function sync(){
+    if(!tl.length)return;
+    var now=a.currentTime,on=null;
+    for(var i=0;i<tl.length;i++){var nx=tl[i+1]?tl[i+1][0]:1e9;if(now>=tl[i][0]-.15&&now<Math.min(nx,tl[i][0]+7))on=tl[i][1]}
+    if(on===cur)return;cur=on;
+    lyr.querySelectorAll('.l').forEach(function(l){l.classList.remove('on')});
+    lyr.querySelectorAll('.l[data-t]').forEach(function(l){var s=parseFloat(l.dataset.t);l.classList.toggle('done',s<now&&l!==on)});
+    if(on){on.classList.add('on');bf.textContent=on.querySelector('.f').textContent;br.textContent=on.querySelector('.r').textContent;band.classList.add('show')}
+    else band.classList.remove('show');
+  }
+  pl.querySelector('.play').onclick=function(){
+    document.querySelectorAll('.pl.on').forEach(function(o){if(o!==pl)o.querySelector('.play').click()});
+    if(a.paused){a.play();pl.classList.add('on');if(tl.length)lyr.classList.add('lplay')}
+    else{a.pause();pl.classList.remove('on');band.classList.remove('show')}
+  };
+  a.ontimeupdate=function(){f.style.width=(a.currentTime/a.duration*100||0)+'%';t.textContent=mm(a.currentTime);if(!a.paused)sync()};
+  a.onended=function(){pl.classList.remove('on');band.classList.remove('show');if(lyr){lyr.classList.remove('lplay');lyr.querySelectorAll('.l').forEach(function(l){l.classList.remove('on','done')})}cur=null};
+  bar.onclick=function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;cur=undefined;sync()};
+});
+</script>
+</body>
+</html>

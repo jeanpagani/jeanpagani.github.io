@@ -89,6 +89,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .gap{height:14px}
 .soon{text-align:center;color:var(--muted);font-style:italic}
 .sig{text-align:center;color:var(--gold);font-size:14px}
+.songlist{display:flex;flex-direction:column;gap:10px}
+.srow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
+.srow:hover,.srow:active{border-color:rgba(216,184,112,.6);background:#1a1f36}
+.srow .sp{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center}
+.srow .sp svg{width:20px;height:20px;fill:#141626;margin-left:2px}
+.srow .st{display:flex;flex-direction:column;min-width:0;flex:1}
+.srow .sru{font-family:'Marck Script',var(--serif),cursive;font-size:24px;line-height:1.15;color:var(--gold-hi)}
+.srow .sfr{font-family:'Great Vibes',var(--poem),cursive;font-size:21px;line-height:1.2;color:#ead39b;opacity:.9}
+.srow .sd{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.back2{font-size:14px;text-decoration:none;color:var(--gold);align-self:flex-start;padding:8px 0}
 </style>
 <link rel="stylesheet" href="cartes/titres-glamour.css">
 <script src="vitrine.js"></script>
@@ -100,134 +110,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   <div class="ribbon top"><h1 style="font-size:inherit;font-weight:inherit;margin:0"><span class="ribbon-ru">Песни</span><span class="ribbon-fr">Louis Yvon</span></h1></div>
   <p class="tagline">Подарите близким стихотворение —<br>а теперь и песню, по любому поводу</p>
 
-  <section class="song">
-    <div class="num">Песня I</div>
-    <div class="ribbon"><span class="ribbon-ru">Маленькое чудо</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Petit Miracle</span></div>
-    <div class="pl" data-src="chansons/petit-miracle.mp3">
-        <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-        <div class="bar"><div class="fill"></div></div>
-        <span class="t">0:00</span>
-      </div>
-    <div class="lyr">
-        <p class="l" data-t="24.5"><span class="f">Derrière cette porte, le jour se repose,</span><span class="r">За этой дверью день прилёг устало,</span></p>
-        <p class="l" data-t="31.1"><span class="f">Le vent vient frôler les rideaux de lin,</span><span class="r">Ветер коснулся льняной бахромы,</span></p>
-        <p class="l" data-t="36.8"><span class="f">Et sur le vieux bois, comme des pétales de roses,</span><span class="r">И на старом дереве, как лепестки алые,</span></p>
-        <p class="l" data-t="42.1"><span class="f">La lumière danse… et s'efface en chemin.</span><span class="r">Свет танцует… и тает в объятьях тьмы.</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="52.2"><span class="f">Une ombre de feuilles respire sur le mur,</span><span class="r">Тень от листвы на стене оживает,</span></p>
-        <p class="l" data-t="59.2"><span class="f">Fragile, vivante, elle tremble… et s'en va…</span><span class="r">Хрупкая, тёплая — вздрогнет… и вновь уйдёт…</span></p>
-        <p class="l" data-t="64.3"><span class="f">Rien ne bouge, et pourtant tout murmure :</span><span class="r">Всё неподвижно, но всё что-то шепчет:</span></p>
-        <p class="l" data-t="68.7"><span class="f">L'instant est un souffle — il ne reviendra pas.</span><span class="r">Миг — только вздох, и он больше не придёт.</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="77.0,129.6"><span class="f">Alors je me tais, et je regarde encore</span><span class="r">И я замолкаю, и снова гляжу</span></p>
-        <p class="l" data-t="83.3,135.6"><span class="f">Ce petit miracle que personne ne voit :</span><span class="r">На маленькое чудо, незримое многим:</span></p>
-        <p class="l" data-t="87.7,140.4"><span class="f">Un rayon, un vent, une ombre d'or…</span><span class="r">Луч, ветерок, золотистая тень…</span></p>
-        <p class="l" data-t="93.9,146.3"><span class="f">La beauté du monde… à cet endroit.</span><span class="r">Красота мира… вот здесь, в этом месте.</span></p>
-    </div>
-    <div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>
-  </section>
-
-  <section class="song">
-    <div class="num">Песня II</div>
-    <div class="ribbon"><span class="ribbon-ru">Мир, который ничего не просит</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Un monde qui ne demande rien</span></div>
-    <div class="pl" data-src="chansons/un-monde-qui-ne-demande-rien.mp3">
-        <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-        <div class="bar"><div class="fill"></div></div>
-        <span class="t">0:00</span>
-      </div>
-    <div class="lyr">
-        <p class="l" data-t="24.0"><span class="f">J'ai traversé les saisons</span><span class="r">Я прошёл сквозь времена года</span></p>
-        <p class="l" data-t="27.1"><span class="f">Comme on traverse un salon</span><span class="r">Как проходят через гостиную</span></p>
-        <p class="l" data-t="30.4"><span class="f">Avec cette lenteur moqueuse</span><span class="r">С той насмешливой неспешностью</span></p>
-        <p class="l" data-t="32.7"><span class="f">De celui qui n'est plus surpris</span><span class="r">Того, кто уже не удивляется</span></p>
-        <p class="l" data-t="35.5"><span class="f">Je suis venu d'ailleurs</span><span class="r">Я пришёл издалека</span></p>
-        <p class="l" data-t="37.4"><span class="f">J'ai porté des mots choisis</span><span class="r">Я принёс избранные слова</span></p>
-        <p class="l" data-t="40.3"><span class="f">J'ai posé mes pas ici</span><span class="r">Я ступил сюда</span></p>
-        <p class="l" data-t="43.0"><span class="f">Dans toute cette immensité</span><span class="r">В этот бескрайний простор</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="47.6"><span class="f">Un monde qui ne demande rien</span><span class="r">Мир, который ничего не просит</span></p>
-        <p class="l" data-t="50.1"><span class="f">À celui qui vient d'ailleurs</span><span class="r">У того, кто пришёл издалека,</span></p>
-        <p class="l" data-t="52.6"><span class="f">Que d'aimer avec respect</span><span class="r">Лишь любить с почтением</span></p>
-        <p class="l" data-t="55.2"><span class="f">Les choses qui sont trop grandes</span><span class="r">Всё, что слишком велико</span></p>
-        <p class="l" data-t="57.8"><span class="f">Faire entendre ma musique</span><span class="r">Дать услышать мою музыку</span></p>
-        <p class="l" data-t="60.6"><span class="f">Sans en expliquer le sens</span><span class="r">Не объясняя её смысла</span></p>
-        <p class="l" data-t="63.2"><span class="f">Et laisser la beauté seule</span><span class="r">И пусть красота одна</span></p>
-        <p class="l" data-t="65.9"><span class="f">Expliquer la beauté</span><span class="r">Объясняет красоту</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="93.4"><span class="f">J'admire humblement</span><span class="r">Я смиренно любуюсь</span></p>
-        <p class="l" data-t="94.9"><span class="f">Cette terre rude et sauvage</span><span class="r">Этой суровой и дикой землёй</span></p>
-        <p class="l" data-t="98.0"><span class="f">Ces bouleaux qui plient sous les vents</span><span class="r">Берёзами, что гнутся под ветрами</span></p>
-        <p class="l" data-t="101.3"><span class="f">De ces contrées lointaines</span><span class="r">Далёких краёв</span></p>
-        <p class="l" data-t="104.0"><span class="f">Ces rivières lentes et larges</span><span class="r">Реками, медленными и широкими,</span></p>
-        <p class="l" data-t="106.9"><span class="f">Portant le ciel sur leur dos</span><span class="r">Несущими небо на спине</span></p>
-        <p class="l" data-t="109.4"><span class="f">Ces petites églises, vieilles églises</span><span class="r">Маленькими церквями, старыми церквями</span></p>
-        <p class="l" data-t="112.0"><span class="f">Aux planches toutes vermoulues</span><span class="r">С досками, источенными временем</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="115.6"><span class="f">Témoins de nos morts et nos guerres</span><span class="r">Свидетелями наших мёртвых и наших войн</span></p>
-        <p class="l" data-t="118.1"><span class="f">Des célébrations et des pleurs</span><span class="r">Праздников и слёз</span></p>
-        <p class="l" data-t="120.9"><span class="f">Qui ne les ont pas abattues</span><span class="r">Что так и не сломили их</span></p>
-        <p class="l" data-t="124.2"><span class="f">Gardiennes de nos oublis</span><span class="r">Хранительницами того, что мы забыли</span></p>
-        <p class="l" data-t="126.3"><span class="f">Quand l'hiver les frappe sans pitié</span><span class="r">Когда зима бьёт их без жалости</span></p>
-        <p class="l" data-t="128.8"><span class="f">Dans sa violence blanche</span><span class="r">Своей белой яростью</span></p>
-        <p class="l" data-t="131.7"><span class="f">Les plaines sont immaculées</span><span class="r">Равнины нетронуто чисты</span></p>
-        <p class="l" data-t="134.7"><span class="f">Et la lumière a froid</span><span class="r">И даже свету холодно</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="161.5"><span class="f">Quand le printemps arrive</span><span class="r">Когда приходит весна</span></p>
-        <p class="l" data-t="164.3"><span class="f">La rivière se déchire</span><span class="r">Река ломает лёд</span></p>
-        <p class="l" data-t="167.0"><span class="f">Les bouleaux retrouvent leur sève</span><span class="r">Берёзы вновь наполняются соком</span></p>
-        <p class="l" data-t="170.0"><span class="f">Comme on retrouve un ami</span><span class="r">Как встречают старого друга</span></p>
-        <p class="l" data-t="172.6"><span class="f">Quand l'été rend tout brûlant</span><span class="r">Когда лето всё раскаляет</span></p>
-        <p class="l" data-t="175.1"><span class="f">Les fleurs et les bourgeons éclatent</span><span class="r">Цветы и почки раскрываются</span></p>
-        <p class="l" data-t="178.2"><span class="f">Comme le doux baiser d'une femme</span><span class="r">Как нежный поцелуй женщины</span></p>
-        <p class="l" data-t="180.5"><span class="f">Les rivières vont d'écluse en écluse</span><span class="r">Реки бегут от шлюза к шлюзу</span></p>
-        <p class="l" data-t="184.8"><span class="f">Comme un serpent de rocher en rocher</span><span class="r">Как змея, с камня на камень</span></p>
-        <p class="l" data-t="187.6"><span class="f">Et le pêcheur tend sa canne</span><span class="r">И рыбак закидывает удочку</span></p>
-        <p class="l" data-t="190.5"><span class="f">Comme une prière silencieuse</span><span class="r">Как безмолвную молитву</span></p>
-        <p class="l" data-t="192.8"><span class="f">À la proie qui se débat</span><span class="r">Добыче, что бьётся на леске</span></p>
-        <p class="l" data-t="195.7"><span class="f">Les bêtes des forêts reviennent</span><span class="r">Лесные звери возвращаются</span></p>
-        <p class="l" data-t="198.4"><span class="f">S'abreuver sans aucune peur</span><span class="r">На водопой без всякого страха</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="201.2"><span class="f">Et moi je reste là</span><span class="r">А я остаюсь здесь</span></p>
-        <p class="l" data-t="204.6"><span class="f">Je reste là</span><span class="r">Остаюсь здесь</span></p>
-        <p class="l" data-t="208.0"><span class="f">Trop vieux déjà</span><span class="r">Уже слишком старый</span></p>
-        <p class="l" data-t="211.1"><span class="f">Pour m'étonner</span><span class="r">Чтобы удивляться</span></p>
-        <p class="l" data-t="213.6"><span class="f">Trop vivant encore</span><span class="r">Ещё слишком живой</span></p>
-        <p class="l" data-t="217.0"><span class="f">Pour m'en aller</span><span class="r">Чтобы уйти</span></p>
-    </div>
-    <div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>
-  </section>
-
-  <section class="song">
-    <div class="num">Песня III</div>
-    <div class="ribbon"><span class="ribbon-ru">С праздником, папа</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Bonne fête, papa</span></div>
-    <div class="pl" data-src="chansons/bonne-fete-papa.mp3">
-        <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-        <div class="bar"><div class="fill"></div></div>
-        <span class="t">0:00</span>
-      </div>
-    <div class="lyr">
-        <p class="l" data-t="13.2"><span class="f">Pour toi, papa, qui fus mon tout premier rempart,</span><span class="r">Тебе, папа, — моей самой первой защите,</span></p>
-        <p class="l" data-t="19.8"><span class="f">Ce protecteur fidèle à l'ombre de mes pas,</span><span class="r">Верному стражу, что тенью шёл за мной,</span></p>
-        <p class="l" data-t="23.7"><span class="f">Toujours inquiet pour moi, veillant tôt comme tard,</span><span class="r">Тревожившемуся обо мне и рано, и поздно,</span></p>
-        <p class="l" data-t="29.0"><span class="f">Et cet ami sincère qui ne me juge pas.</span><span class="r">И другу искреннему, что меня не судит.</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="41.2"><span class="f">Ensemble nous avons pris le goût des départs,</span><span class="r">Вместе мы полюбили дальние дороги,</span></p>
-        <p class="l" data-t="45.6"><span class="f">Tu m'as ouvert les yeux sur les beautés du monde,</span><span class="r">Ты открыл мне глаза на красоту мира,</span></p>
-        <p class="l" data-t="48.7"><span class="f">M'apprenant à marcher sans peur vers d'autres phares,</span><span class="r">Учил идти без страха к другим маякам</span></p>
-        <p class="l" data-t="52.1"><span class="f">Le cœur empli de force et d'une paix profonde.</span><span class="r">С сердцем, полным силы и глубокого покоя.</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="60.2,135.6"><span class="f">Tu m'as dit : « Sois courageux, tiens-toi toujours debout,</span><span class="r">Ты говорил: «Будь смелым, всегда стой прямо,</span></p>
-        <p class="l" data-t="66.7,142.2"><span class="f">N'attends rien de personne et trace ton chemin. »</span><span class="r">Ни от кого ничего не жди — и иди своим путём».</span></p>
-        <p class="l" data-t="73.5,148.8"><span class="f">Cette belle liberté, je te la dois surtout,</span><span class="r">Этой прекрасной свободой я обязан тебе,</span></p>
-        <p class="l" data-t="80.2,155.5"><span class="f">C'est le plus grand trésor que tu mis dans ma main.</span><span class="r">Это самое большое сокровище, что ты вложил мне в руку.</span></p>
-        <div class="gap"></div>
-        <p class="l" data-t="89.1"><span class="f">En ce jour qui t'honore, je voulais te le dire :</span><span class="r">В этот день, что чествует тебя, я хотел сказать:</span></p>
-        <p class="l" data-t="93.9"><span class="f">Tu m'as offert bien plus que de simples promesses,</span><span class="r">Ты подарил мне гораздо больше, чем просто обещания,</span></p>
-        <p class="l" data-t="97.3"><span class="f">Tu m'as donné l'essentiel pour grandir et sourire,</span><span class="r">Ты дал мне главное — чтобы расти и улыбаться,</span></p>
-        <p class="l" data-t="100.8"><span class="f">Le plus beau des cadeaux — une vie de tendresse.</span><span class="r">Самый прекрасный подарок — жизнь, полную нежности.</span></p>
-    </div>
-    <div class="sig">Стихи и слова — Louis Yvon · музыка и голос — в соавторстве с ИИ</div>
-  </section>
+  <nav class="songlist" id="songlist"></nav>
 
   <h2 style="text-align:center">Хотите песню для близкого человека?</h2>
   <p style="text-align:center">Я напишу французское стихотворение с его именем — и оно может стать песней, с переводом на русский.</p>
@@ -249,6 +132,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
+<script src="chansons/songs.js?v=1"></script>
+<script>
+(function(){
+  function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
+  var h='';SONGS.forEach(function(s){
+    h+='<a class="srow" href="pesnya.html?s='+s.slug+'"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span></span><span class="sd">'+mm(s.dur)+'</span></a>';
+  });
+  document.getElementById('songlist').innerHTML=h;
+})();
+</script>
 <div class="band" id="band"><span class="bf"></span><span class="br"></span></div>
 <script>
 var band=document.getElementById('band'),bf=band.querySelector('.bf'),br=band.querySelector('.br');
