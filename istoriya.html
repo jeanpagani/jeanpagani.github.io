@@ -136,6 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
    '<p class="auteur">'+s.auteur+'</p>'+(s.intro?'<p class="intro">'+s.intro+'</p>':'')+
    '<div class="pl" data-src="istorii/'+s.slug+'.mp3"><button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="bar"><div class="fill"></div></div><span class="t">0:00</span></div>'+
    '<div class="lyr">'+rows+'</div><div class="sig">Читает Louis Yvon · Lu par Louis Yvon</div>';
+  if(s.photo){var au=document.querySelector('#song .auteur');au.parentNode.insertBefore(ph,au.nextSibling);ph.style.margin='16px 0 6px';}
 })();
 </script>
 <div class="band" id="band"><span class="bf"></span><span class="br"></span></div>
