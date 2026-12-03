@@ -49,6 +49,11 @@ h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;col
 .btn.main{background:linear-gradient(135deg,#f3dc9c,#d8b870);color:#141626;border:0}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
+.ribbon{width:100%;text-align:center}
+.ribbon-ru,.ribbon-sep,.ribbon-fr{display:block}
+.song .ribbon{padding:16px 0 12px !important}
+.song .ribbon .ribbon-ru{font-size:clamp(30px,8.5vw,42px) !important}
+.song .ribbon .ribbon-fr{font-size:clamp(26px,7.4vw,34px) !important}
 .song{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
 .song .num{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
 .song h2{text-align:center;font-size:30px}
@@ -68,6 +73,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .soon{text-align:center;color:var(--muted);font-style:italic}
 .sig{text-align:center;color:var(--gold);font-size:14px}
 </style>
+<link rel="stylesheet" href="cartes/titres-glamour.css">
 <script src="vitrine.js"></script>
 </head>
 <body>
@@ -75,13 +81,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   <a class="back" href="index.html">← Французская Поэзия</a>
 
   <div class="kick">Стихи, ставшие песнями</div>
-  <h1>Песни <em>Louis Yvon</em></h1>
+  <div class="ribbon"><h1 style="font-size:inherit;font-weight:inherit;margin:0"><span class="ribbon-ru">Песни</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Louis Yvon</span></h1></div>
   <p class="lead">Мои французские стихи — под музыку.<br>Слушайте и читайте строка за строкой, с переводом на русский.</p>
 
   <section class="song">
     <div class="num">Песня I</div>
-    <h2>Petit Miracle</h2>
-    <p class="sub">Маленькое чудо</p>
+    <div class="ribbon"><span class="ribbon-ru">Маленькое чудо</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Petit Miracle</span></div>
     <div class="pl" data-src="chansons/petit-miracle.mp3">
         <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         <div class="bar"><div class="fill"></div></div>
@@ -108,8 +113,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <section class="song">
     <div class="num">Песня II</div>
-    <h2>Un monde qui ne demande rien</h2>
-    <p class="sub">Мир, который ничего не просит</p>
+    <div class="ribbon"><span class="ribbon-ru">Мир, который ничего не просит</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Un monde qui ne demande rien</span></div>
     <div class="pl" data-src="chansons/un-monde-qui-ne-demande-rien.mp3">
         <button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         <div class="bar"><div class="fill"></div></div>
