@@ -29,7 +29,7 @@ window.HISTOIRES = [
   ["Le Corbeau, honteux et confus,", "Ворон, пристыженный и смущённый,", "77.80-81.45"],
   ["Jura, mais un peu tard, qu'on ne l'y prendrait plus.", "Поклялся — но слишком поздно, — что больше не попадётся.", "81.70-88.22"],
  ]},
- {slug:"parus", cat:"ru", ru:"Парус", fr:"La Voile", auteur:"Михаил Лермонтов · 1832", dur:0, photo:"",
+ {slug:"parus", cat:"ru", ru:"Парус", fr:"La Voile", auteur:"Михаил Лермонтов · 1832", dur:0, photo:"parus.jpg", photoCredit:"Картина · Иван Айвазовский", photoMax:320,
   intro:"«Белеет парус одинокой…» — эти строки в России знают наизусть. Я читаю стихотворение по-французски, а оригинал Лермонтова — ниже.",
   trad:"Французский перевод · Traduction française",
   lines:[
