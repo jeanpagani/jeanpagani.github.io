@@ -104,6 +104,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .auteur{text-align:center;color:var(--muted);font-size:14px;letter-spacing:1px;margin-top:-8px}
 .intro{text-align:center;color:var(--ink);font-size:15px;line-height:1.6;font-style:italic;opacity:.9}
 .srow .sa{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-top:2px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px 0 4px;text-align:center}.cat span{font-family:'Marck Script',var(--serif),cursive;font-style:normal;font-weight:400;font-size:28px;color:var(--gold-hi)}.cat small{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .invite{text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold-hi);line-height:1.4}
 </style>
 <link rel="stylesheet" href="cartes/titres-glamour.css">
@@ -114,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   <a class="back" href="index.html">← Французская Поэзия</a>
 
   <div class="ribbon"><h1 style="font-size:inherit;font-weight:inherit;margin:0"><span class="ribbon-ru">Короткие истории</span><span class="ribbon-sep">✦ · ✦</span><span class="ribbon-fr">Histoires courtes</span></h1></div>
-  <p class="tagline">Басни, сказки и легенды на французском —<br>читаю я сам, с переводом на русский</p>
+  <p class="tagline">Басни и стихи французских и русских поэтов —<br>читаю я сам, по-французски</p>
 
   <nav class="songlist" id="songlist"></nav>
 
@@ -126,13 +127,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
-<script src="istorii/histoires.js?v=1"></script>
+<script src="istorii/histoires.js?v=3"></script>
 <script>
 (function(){
   function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
-  var h='';HISTOIRES.forEach(function(s){
-    h+='<a class="srow" href="istoriya.html?s='+s.slug+'"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+mm(s.dur)+'</span></a>';
-  });
+  function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
+  var cats=[['fr','Французские стихи','Poèmes français'],['ru','Русские стихи','Poèmes russes']],h='';
+  cats.forEach(function(c){var l=HISTOIRES.filter(function(s){return (s.cat||'fr')===c[0]});if(!l.length)return;
+    h+='<h2 class="cat"><span>'+c[1]+'</span><small>'+c[2]+'</small></h2>'+l.map(row).join('');});
   document.getElementById('songlist').innerHTML=h;
 })();
 </script>

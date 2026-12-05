@@ -1,8 +1,10 @@
 /* Короткие истории — liste des histoires.
    Pour ajouter une histoire : copier un bloc { … }.
+   cat : "fr" = poèmes français, "ru" = poèmes russes (lus en français, original russe affiché à part dans orig).
+   dur : 0 = pas encore enregistré (le lecteur affiche « Запись скоро »).
    photo : image dans istorii/ (vide = cadre sans photo) ; lines : ["français","russe","début-fin en secondes"], null = espace. */
 window.HISTOIRES = [
- {slug:"le-corbeau-et-le-renard", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"le-corbeau-et-le-renard.jpg",
+ {slug:"le-corbeau-et-le-renard", cat:"fr", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"le-corbeau-et-le-renard.jpg",
   intro:"Эту басню в России знают по Крылову — «Ворона и сыр». А вот оригинал Лафонтена (1668), на французском.", lines:[
   ["Maître Corbeau, sur un arbre perché,", "Господин Ворон, сидя на дереве,", "4.10-6.74"],
   ["Tenait en son bec un fromage.", "Держал в клюве сыр.", "7.90-10.32"],
@@ -26,5 +28,32 @@ window.HISTOIRES = [
   null,
   ["Le Corbeau, honteux et confus,", "Ворон, пристыженный и смущённый,", "77.80-81.45"],
   ["Jura, mais un peu tard, qu'on ne l'y prendrait plus.", "Поклялся — но слишком поздно, — что больше не попадётся.", "81.70-88.22"],
- ]}
+ ]},
+ {slug:"parus", cat:"ru", ru:"Парус", fr:"La Voile", auteur:"Михаил Лермонтов · 1832", dur:0, photo:"",
+  intro:"«Белеет парус одинокой…» — эти строки в России знают наизусть. Я читаю стихотворение по-французски, а оригинал Лермонтова — ниже.",
+  trad:"Французский перевод · Traduction française",
+  lines:[
+  ["Seule, une voile blanche luit", null, ""],
+  ["Dans la brume bleue de la mer…", null, ""],
+  ["Que cherche-t-elle loin d'ici ?", null, ""],
+  ["Qu'a-t-elle laissé de si cher ?", null, ""],
+  null,
+  ["Le vent siffle, le flot s'ébat,", null, ""],
+  ["Le mât se courbe, grince et crie…", null, ""],
+  ["Hélas ! le bonheur, ce n'est pas", null, ""],
+  ["Ce qu'elle cherche — ou ce qu'elle fuit !", null, ""],
+  null,
+  ["Sous elle, un clair et bleu sillage,", null, ""],
+  ["Sur elle, un soleil d'or là-haut…", null, ""],
+  ["Mais la rebelle veut l'orage,", null, ""],
+  ["Comme si l'orage était repos !", null, ""],
+  ],
+  origTitre:"Оригинал · М. Ю. Лермонтов, 1832",
+  orig:[
+  "Белеет парус одинокой","В тумане моря голубом!..","Что ищет он в стране далекой?","Что кинул он в краю родном?..",
+  "",
+  "Играют волны — ветер свищет,","И мачта гнется и скрыпит…","Увы! он счастия не ищет","И не от счастия бежит!",
+  "",
+  "Под ним струя светлей лазури,","Над ним луч солнца золотой…","А он, мятежный, просит бури,","Как будто в бурях есть покой!"
+  ]}
 ];
