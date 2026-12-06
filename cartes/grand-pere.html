@@ -195,8 +195,7 @@ function toggleAudio(){
     return;
   }
   if(!isPlaying){
-    isPlaying=true;playIcon.textContent='⏸';bgMusic.volume=BASE_VOL;bgMusic.play().catch(()=>{});
-    voiceTimer=setTimeout(()=>{fadeVol(BASE_VOL,LOW_VOL,700,()=>audio.play().catch(()=>{}));},800);
+    isPlaying=true;playIcon.textContent='⏸';bgMusic.volume=LOW_VOL;bgMusic.play().catch(()=>{});audio.play().catch(()=>{});
   }else{
     isPlaying=false;clearTimeout(voiceTimer);clearTimeout(endTimer);clearInterval(fadeIv);
     audio.pause();audio.currentTime=0;bgMusic.pause();bgMusic.volume=BASE_VOL;playIcon.textContent='▶';
