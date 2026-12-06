@@ -49,7 +49,7 @@
   var st = document.createElement('style');
   st.textContent =
     '.poem-fr{position:relative}' +
-    '.ls-t{display:inline-block;font-size:.97em;line-height:1.35;margin:0 0 .6em;color:#e2e9f1;opacity:.95;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
+    '.ls-t{display:inline-block;font-size:1.12em;line-height:1.4;margin:0 0 .6em;color:#e2e9f1;opacity:.95;font-style:italic;transition:opacity .5s,color .5s,text-shadow .5s;cursor:pointer}' +
     '.ls-play .ls-t{opacity:.5}.ls-play .ls-t.done,.ls-play .ls-t.on{opacity:1}' +
     '.ls-t .w{transition:color .35s,text-shadow .35s,opacity .35s}.ls-play .ls-t.on .w{opacity:.45}' +
     '.ls-play .ls-t.on .w.lit,.ls-play .ls-t.done .w{opacity:1;color:#fff;text-shadow:0 0 12px rgba(210,230,255,.9),0 0 3px rgba(255,255,255,.6)}' +

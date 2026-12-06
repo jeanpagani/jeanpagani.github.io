@@ -20,7 +20,7 @@
   var st = document.createElement('style');
   st.textContent = '.poem-fr{font-size:clamp(19px,5.3vw,24px)!important}' +
     '.poem-fr .ls-l{display:inline-block;line-height:1.4;margin-top:.2em}' +
-    '.poem-fr .ls-t{display:inline-block;font-size:.97em;line-height:1.35;margin:0 0 .6em;color:#e2e9f1;opacity:.95;font-style:italic}';
+    '.poem-fr .ls-t{display:inline-block;font-size:1em;line-height:1.4;margin:0 0 .6em;color:#e2e9f1;opacity:.95;font-style:italic}';
   document.head.appendChild(st);
   ruBox.style.display = 'none';
   var prev = ruBox.previousElementSibling, next = ruBox.nextElementSibling;
