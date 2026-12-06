@@ -31,7 +31,7 @@ var MODE_VITRINE = true;
   if (!MODE_VITRINE) return;
 
   // Pages entièrement réservées à la vente → remplacées par « Скоро »
-  var PAGES_VENTE = ['commande.html', 'certificat.html', 'avis.html', 'telegram.html', 'poeme-sur-mesure.html'];
+  var PAGES_VENTE = ['commande.html', 'certificat.html', 'avis.html', 'telegram.html', 'poeme-sur-mesure.html', 'masterclass.html'];
   var page = location.pathname.split('/').pop() || 'index.html';
   var pageVente = PAGES_VENTE.indexOf(page) !== -1;
 
