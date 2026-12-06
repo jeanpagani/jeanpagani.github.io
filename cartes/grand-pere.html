@@ -180,8 +180,8 @@ const BASE_VOL=0.85, LOW_VOL=0.4;
 let voiceTimer,endTimer,fadeIv,isPlaying=false;
 function fadeVol(from,to,ms,cb){
   clearInterval(fadeIv);
-  const steps=40,delay=ms/steps;let i=0;bgMusic.volume=from;
-  fadeIv=setInterval(()=>{i++;bgMusic.volume=Math.max(0,Math.min(BASE_VOL,from+(to-from)*i/steps));if(i>=steps){clearInterval(fadeIv);bgMusic.volume=to;if(cb)cb();}},delay);
+  const steps=Math.max(40,Math.round(ms/50)),delay=ms/steps;let i=0;bgMusic.volume=from;
+  fadeIv=setInterval(()=>{i++;const p=(1-Math.cos(Math.PI*i/steps))/2;bgMusic.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(i>=steps){clearInterval(fadeIv);bgMusic.volume=to;if(cb)cb();}},delay);
 }
 // Tant que l'enregistrement de ce poème n'existe pas, le bouton joue seulement la musique.
 let noVoice=false;
@@ -195,14 +195,15 @@ function toggleAudio(){
     return;
   }
   if(!isPlaying){
-    isPlaying=true;playIcon.textContent='⏸';bgMusic.volume=BASE_VOL;bgMusic.play().catch(()=>{});
+    isPlaying=true;clearTimeout(endTimer);clearInterval(fadeIv);playIcon.textContent='⏸';bgMusic.volume=BASE_VOL;bgMusic.play().catch(()=>{});
     voiceTimer=setTimeout(()=>{fadeVol(BASE_VOL,LOW_VOL,700,()=>audio.play().catch(()=>{}));},2300);
   }else{
     isPlaying=false;clearTimeout(voiceTimer);clearTimeout(endTimer);clearInterval(fadeIv);
     audio.pause();audio.currentTime=0;bgMusic.pause();bgMusic.volume=BASE_VOL;playIcon.textContent='▶';
   }
 }
-audio.onended=()=>{isPlaying=false;playIcon.textContent='▶';endTimer=setTimeout(()=>{fadeVol(LOW_VOL,0,3000,()=>{bgMusic.pause();bgMusic.volume=BASE_VOL;bgMusic.currentTime=0;});},3000);};
+audio.onended=()=>{isPlaying=false;playIcon.textContent='▶';
+  fadeVol(LOW_VOL,0.7,2000,()=>{endTimer=setTimeout(()=>{fadeVol(0.7,0,8000,()=>{bgMusic.pause();bgMusic.volume=BASE_VOL;bgMusic.currentTime=0;});},2500);});};
 
 
 </script>
