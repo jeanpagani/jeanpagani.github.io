@@ -88,7 +88,7 @@
   var CONF = {
     bougies:   { items: ['bougie'], n: 12, size: [16, 26], dur: [16, 24], up: true, sway: 26, spin: 12 },
     mimosa:    { items: ['mimosa'], n: 18, size: [26, 42], dur: [10, 16], sway: 60, spin: 540 },
-    defenseur: { items: ['etoileRouge', 'etoileOr', 'etoileOr', 'laurier'], n: 14, size: [12, 24], dur: [14, 22], sway: 45, spin: 360 },
+    defenseur: { items: ['etoileOr', 'etoileOr', 'laurier', 'laurier'], n: 14, size: [12, 24], dur: [14, 22], sway: 45, spin: 360 },
     koliadki:  { items: ['etoileBaton', 'lanterne', 'moufleR', 'accordeon', 'chapka', 'moufleB'], n: 8, size: [28, 40], dur: [16, 24], sway: 40, spin: 140 },
     noel:      { items: ['renne', 'kdo1', 'traineau', 'kdo2', 'renne', 'kdo3'], n: 8, size: [30, 46], dur: [15, 22], sway: 45, spin: 50 },
     femme:     { items: ['mimosa', 'tulipe1', 'huit', 'tulipe2', 'perceneige', 'tulipe3', 'mimosa'], n: 9, size: [22, 36], dur: [12, 19], sway: 50, spin: 220 },
