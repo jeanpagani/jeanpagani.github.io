@@ -82,6 +82,15 @@ h1{font-family:'Marck Script',cursive;font-weight:400;font-size:52px;color:var(-
 .pill.on{animation:pulse 1s infinite}.pill:disabled{opacity:.4}
 .pill.gold{background:linear-gradient(135deg,#f0d898,#b8892e);color:#1a1d33;box-shadow:none;margin-top:10px}
 .stanza{width:100%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#fff4c2;text-align:center;line-height:1.45;margin-bottom:6px}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 14px}
+.lamp .bulb{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3d55,#1a1c2e);border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;transition:all .3s}
+.lamp b{font-size:17px;color:#cfc9bd;font-weight:700;text-align:center}
+.lamp.listen .bulb{background:radial-gradient(circle at 35% 30%,#fff0b8,#c99a45);border-color:#fff0b8;box-shadow:0 0 30px rgba(240,200,100,.7)}.lamp.listen b{color:var(--gold2)}
+.lamp.wait .bulb{background:radial-gradient(circle at 35% 30%,#9fc4ff,#3a6fd8);opacity:.5}
+.lamp.speak .bulb{background:radial-gradient(circle at 35% 30%,#bfe0ff,#2f7df6);border-color:#cfe6ff;animation:glow 1s infinite}.lamp.speak b{color:#9fd0ff;font-size:22px}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(80,160,255,.6)}50%{box-shadow:0 0 44px 10px rgba(80,160,255,.9)}}
+.lamp.ok .bulb{background:radial-gradient(circle at 35% 30%,#8ff0a0,#2f9e4b);box-shadow:0 0 30px rgba(80,220,120,.7)}.lamp.ok b{color:#8ff0a0}
+.lamp.ko .bulb{background:radial-gradient(circle at 35% 30%,#ff8a80,#c62828);box-shadow:0 0 30px rgba(230,70,60,.6)}.lamp.ko b{color:#ff9a90}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .days div{text-align:center;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 2px}
 .days em{display:block;font-size:20px;font-style:normal}.days span{font-size:10.5px;color:var(--quiet)}
@@ -175,15 +184,15 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
   <p class="tip">Читайте вслух. Забыли слово? Нажмите на линию — оно появится.</p>
 </div>
 
-<div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Послушайте и повторите</p></div></div>
+<div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Слушайте 🎧 — потом говорите 🎤</p></div></div>
 <div class="card mic say" id="say">
   <div class="ru" id="sayN" style="margin:0">Строчка 1 из 8</div>
   <div class="line" id="sayLine"></div>
   <div class="ru" id="sayRu"></div>
-  <button class="pill gold" id="sayListen" style="margin:0 0 10px">① 🎧 Послушать</button>
-  <button class="pill" id="sayBtn">② 🎤 Повторить</button>
-  <div class="res" id="sayRes"></div>
-  <button class="pill gold" id="sayNext" style="display:none">Следующая строчка →</button>
+  <div class="lamp" id="lamp"><div class="bulb"></div><b id="lampT">Нажмите «Начать»</b></div>
+  <button class="pill gold" id="sayGo">▶ Начать</button>
+  <button class="pill" id="sayMic" style="display:none">🎤 Нажмите и говорите</button>
+  <button class="pill gold" id="sayNext" style="display:none;background:none;border:1.5px solid var(--gold);color:var(--gold2)">Следующая строчка →</button>
   <div class="bravo" id="bravo"><b>Браво !</b>Вы прочитали всё стихотворение по-французски. Прочитайте его дедушке ❤️</div>
 </div>
 
@@ -236,11 +245,11 @@ var got={};function star(k){if(got[k])return;got[k]=1;var n=Object.keys(got).len
 var P=document.getElementById('poem');
 P.innerHTML=L.map(function(l,i){return (i==4?'<div class="gap"></div>':'')+'<div class="v" id="v'+i+'"><div class="t"><div class="f">'+l[0]+'</div><div class="r">'+l[1]+'</div></div><button class="rep" data-i="'+i+'">🔁</button></div>'}).join('');
 var A=document.getElementById('aud'),K=1,stopAt=0,src='';
-function play(s,k,from,to){if(src!==s){A.src=s;src=s}K=k;stopAt=to||0;var go=function(){A.currentTime=from||0;A.play()};if(A.readyState>0)go();else{A.addEventListener('loadedmetadata',go,{once:true});A.load()}}
+var onStop=null;function play(s,k,from,to){onStop=null;if(src!==s){A.src=s;src=s}K=k;stopAt=to||0;var go=function(){A.currentTime=from||0;A.play()};if(A.readyState>0)go();else{A.addEventListener('loadedmetadata',go,{once:true});A.load()}}
 function clearUI(){document.querySelectorAll('.big button,.rep').forEach(function(x){x.classList.remove('on')})}
 document.querySelectorAll('.big button').forEach(function(b){b.onclick=function(){var was=b.classList.contains('on')&&!A.paused;A.pause();clearUI();if(was)return;b.classList.add('on');play(b.dataset.src,+b.dataset.k,0,0);star('ecoute')}});
 document.querySelectorAll('.rep').forEach(function(b){b.onclick=function(){var l=L[+b.dataset.i];A.pause();clearUI();b.classList.add('on');play(SLOW,1.25,Math.max(0,(l[2]-0.2)*1.25),(l[3]+0.3)*1.25);star('ecoute')}});
-A.ontimeupdate=function(){if(stopAt&&A.currentTime>=stopAt){A.pause();clearUI()}var t=A.currentTime/K;L.forEach(function(l,i){document.getElementById('v'+i).classList.toggle('on',!A.paused&&K!==0&&src!==url&&t>=l[2]-0.15&&t<=l[3]+0.35)})};
+A.ontimeupdate=function(){if(stopAt&&A.currentTime>=stopAt){A.pause();clearUI();stopAt=0;if(onStop){var f=onStop;onStop=null;f()}}var t=A.currentTime/K;L.forEach(function(l,i){document.getElementById('v'+i).classList.toggle('on',!A.paused&&K!==0&&src!==url&&t>=l[2]-0.15&&t<=l[3]+0.35)})};
 A.onended=function(){if(chain&&src===url){chain=false;tip.textContent='🎧 А теперь — автор';play(NORMAL,1,0,16.6);setTimeout(function(){document.getElementById('bravo').classList.add('show')},1500);return}clearUI();document.querySelectorAll('.v').forEach(function(v){v.classList.remove('on')})};
 var AC=null;function snd(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime;
  if(ok){[880,1320].forEach(function(f,k){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+k*.09);g.gain.linearRampToValueAtTime(.18,t+k*.09+.01);g.gain.exponentialRampToValueAtTime(.001,t+k*.09+.35);o.connect(g).connect(AC.destination);o.start(t+k*.09);o.stop(t+k*.09+.4)})}
@@ -257,32 +266,37 @@ words.forEach(function(w){w.onclick=function(){w.classList.toggle('hid')}});
 document.querySelectorAll('.lvl button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lvl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');level(+b.dataset.l)}});
 star('debut');
 (function(){
- var SR=window.SpeechRecognition||window.webkitSpeechRecognition,i=0,busy=false;
- var lineEl=document.getElementById('sayLine'),ruEl=document.getElementById('sayRu'),btn=document.getElementById('sayBtn'),res=document.getElementById('sayRes');
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,i=0,busy=false,started=false,guard=0;
+ var lineEl=document.getElementById('sayLine'),ruEl=document.getElementById('sayRu'),go=document.getElementById('sayGo'),mic=document.getElementById('sayMic'),nx=document.getElementById('sayNext'),lamp=document.getElementById('lamp'),lampT=document.getElementById('lampT'),bulb=lamp.querySelector('.bulb');
  function norm(w){return w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
  function toks(t){return t.replace(/['’]/g,' ').split(/\s+/).map(norm).filter(Boolean)}
  var NUM={'100':'cent','1':'un','2':'deux'};
- var nx=document.getElementById('sayNext');
- function show(){var l=L[i];document.getElementById('sayN').textContent='Строчка '+(i+1)+' из 8';lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=l[1];res.innerHTML='';btn.textContent='② 🎤 Повторить';nx.style.display='none'}
- document.getElementById('sayListen').onclick=function(){if(busy)return;var l=L[i];A.pause();clearUI();play(NORMAL,1,Math.max(0,l[2]-0.15),l[3]+0.35);star('ecoute')};
+ function L8(st,ic,tx){lamp.className='lamp '+st;bulb.textContent=ic;lampT.textContent=tx}
+ function show(){var l=L[i];document.getElementById('sayN').textContent='Строчка '+(i+1)+' из 8';lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=l[1];L8('','','Нажмите «Начать»');go.textContent='▶ Начать';go.style.display='block';mic.style.display='none';nx.style.display='none'}
  nx.onclick=function(){if(busy)return;i=(i+1)%8;show()};
  show();
- if(!SR){btn.disabled=true;res.innerHTML='<span>Эта игра работает в Chrome или Safari. Откройте страницу там 🙂</span>';return}
- btn.onclick=function(){
-  if(busy)return;A.pause();var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;busy=true;
-  btn.classList.add('on');btn.textContent='👂 Говорите…';res.innerHTML='';
-  lineEl.querySelectorAll('span').forEach(function(s){s.className=''});
+ if(!SR){go.disabled=true;L8('','🙂','Эта игра работает в Chrome или Safari');return}
+ function listen(){
+  var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;started=false;
+  L8('wait','🎤','Приготовьтесь…');mic.style.display='none';
   var heard={},got=false;
+  r.onaudiostart=function(){started=true;clearTimeout(guard);L8('speak','🎤','Говорите!')};
   r.onresult=function(e){got=true;for(var k=0;k<e.results[0].length;k++)toks(e.results[0][k].transcript).forEach(function(t){heard[NUM[t]||t]=1})};
-  r.onerror=function(e){res.innerHTML='<span>'+(e.error=='not-allowed'?'Разрешите доступ к микрофону':'Не расслышал 🙈 Попробуйте ещё раз, чуть громче')+'</span>'};
-  r.onend=function(){busy=false;btn.classList.remove('on');btn.textContent='② 🎤 Повторить ещё раз';if(!got)return;nx.style.display='block';nx.textContent=i==7?'↺ Сначала':'Следующая строчка →';if(i==7)document.getElementById('bravo').classList.add('show');
-   var spans=lineEl.querySelectorAll('span'),tot=0,ok=0;
-   spans.forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var good=ts.every(function(t){return heard[t]});tot++;if(good)ok++;s.className=good?'ok':'bad'});
-   var p=ok/tot,g=p>=.75;snd(g?1:0);
-   res.innerHTML=g?'<div class="sig g">✓</div><span>Браво! Хорошо сказано 🇫🇷</span>':'<div class="sig r">✗</div><span>Почти! Послушайте ещё раз и повторите</span>';
-   if(g)star('parle')};
-  try{r.start()}catch(_){busy=false;btn.classList.remove('on')}
- };
+  r.onerror=function(e){if(e.error=='not-allowed')L8('ko','🎤','Разрешите доступ к микрофону')};
+  r.onend=function(){clearTimeout(guard);busy=false;go.textContent='↻ Ещё раз';go.style.display='block';
+   if(!got){if(!started){mic.style.display='block';go.style.display='none';L8('','🎤','Нажмите кнопку и говорите')}else L8('ko','🙈','Не расслышал. Ещё раз, чуть громче');return}
+   nx.style.display='block';nx.textContent=i==7?'↺ Сначала':'Следующая строчка →';if(i==7)document.getElementById('bravo').classList.add('show');
+   var tot=0,ok=0;lineEl.querySelectorAll('span').forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var g=ts.every(function(t){return heard[t]});tot++;if(g)ok++;s.className=g?'ok':'bad'});
+   var g=ok/tot>=.75;snd(g?1:0);
+   if(g){L8('ok','✓','Браво! Хорошо сказано');star('parle')}else L8('ko','✗','Почти! Послушайте и попробуйте ещё');
+  };
+  busy=true;
+  try{r.start();guard=setTimeout(function(){if(!started){try{r.abort()}catch(_){}}},3000)}catch(_){busy=false;mic.style.display='block';go.style.display='none';L8('','🎤','Нажмите кнопку и говорите')}
+ }
+ go.onclick=function(){if(busy)return;busy=true;var l=L[i];go.style.display='none';nx.style.display='none';
+  lineEl.querySelectorAll('span').forEach(function(s){s.className=''});
+  L8('listen','🎧','Слушайте…');A.pause();clearUI();play(NORMAL,1,Math.max(0,l[2]-0.15),l[3]+0.35);onStop=function(){setTimeout(listen,250)};star('ecoute')};
+ mic.onclick=function(){if(busy)return;listen()};
 })();
 
 var url='',chain=false;
