@@ -176,7 +176,7 @@ for (let i = 0; i < 12; i++) {
 const audio = document.getElementById('poemAudio');
 const bgMusic = document.getElementById('bgMusic');
 const playIcon = document.getElementById('playIcon');
-const BASE_VOL=0.22, LOW_VOL=0.08;
+const BASE_VOL=0.9, LOW_VOL=0.4;
 let voiceTimer,endTimer,fadeIv,isPlaying=false;
 function fadeVol(from,to,ms,cb){
   clearInterval(fadeIv);
@@ -190,7 +190,7 @@ audio.addEventListener('error',setNoVoice);
 if(audio.error) setNoVoice();
 function toggleAudio(){
   if(noVoice){
-    if(!isPlaying){ isPlaying=true; playIcon.textContent='⏸'; bgMusic.volume=BASE_VOL*2; bgMusic.play().catch(()=>{}); }
+    if(!isPlaying){ isPlaying=true; playIcon.textContent='⏸'; bgMusic.volume=Math.min(1,BASE_VOL*2); bgMusic.play().catch(()=>{}); }
     else { isPlaying=false; bgMusic.pause(); playIcon.textContent='▶'; }
     return;
   }
