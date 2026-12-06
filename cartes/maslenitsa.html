@@ -262,7 +262,7 @@
       <div style="font-size:11.5px;color:rgba(255,244,225,.78);margin-top:3px;letter-spacing:.2px;">Читает Луи Ивон</div>
     </div>
   </div>
-  <audio id="poemAudio" src="poeme-maslenitsa.mp3"></audio>
+  <audio id="poemAudio" src="poeme-maslenitsa.mp3?v=2"></audio>
   <audio id="bgMusic" src="sergequadrado-russian-pancake-88765.mp3" loop></audio>
 
   <div class="divider">
@@ -336,7 +336,7 @@
 <script>
 // ── Pétales ──
 const petalsEl = document.getElementById('petals');
-const petalIcons = ['☀️','✦','🥞','❄','✧'];
+const petalIcons = ['✦','❄','✧','❄'];
 for (let i = 0; i < 20; i++) {
   const p = document.createElement('div');
   p.className = 'petal';
@@ -400,6 +400,7 @@ audio.onended=()=>{isPlaying=false;playIcon.textContent='▶';endTimer=setTimeou
 
 
 </script>
+<script src="deco-volantes.js?v=11" data-deco="maslenitsa"></script>
 <script src="../fetes.js"></script>
 <script src="rappel.js"></script>
 <script>window.LS_POINTER={svg:'<svg viewBox="0 0 26 26" width="100%" height="100%"><defs><radialGradient id="pcg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#b8892e"/></radialGradient></defs><circle cx="13" cy="13" r="11.5" fill="#1a1d33" stroke="url(#pcg)" stroke-width="2"/><path d="M13 4.5l2.6 8.5L13 21.5 10.4 13z" fill="#d8b870"/><path d="M13 4.5l2.6 8.5h-5.2z" fill="#e0604f"/><circle cx="13" cy="13" r="1.4" fill="#fff1c4"/></svg>',w:18,h:18,dx:9,dy:5};</script>
