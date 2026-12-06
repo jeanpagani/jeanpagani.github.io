@@ -179,8 +179,8 @@ function toggleAudio() {
     isPlaying = true; playIcon.textContent = "⏸";
     bgMusic.volume = BASE_VOL; bgMusic.play().catch(function(){});
     voiceTimer = setTimeout(function() {
-      fadeVol(BASE_VOL, LOW_VOL, 2000, function() { audio.play().catch(function(){}); });
-    }, 5000);
+      fadeVol(BASE_VOL, LOW_VOL, 1200, function() { audio.play().catch(function(){}); });
+    }, 1300);
   } else {
     isPlaying = false; clearTimeout(voiceTimer); clearTimeout(endTimer); clearInterval(fadeIv);
     audio.pause(); audio.currentTime = 0; bgMusic.pause(); bgMusic.volume = BASE_VOL; playIcon.textContent = "▶";
