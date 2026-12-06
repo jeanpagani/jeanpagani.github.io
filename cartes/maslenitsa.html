@@ -262,7 +262,7 @@
       <div style="font-size:11.5px;color:rgba(255,244,225,.78);margin-top:3px;letter-spacing:.2px;">Читает Луи Ивон</div>
     </div>
   </div>
-  <audio id="poemAudio" src="poeme-maslenitsa.mp3?v=2"></audio>
+  <audio id="poemAudio" src="poeme-maslenitsa.mp3?v=3"></audio>
   <audio id="bgMusic" src="sergequadrado-russian-pancake-88765.mp3" loop></audio>
 
   <div class="divider">
@@ -290,7 +290,7 @@
   </div>
 
   <!-- Poème français -->
-  <div class="poem-fr" data-sync="1.45-4.90;6.22-9.02;9.92-12.80;13.90-17.02;18.76-21.96;23.50-26.12;27.20-30.36;30.84-34.34">
+  <div class="poem-fr" data-sync="0.45-3.90;5.22-8.02;8.92-11.80;12.90-16.02;17.76-20.96;22.50-25.12;26.20-29.36;29.84-33.34">
     Le soleil revient, rond comme une crêpe d'or,<br>
     L'hiver fait ses adieux dans les chants et les feux,<br>
     On danse sur la neige, on rit, on chante encore,<br>
@@ -370,7 +370,7 @@ for (let i = 0; i < 30; i++) {
 const audio = document.getElementById('poemAudio');
 const bgMusic = document.getElementById('bgMusic');
 const playIcon = document.getElementById('playIcon');
-const BASE_VOL=0.15, LOW_VOL=0.04;
+const BASE_VOL=0.15, LOW_VOL=0.06;
 let voiceTimer,endTimer,fadeIv,isPlaying=false;
 function fadeVol(from,to,ms,cb){
   clearInterval(fadeIv);
@@ -389,8 +389,7 @@ function toggleAudio(){
     return;
   }
   if(!isPlaying){
-    isPlaying=true;playIcon.textContent='⏸';bgMusic.volume=BASE_VOL;bgMusic.play().catch(()=>{});
-    voiceTimer=setTimeout(()=>{fadeVol(BASE_VOL,LOW_VOL,1200,()=>audio.play().catch(()=>{}));},1300);
+    isPlaying=true;playIcon.textContent='⏸';bgMusic.volume=LOW_VOL;bgMusic.play().catch(()=>{});audio.play().catch(()=>{});
   }else{
     isPlaying=false;clearTimeout(voiceTimer);clearTimeout(endTimer);clearInterval(fadeIv);
     audio.pause();audio.currentTime=0;bgMusic.pause();bgMusic.volume=BASE_VOL;playIcon.textContent='▶';
