@@ -94,7 +94,7 @@
     femme:     { items: ['mimosa', 'tulipe1', 'huit', 'tulipe2', 'perceneige', 'tulipe3', 'mimosa'], n: 9, size: [22, 36], dur: [12, 19], sway: 50, spin: 220 },
     valentin:  { items: ['eiffel', 'coupes', 'champagne', 'arc', 'eiffel', 'coupes'], n: 7, size: [24, 38], dur: [14, 21], sway: 40, spin: 70 },
     tatiana:   { items: ['toque', 'livre', 'lettre', 'toque', 'livre'], n: 7, size: [26, 38], dur: [15, 22], sway: 40, spin: 120 },
-    victoire:  { items: ['oeillet', 'oeillet', 'ruban', 'etoileOr'], n: 10, size: [16, 28], dur: [20, 30], sway: 35, spin: 160 }
+    victoire:  { items: ['oeillet', 'oeillet', 'oeillet', 'etoileOr'], n: 10, size: [16, 28], dur: [20, 30], sway: 35, spin: 160 }
   }[type];
   if (!CONF) return;
 
