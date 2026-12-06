@@ -78,6 +78,10 @@ h1{font-family:'Marck Script',cursive;font-weight:400;font-size:52px;color:var(-
 .say .nav{display:flex;align-items:center;gap:10px}.say .nav button.ar{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,184,112,.45);background:none;color:var(--gold2);font-size:18px}
 .say .nav .rec{flex:none;margin:0 auto}
 .say .res{text-align:center;min-height:44px;margin-top:10px}.say .res b{display:block;font-size:26px;letter-spacing:4px}.say .res span{font-size:13.5px;color:#e8e3d8}
+.pill{display:block;width:100%;padding:16px;border:none;border-radius:40px;background:radial-gradient(circle at 35% 30%,#ff7a6e,#c0392b);color:#fff;font-family:Manrope,sans-serif;font-weight:700;font-size:17px;box-shadow:0 0 0 5px rgba(192,57,43,.18)}
+.pill.on{animation:pulse 1s infinite}.pill:disabled{opacity:.4}
+.pill.gold{background:linear-gradient(135deg,#f0d898,#b8892e);color:#1a1d33;box-shadow:none;margin-top:10px}
+.stanza{width:100%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#fff4c2;text-align:center;line-height:1.45;margin-bottom:6px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .days div{text-align:center;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 2px}
 .days em{display:block;font-size:20px;font-style:normal}.days span{font-size:10.5px;color:var(--quiet)}
@@ -173,16 +177,19 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
 
 <div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Скажите строчку — слова загорятся зелёным</p></div></div>
 <div class="card mic say" id="say">
+  <div class="ru" id="sayN" style="margin:0">Строчка 1 из 8</div>
   <div class="line" id="sayLine"></div>
   <div class="ru" id="sayRu"></div>
-  <div class="nav"><button class="ar" id="sayPrev">‹</button><button class="rec" id="sayBtn">🎤</button><button class="ar" id="sayNext">›</button></div>
-  <div class="res" id="sayRes"><span>Нажмите 🎤 и скажите строчку по-французски</span></div>
+  <button class="pill" id="sayBtn">🎤 Нажмите и скажите</button>
+  <div class="res" id="sayRes"></div>
+  <button class="pill gold" id="sayNext" style="display:none">Следующая строчка →</button>
 </div>
 
-<div class="stepH"><div class="n">🎙️</div><div><h2>6. Ваш выход!</h2><p>Запишите себя и сравните с автором</p></div></div>
+<div class="stepH"><div class="n">🎙️</div><div><h2>6. Ваш выход!</h2><p>Запишите себя — потом услышите себя и автора</p></div></div>
 <div class="card mic">
-  <button class="rec" id="rec">🎙️</button>
-  <div class="tip" id="recTip" style="margin:0">Нажмите и прочитайте первую строфу</div>
+  <div class="stanza" id="stz"></div>
+  <button class="pill" id="rec">🎙️ Начать запись</button>
+  <div class="tip" id="recTip" style="margin:0">Прочитайте эти 4 строчки. Потом нажмите «Стоп».</div>
   <div class="row"><button id="mine" disabled>▶ Мой голос</button><button id="his">▶ Голос автора</button></div>
   <div class="bravo" id="bravo"><b>Браво !</b>Вы прочитали стихотворение по-французски. Подарите эту запись дедушке ❤️</div>
 </div>
@@ -240,7 +247,7 @@ function clearUI(){document.querySelectorAll('.big button,.rep').forEach(functio
 document.querySelectorAll('.big button').forEach(function(b){b.onclick=function(){var was=b.classList.contains('on')&&!A.paused;A.pause();clearUI();if(was)return;b.classList.add('on');play(b.dataset.src,+b.dataset.k,0,0);star('ecoute')}});
 document.querySelectorAll('.rep').forEach(function(b){b.onclick=function(){var l=L[+b.dataset.i];A.pause();clearUI();b.classList.add('on');play(SLOW,1.25,Math.max(0,(l[2]-0.2)*1.25),(l[3]+0.3)*1.25);star('ecoute')}});
 A.ontimeupdate=function(){if(stopAt&&A.currentTime>=stopAt){A.pause();clearUI()}var t=A.currentTime/K;L.forEach(function(l,i){document.getElementById('v'+i).classList.toggle('on',!A.paused&&K!==0&&src!==url&&t>=l[2]-0.15&&t<=l[3]+0.35)})};
-A.onended=function(){clearUI();document.querySelectorAll('.v').forEach(function(v){v.classList.remove('on')})};
+A.onended=function(){if(chain&&src===url){chain=false;tip.textContent='🎧 А теперь — автор';play(NORMAL,1,0,16.6);setTimeout(function(){document.getElementById('bravo').classList.add('show')},1500);return}clearUI();document.querySelectorAll('.v').forEach(function(v){v.classList.remove('on')})};
 var Q=[["Papi, tu es le","de la famille,","chêne",["chêne","chat","champ"]],["Racines profondes dans la","et le temps,","terre",["mer","terre","tête"]],["Dans tes","vit une sagesse qui brille","yeux",["mains","mots","yeux"]],["Et tes histoires valent","ans.","cent",["cent","deux","mille"]]],qi=0;
 function showQ(){var q=Q[qi];document.getElementById('q').innerHTML=q[0]+' <u>&nbsp;</u> '+q[1];document.getElementById('qn').textContent='Вопрос '+(qi+1)+' из '+Q.length;
  var o=document.getElementById('opts');o.innerHTML='';q[3].forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){if(w===q[2]){b.classList.add('good');document.querySelector('#q u').textContent=w;setTimeout(function(){qi++;if(qi<Q.length)showQ();else{document.getElementById('q').innerHTML='Отлично! 🎉 Все слова на месте.';o.innerHTML='';document.getElementById('qn').textContent='';star('jeu')}},900)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}};o.appendChild(b)})}
@@ -258,19 +265,19 @@ star('debut');
  function norm(w){return w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
  function toks(t){return t.replace(/['’]/g,' ').split(/\s+/).map(norm).filter(Boolean)}
  var NUM={'100':'cent','1':'un','2':'deux'};
- function show(){var l=L[i];lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=(i+1)+'/8 · '+l[1];res.innerHTML='<span>Нажмите 🎤 и скажите строчку по-французски</span>'}
- document.getElementById('sayPrev').onclick=function(){if(busy)return;i=(i+7)%8;show()};
- document.getElementById('sayNext').onclick=function(){if(busy)return;i=(i+1)%8;show()};
+ var nx=document.getElementById('sayNext');
+ function show(){var l=L[i];document.getElementById('sayN').textContent='Строчка '+(i+1)+' из 8';lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=l[1];res.innerHTML='';btn.textContent='🎤 Нажмите и скажите';nx.style.display='none'}
+ nx.onclick=function(){if(busy)return;i=(i+1)%8;show()};
  show();
- if(!SR){btn.disabled=true;btn.style.opacity=.35;res.innerHTML='<span>Эта игра работает в Chrome или Safari. Откройте страницу там 🙂</span>';return}
+ if(!SR){btn.disabled=true;res.innerHTML='<span>Эта игра работает в Chrome или Safari. Откройте страницу там 🙂</span>';return}
  btn.onclick=function(){
   if(busy)return;var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;busy=true;
-  btn.classList.add('on');res.innerHTML='<span>Слушаю… говорите 👂</span>';
+  btn.classList.add('on');btn.textContent='👂 Говорите…';res.innerHTML='';
   lineEl.querySelectorAll('span').forEach(function(s){s.className=''});
   var heard={},got=false;
   r.onresult=function(e){got=true;for(var k=0;k<e.results[0].length;k++)toks(e.results[0][k].transcript).forEach(function(t){heard[NUM[t]||t]=1})};
   r.onerror=function(e){res.innerHTML='<span>'+(e.error=='not-allowed'?'Разрешите доступ к микрофону':'Не расслышал 🙈 Попробуйте ещё раз, чуть громче')+'</span>'};
-  r.onend=function(){busy=false;btn.classList.remove('on');if(!got)return;
+  r.onend=function(){busy=false;btn.classList.remove('on');btn.textContent='🎤 Ещё раз';if(!got)return;nx.style.display='block';
    var spans=lineEl.querySelectorAll('span'),tot=0,ok=0;
    spans.forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var good=ts.every(function(t){return heard[t]});tot++;if(good)ok++;s.className=good?'ok':'miss'});
    var p=ok/tot,st=p>=.9?3:p>=.6?2:1;
@@ -281,15 +288,16 @@ star('debut');
  };
 })();
 
-var rec=document.getElementById('rec'),mine=document.getElementById('mine'),tip=document.getElementById('recTip'),mr=null,chunks=[],url='';
+document.getElementById('stz').innerHTML=L.slice(0,4).map(function(l){return l[0]}).join('<br>');
+var chain=false,rec=document.getElementById('rec'),mine=document.getElementById('mine'),tip=document.getElementById('recTip'),mr=null,chunks=[],url='';
 rec.onclick=function(){
  if(mr&&mr.state==='recording'){mr.stop();return}
  if(!navigator.mediaDevices||!window.MediaRecorder){tip.textContent='Запись не поддерживается в этом браузере';return}
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};
-  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));rec.classList.remove('on');rec.textContent='🎙️';tip.textContent='Готово! Послушайте себя';mine.disabled=false;star('voix');document.getElementById('bravo').classList.add('show')};
-  mr.start();rec.classList.add('on');rec.textContent='⏹';tip.textContent='Идёт запись… нажмите, чтобы остановить'}).catch(function(){tip.textContent='Разрешите доступ к микрофону'})};
-mine.onclick=function(){if(url){A.pause();clearUI();play(url,1,0,0)}};
-document.getElementById('his').onclick=function(){A.pause();clearUI();play(NORMAL,1,0,16.6)};
+  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));rec.classList.remove('on');rec.textContent='🎙️ Записать заново';mine.disabled=false;star('voix');tip.textContent='🎧 Слушаем вас…';chain=true;A.pause();clearUI();play(url,1,0,0)};
+  mr.start();rec.classList.add('on');rec.textContent='⏹ Стоп';tip.textContent='Идёт запись… читайте вслух'}).catch(function(){tip.textContent='Разрешите доступ к микрофону'})};
+mine.onclick=function(){if(url){chain=false;A.pause();clearUI();play(url,1,0,0)}};
+document.getElementById('his').onclick=function(){chain=false;A.pause();clearUI();play(NORMAL,1,0,16.6)};
 </script>
 <script src="vitrine.js"></script>
 </body>
