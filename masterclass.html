@@ -77,7 +77,7 @@ h1{font-family:'Marck Script',cursive;font-weight:400;font-size:52px;color:var(-
 .say .ru{text-align:center;font-size:13px;color:#cfc9bd;margin:2px 0 12px}
 .say .nav{display:flex;align-items:center;gap:10px}.say .nav button.ar{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,184,112,.45);background:none;color:var(--gold2);font-size:18px}
 .say .nav .rec{flex:none;margin:0 auto}
-.say .res{text-align:center;min-height:44px;margin-top:10px}.say .res b{display:block;font-size:26px;letter-spacing:4px}.say .res span{font-size:13.5px;color:#e8e3d8}
+.say .res{text-align:center;min-height:44px;margin-top:10px}.say .sig{width:74px;height:74px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;font-weight:700;animation:pop .4s}.say .sig.g{background:radial-gradient(circle at 35% 30%,#8ff0a0,#2f9e4b);box-shadow:0 0 24px rgba(80,220,120,.6)}.say .sig.r{background:radial-gradient(circle at 35% 30%,#ff8a80,#c62828);box-shadow:0 0 24px rgba(230,70,60,.55)}.say .line .bad{color:#ff7a70;border-bottom:2px dotted #ff7a70}.say .res b{display:block;font-size:26px;letter-spacing:4px}.say .res span{font-size:13.5px;color:#e8e3d8}
 .pill{display:block;width:100%;padding:16px;border:none;border-radius:40px;background:radial-gradient(circle at 35% 30%,#ff7a6e,#c0392b);color:#fff;font-family:Manrope,sans-serif;font-weight:700;font-size:17px;box-shadow:0 0 0 5px rgba(192,57,43,.18)}
 .pill.on{animation:pulse 1s infinite}.pill:disabled{opacity:.4}
 .pill.gold{background:linear-gradient(135deg,#f0d898,#b8892e);color:#1a1d33;box-shadow:none;margin-top:10px}
@@ -175,12 +175,13 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
   <p class="tip">Читайте вслух. Забыли слово? Нажмите на линию — оно появится.</p>
 </div>
 
-<div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Скажите строчку — слова загорятся зелёным</p></div></div>
+<div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Послушайте и повторите</p></div></div>
 <div class="card mic say" id="say">
   <div class="ru" id="sayN" style="margin:0">Строчка 1 из 8</div>
   <div class="line" id="sayLine"></div>
   <div class="ru" id="sayRu"></div>
-  <button class="pill" id="sayBtn">🎤 Нажмите и скажите</button>
+  <button class="pill gold" id="sayListen" style="margin:0 0 10px">① 🎧 Послушать</button>
+  <button class="pill" id="sayBtn">② 🎤 Повторить</button>
   <div class="res" id="sayRes"></div>
   <button class="pill gold" id="sayNext" style="display:none">Следующая строчка →</button>
   <div class="bravo" id="bravo"><b>Браво !</b>Вы прочитали всё стихотворение по-французски. Прочитайте его дедушке ❤️</div>
@@ -262,24 +263,24 @@ star('debut');
  function toks(t){return t.replace(/['’]/g,' ').split(/\s+/).map(norm).filter(Boolean)}
  var NUM={'100':'cent','1':'un','2':'deux'};
  var nx=document.getElementById('sayNext');
- function show(){var l=L[i];document.getElementById('sayN').textContent='Строчка '+(i+1)+' из 8';lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=l[1];res.innerHTML='';btn.textContent='🎤 Нажмите и скажите';nx.style.display='none'}
+ function show(){var l=L[i];document.getElementById('sayN').textContent='Строчка '+(i+1)+' из 8';lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=l[1];res.innerHTML='';btn.textContent='② 🎤 Повторить';nx.style.display='none'}
+ document.getElementById('sayListen').onclick=function(){if(busy)return;var l=L[i];A.pause();clearUI();play(NORMAL,1,Math.max(0,l[2]-0.15),l[3]+0.35);star('ecoute')};
  nx.onclick=function(){if(busy)return;i=(i+1)%8;show()};
  show();
  if(!SR){btn.disabled=true;res.innerHTML='<span>Эта игра работает в Chrome или Safari. Откройте страницу там 🙂</span>';return}
  btn.onclick=function(){
-  if(busy)return;var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;busy=true;
+  if(busy)return;A.pause();var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;busy=true;
   btn.classList.add('on');btn.textContent='👂 Говорите…';res.innerHTML='';
   lineEl.querySelectorAll('span').forEach(function(s){s.className=''});
   var heard={},got=false;
   r.onresult=function(e){got=true;for(var k=0;k<e.results[0].length;k++)toks(e.results[0][k].transcript).forEach(function(t){heard[NUM[t]||t]=1})};
   r.onerror=function(e){res.innerHTML='<span>'+(e.error=='not-allowed'?'Разрешите доступ к микрофону':'Не расслышал 🙈 Попробуйте ещё раз, чуть громче')+'</span>'};
-  r.onend=function(){busy=false;btn.classList.remove('on');btn.textContent='🎤 Ещё раз';if(!got)return;nx.style.display='block';nx.textContent=i==7?'↺ Сначала':'Следующая строчка →';if(i==7)document.getElementById('bravo').classList.add('show');
+  r.onend=function(){busy=false;btn.classList.remove('on');btn.textContent='② 🎤 Повторить ещё раз';if(!got)return;nx.style.display='block';nx.textContent=i==7?'↺ Сначала':'Следующая строчка →';if(i==7)document.getElementById('bravo').classList.add('show');
    var spans=lineEl.querySelectorAll('span'),tot=0,ok=0;
-   spans.forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var good=ts.every(function(t){return heard[t]});tot++;if(good)ok++;s.className=good?'ok':'miss'});
-   var p=ok/tot,st=p>=.9?3:p>=.6?2:1;
-   var msg=st==3?'Браво! Как настоящий француз 🇫🇷':st==2?'Очень хорошо! Повторите оранжевые слова 🔁':'Хорошее начало! Послушайте строчку 🔁 и попробуйте ещё';
-   res.innerHTML='<b>'+'⭐'.repeat(st)+'<i style="opacity:.25;font-style:normal">'+'⭐'.repeat(3-st)+'</i></b><span>'+msg+'</span>';
-   if(st==3)star('parle')};
+   spans.forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var good=ts.every(function(t){return heard[t]});tot++;if(good)ok++;s.className=good?'ok':'bad'});
+   var p=ok/tot,g=p>=.75;snd(g?1:0);
+   res.innerHTML=g?'<div class="sig g">✓</div><span>Браво! Хорошо сказано 🇫🇷</span>':'<div class="sig r">✗</div><span>Почти! Послушайте ещё раз и повторите</span>';
+   if(g)star('parle')};
   try{r.start()}catch(_){busy=false;btn.classList.remove('on')}
  };
 })();
