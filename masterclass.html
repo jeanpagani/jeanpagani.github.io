@@ -72,6 +72,12 @@ h1{font-family:'Marck Script',cursive;font-weight:400;font-size:52px;color:var(-
 .bravo.show{display:block;animation:pop .5s}
 @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
 .bravo b{font-family:'Marck Script',cursive;font-size:38px;font-weight:400;color:var(--gold2);display:block}
+.say .line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;color:#fff4c2;text-align:center;line-height:1.35;min-height:62px}
+.say .line span{transition:color .3s}.say .line .ok{color:var(--ok)}.say .line .miss{color:#ffb35c;border-bottom:2px dotted #ffb35c}
+.say .ru{text-align:center;font-size:13px;color:#cfc9bd;margin:2px 0 12px}
+.say .nav{display:flex;align-items:center;gap:10px}.say .nav button.ar{width:42px;height:42px;border-radius:50%;border:1px solid rgba(216,184,112,.45);background:none;color:var(--gold2);font-size:18px}
+.say .nav .rec{flex:none;margin:0 auto}
+.say .res{text-align:center;min-height:44px;margin-top:10px}.say .res b{display:block;font-size:26px;letter-spacing:4px}.say .res span{font-size:13.5px;color:#e8e3d8}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .days div{text-align:center;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 2px}
 .days em{display:block;font-size:20px;font-style:normal}.days span{font-size:10.5px;color:var(--quiet)}
@@ -115,11 +121,12 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
   <ul>
     <li><b>Ton travail, 100 % en français :</b> lire le poème et les mots difficiles. Les textes russes sont écrits par moi.</li>
     <li><b>Aucun contact avec les élèves :</b> tout est automatique. L'élève achète, apprend seul avec ta voix et compare lui-même son enregistrement.</li>
+    <li><b>Étape 5 « Телефон слушает » :</b> le téléphone écoute et colore en vert les mots qu'il a reconnus. Ce n'est pas un vrai professeur : il vérifie seulement s'il comprend les mots. Les messages restent toujours gentils. Fonctionne dans Chrome et Safari.</li>
     <li>Ouverture : seulement avec le permis de travail.</li>
   </ul>
 </div>
 
-<div class="stars"><b>Ваши звёзды</b><div class="row" id="stars"><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i></div></div>
+<div class="stars"><b>Ваши звёзды</b><div class="row" id="stars"><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i></div></div>
 
 <div class="kick">Мастер-класс Louis Yvon · для любого возраста</div>
 <h1>Стихи вслух</h1>
@@ -164,7 +171,15 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
   <p class="tip">Читайте вслух. Забыли слово? Нажмите на линию — оно появится.</p>
 </div>
 
-<div class="stepH"><div class="n">🎙️</div><div><h2>5. Ваш выход!</h2><p>Запишите себя и сравните с автором</p></div></div>
+<div class="stepH"><div class="n">👂</div><div><h2>5. Телефон слушает</h2><p>Скажите строчку — слова загорятся зелёным</p></div></div>
+<div class="card mic say" id="say">
+  <div class="line" id="sayLine"></div>
+  <div class="ru" id="sayRu"></div>
+  <div class="nav"><button class="ar" id="sayPrev">‹</button><button class="rec" id="sayBtn">🎤</button><button class="ar" id="sayNext">›</button></div>
+  <div class="res" id="sayRes"><span>Нажмите 🎤 и скажите строчку по-французски</span></div>
+</div>
+
+<div class="stepH"><div class="n">🎙️</div><div><h2>6. Ваш выход!</h2><p>Запишите себя и сравните с автором</p></div></div>
 <div class="card mic">
   <button class="rec" id="rec">🎙️</button>
   <div class="tip" id="recTip" style="margin:0">Нажмите и прочитайте первую строфу</div>
@@ -189,8 +204,6 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
   <span class="tag">ВЫГОДНО</span>
   <h4>Три стихотворения</h4><div class="p">2 290 ₽</div>
   <ul><li>Три мастер-класса: «Дедушке», «Бабушке» и «Маме»</li><li>Каждый — 7 дней и все игры</li><li>Доступ навсегда</li></ul>
-</div>
-  <ul><li>Всё из тарифа «Сам · сама»</li><li>Пришлите свою запись — Louis Yvon её послушает</li><li>Карточка на русском: что уже звучит хорошо ⭐ и что повторить</li><li>Трудные строки автор прочитает для вас ещё раз</li></ul>
 </div>
 <a class="buy">Начать на Boosty</a>
 <p class="soon">Скоро · запись пока закрыта</p>
@@ -239,6 +252,35 @@ function level(n){var k=[0,.3,.65,1][n];words.forEach(function(w){w.classList.re
 words.forEach(function(w){w.onclick=function(){w.classList.toggle('hid')}});
 document.querySelectorAll('.lvl button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lvl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');level(+b.dataset.l)}});
 star('debut');
+(function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,i=0,busy=false;
+ var lineEl=document.getElementById('sayLine'),ruEl=document.getElementById('sayRu'),btn=document.getElementById('sayBtn'),res=document.getElementById('sayRes');
+ function norm(w){return w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+ function toks(t){return t.replace(/['’]/g,' ').split(/\s+/).map(norm).filter(Boolean)}
+ var NUM={'100':'cent','1':'un','2':'deux'};
+ function show(){var l=L[i];lineEl.innerHTML=l[0].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ruEl.textContent=(i+1)+'/8 · '+l[1];res.innerHTML='<span>Нажмите 🎤 и скажите строчку по-французски</span>'}
+ document.getElementById('sayPrev').onclick=function(){if(busy)return;i=(i+7)%8;show()};
+ document.getElementById('sayNext').onclick=function(){if(busy)return;i=(i+1)%8;show()};
+ show();
+ if(!SR){btn.disabled=true;btn.style.opacity=.35;res.innerHTML='<span>Эта игра работает в Chrome или Safari. Откройте страницу там 🙂</span>';return}
+ btn.onclick=function(){
+  if(busy)return;var r=new SR();r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;busy=true;
+  btn.classList.add('on');res.innerHTML='<span>Слушаю… говорите 👂</span>';
+  lineEl.querySelectorAll('span').forEach(function(s){s.className=''});
+  var heard={},got=false;
+  r.onresult=function(e){got=true;for(var k=0;k<e.results[0].length;k++)toks(e.results[0][k].transcript).forEach(function(t){heard[NUM[t]||t]=1})};
+  r.onerror=function(e){res.innerHTML='<span>'+(e.error=='not-allowed'?'Разрешите доступ к микрофону':'Не расслышал 🙈 Попробуйте ещё раз, чуть громче')+'</span>'};
+  r.onend=function(){busy=false;btn.classList.remove('on');if(!got)return;
+   var spans=lineEl.querySelectorAll('span'),tot=0,ok=0;
+   spans.forEach(function(s){var ts=toks(s.textContent);if(!ts.length)return;var good=ts.every(function(t){return heard[t]});tot++;if(good)ok++;s.className=good?'ok':'miss'});
+   var p=ok/tot,st=p>=.9?3:p>=.6?2:1;
+   var msg=st==3?'Браво! Как настоящий француз 🇫🇷':st==2?'Очень хорошо! Повторите оранжевые слова 🔁':'Хорошее начало! Послушайте строчку 🔁 и попробуйте ещё';
+   res.innerHTML='<b>'+'⭐'.repeat(st)+'<i style="opacity:.25;font-style:normal">'+'⭐'.repeat(3-st)+'</i></b><span>'+msg+'</span>';
+   if(st==3)star('parle')};
+  try{r.start()}catch(_){busy=false;btn.classList.remove('on')}
+ };
+})();
+
 var rec=document.getElementById('rec'),mine=document.getElementById('mine'),tip=document.getElementById('recTip'),mr=null,chunks=[],url='';
 rec.onclick=function(){
  if(mr&&mr.state==='recording'){mr.stop();return}
