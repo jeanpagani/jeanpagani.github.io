@@ -94,6 +94,10 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
 .funnel{display:flex;flex-direction:column;align-items:center;gap:3px;margin:10px 0 6px}
 .funnel div{border-radius:10px;padding:7px 10px;text-align:center;font-size:12.5px;color:#fff;font-weight:700}
 .funnel i{font-style:normal;color:#9dbbf0}
+.faq details{border-bottom:1px solid rgba(255,255,255,.08);padding:12px 2px}.faq details:last-child{border:0}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;color:#fff4c2;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';color:var(--gold);font-size:18px;line-height:1}
+.faq details[open] summary:after{content:'−'}.faq p{font-size:13px;color:#d8d2c6;margin-top:6px}
 </style>
 </head>
 <body>
@@ -190,6 +194,18 @@ h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;fo
 </div>
 <a class="buy">Начать на Boosty</a>
 <p class="soon">Скоро · запись пока закрыта</p>
+
+<h2 class="c">Вопросы и ответы</h2>
+<div class="card faq">
+  <details><summary>Нужно ли знать французский?</summary><p>Нет. Мастер-класс для всех: под каждой строкой есть перевод, а все подсказки — на русском.</p></details>
+  <details><summary>Сколько времени это займёт?</summary><p>Около 5 минут в день, 7 дней. Можно заниматься в своём темпе — уроки не исчезают.</p></details>
+  <details><summary>Для какого возраста?</summary><p>От 8 до 88 лет. Можно заниматься вместе — детям и бабушкам, внукам и дедушкам.</p></details>
+  <details><summary>Как я получу доступ?</summary><p>Сразу после оплаты на Boosty уроки открываются на моей странице Boosty, в вашем аккаунте.</p></details>
+  <details><summary>Доступ ограничен по времени?</summary><p>Нет, доступ остаётся у вас навсегда.</p></details>
+  <details><summary>Будет ли автор проверять мою запись?</summary><p>Нет. Мастер-класс устроен так, чтобы вы сами сравнивали свою запись с голосом автора. Это просто и хорошо работает.</p></details>
+  <details><summary>С какого устройства можно заниматься?</summary><p>С телефона, планшета или компьютера. Для записи голоса нужен микрофон — он есть в любом телефоне.</p></details>
+  <details><summary>Можно попробовать бесплатно?</summary><p>Да, первый день — бесплатно.</p></details>
+</div>
 
 <h2 class="c">Автор</h2>
 <div class="card author">
