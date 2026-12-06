@@ -6,204 +6,229 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Мастер-класс · Louis Yvon</title>
 <link rel="icon" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#d8b870;--gold2:#f0d898;--ink:#f3eee4;--quiet:#b3b0bb;--bg:#0d0f1d;--card:rgba(255,255,255,.04);--line:rgba(216,184,112,.25)}
+:root{--gold:#d8b870;--gold2:#f0d898;--ink:#f3eee4;--quiet:#b3b0bb;--bg:#0d0f1d;--card:rgba(255,255,255,.045);--line:rgba(216,184,112,.25);--ok:#7fd68a}
 *{box-sizing:border-box;margin:0}
 body{background:radial-gradient(80% 26% at 50% 0%,rgba(216,184,112,.16),transparent 70%),var(--bg);color:var(--ink);font-family:Manrope,sans-serif;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 70px}
+button{font-family:inherit;cursor:pointer}
 .kick{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;text-align:center}
-h1{font-family:'Marck Script',cursive;font-weight:400;font-size:40px;color:var(--gold2);text-align:center;line-height:1.1;margin:8px 0 6px;text-shadow:0 0 26px rgba(240,216,152,.3)}
-.lead{text-align:center;font-size:15px;color:#e6e0d4;margin:0 auto 18px;max-width:440px}
-h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:28px;color:var(--gold2);margin:34px 0 4px;text-align:center}
-.h2s{text-align:center;font-size:13px;color:var(--quiet);margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
-.hero{display:flex;gap:14px;align-items:center}
-.hero img{width:92px;height:92px;border-radius:16px;object-fit:cover;border:1px solid rgba(216,184,112,.5)}
-.hero b{font-size:12px;letter-spacing:1.5px;color:var(--gold)}
-.hero h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;color:#fff4c2;line-height:1.1;font-weight:600}
-.hero p{font-size:12.5px;color:var(--quiet)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.facts div{text-align:center;background:rgba(216,184,112,.07);border-radius:12px;padding:10px 4px}
-.facts strong{display:block;font-size:20px;color:var(--gold2)}.facts span{font-size:11px;color:var(--quiet)}
-/* étapes */
-.steps{position:relative}
-.step{display:flex;gap:14px;position:relative;padding-bottom:16px}
-.step:not(:last-child):before{content:'';position:absolute;left:21px;top:44px;bottom:0;width:2px;background:linear-gradient(var(--gold),rgba(216,184,112,.15))}
-.num{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#2a2d48,#14162a);border:1.5px solid var(--gold)}
-.step h4{font-size:15px;color:#fff4c2;margin-top:2px}.step p{font-size:13px;color:#d8d2c6}
-/* lecteur */
-.player{display:flex;gap:8px;margin:4px 0 14px}
-.pbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:40px;border:1px solid rgba(216,184,112,.45);background:rgba(216,184,112,.08);color:var(--gold2);font:600 13px Manrope,sans-serif;cursor:pointer}
-.pbtn.on{background:linear-gradient(135deg,#f0d898,#b8892e);color:#1a1d33;border-color:transparent}
-.v{padding:6px 8px;border-radius:10px;transition:background .3s}
-.v .f{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold2);line-height:1.25}
-.v .r{font-size:13px;color:#dfe6ee;opacity:.85}
-.v.on{background:rgba(240,216,152,.1)}.v.on .f{color:#fff4c2}
-.gap{height:10px}
-/* texte qui disparaît */
-.memo .f{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff4c2;line-height:1.5}
-.w{transition:all .35s}
-.w.hid{color:transparent;border-bottom:2px solid var(--gold);text-shadow:none}
+h1{font-family:'Marck Script',cursive;font-weight:400;font-size:38px;color:var(--gold2);text-align:center;line-height:1.12;margin:8px 0 8px;text-shadow:0 0 26px rgba(240,216,152,.3)}
+.lead{text-align:center;font-size:15px;color:#e6e0d4;max-width:430px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 18px}
+.chips span{font-size:12.5px;padding:5px 11px;border-radius:20px;background:rgba(216,184,112,.1);border:1px solid var(--line);color:var(--gold2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.poem-card{display:flex;gap:14px;align-items:center}
+.poem-card img{width:84px;height:84px;border-radius:16px;object-fit:cover;border:1px solid rgba(216,184,112,.5)}
+.poem-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;color:#fff4c2;line-height:1.1;font-weight:600}
+.poem-card p{font-size:12.5px;color:var(--quiet)}
+.stars{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 14px;padding:10px 16px;background:rgba(13,15,29,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(216,184,112,.15)}
+.stars b{font-size:13px;color:var(--gold2)}
+.stars .row{font-size:20px;letter-spacing:2px}
+.stars .row i{font-style:normal;opacity:.22;transition:all .4s}.stars .row i.on{opacity:1;filter:drop-shadow(0 0 6px rgba(255,210,90,.8))}
+.stepH{display:flex;align-items:center;gap:12px;margin:28px 0 10px}
+.stepH .n{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#2e3150,#14162a);border:1.5px solid var(--gold)}
+.stepH h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;color:var(--gold2);line-height:1.05}
+.stepH p{font-size:12.5px;color:var(--quiet)}
+.big{display:flex;gap:8px;margin-bottom:12px}
+.big button{flex:1;padding:14px 8px;border-radius:40px;border:1px solid rgba(216,184,112,.45);background:rgba(216,184,112,.08);color:var(--gold2);font-weight:700;font-size:14px}
+.big button.on{background:linear-gradient(135deg,#f0d898,#b8892e);color:#1a1d33;border-color:transparent}
+.v{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:12px;transition:background .3s}
+.v .t{flex:1}.v .f{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold2);line-height:1.22}
+.v .r{font-size:12.5px;color:#dfe6ee;opacity:.8}
+.v.on{background:rgba(240,216,152,.12)}.v.on .f{color:#fff4c2}
+.rep{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid rgba(216,184,112,.5);background:none;color:var(--gold2);font-size:15px}
+.rep.on{background:var(--gold);color:#1a1d33}
+.gap{height:8px}
+.tip{font-size:12.5px;color:var(--quiet);text-align:center;margin-top:6px}
+.secrets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.secrets div{background:rgba(255,255,255,.05);border-radius:16px;padding:12px;text-align:center}
+.secrets em{display:block;font-size:26px;font-style:normal}
+.secrets b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#fff4c2;font-weight:600}
+.secrets span{display:block;font-size:13px;color:var(--gold2);font-weight:700}
+.secrets small{display:block;font-size:12px;color:#cfc9bd;line-height:1.35;margin-top:2px}
+.q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#fff4c2;text-align:center;line-height:1.35;min-height:60px}
+.q u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:2px solid var(--gold);color:var(--ok)}
+.opts{display:flex;gap:8px;margin-top:12px}
+.opts button{flex:1;padding:12px 4px;border-radius:14px;border:1px solid rgba(216,184,112,.45);background:rgba(255,255,255,.04);color:#fff4c2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px}
+.opts button.good{background:rgba(127,214,138,.2);border-color:var(--ok)}
+.opts button.bad{animation:shake .35s;border-color:#e0605a}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qn{text-align:center;font-size:12px;color:var(--quiet);margin-top:8px}
+.memo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff4c2;line-height:1.55;text-align:center}
+.w{transition:all .35s;cursor:pointer}.w.hid{color:transparent;border-bottom:2px solid var(--gold)}
 .lvl{display:flex;gap:6px;margin-top:12px}
-.lvl button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid rgba(216,184,112,.4);background:none;color:var(--gold2);font:600 12px Manrope,sans-serif;cursor:pointer}
+.lvl button{flex:1;padding:10px 2px;border-radius:12px;border:1px solid rgba(216,184,112,.4);background:none;color:var(--gold2);font-weight:700;font-size:12.5px}
 .lvl button.on{background:rgba(216,184,112,.2)}
-.hint{font-size:12px;color:var(--quiet);margin-top:8px;text-align:center}
-/* sons */
-.snd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.snd div{background:rgba(255,255,255,.04);border-radius:12px;padding:10px}
-.snd b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff4c2;font-weight:600}
-.snd span{display:block;font-size:12px;color:var(--gold2)}.snd small{font-size:11.5px;color:var(--quiet)}
-/* programme */
-.day{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.day:last-child{border:0}
-.day .d{flex:none;width:58px;font-size:11px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;padding-top:2px}
-.day h5{font-size:14px;color:#fff4c2}.day p{font-size:12.5px;color:#cfc9bd}
-.free{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;color:#1a1d33;background:#9fd8a4;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-/* tarifs */
-.prices{display:grid;gap:10px}
-.price{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.mic{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mic .rec{width:84px;height:84px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#ff7a6e,#c0392b);color:#fff;font-size:32px;box-shadow:0 0 0 6px rgba(192,57,43,.18)}
+.mic .rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(192,57,43,.05)}}
+.mic .row{display:flex;gap:8px;width:100%}
+.mic .row button{flex:1;padding:12px 4px;border-radius:40px;border:1px solid rgba(216,184,112,.45);background:rgba(216,184,112,.08);color:var(--gold2);font-weight:700;font-size:13px}
+.mic .row button:disabled{opacity:.35}
+.bravo{display:none;text-align:center;padding:18px;border-radius:20px;background:linear-gradient(135deg,rgba(240,216,152,.2),rgba(184,137,46,.15));border:2px solid var(--gold);margin-top:4px;width:100%}
+.bravo.show{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.bravo b{font-family:'Marck Script',cursive;font-size:38px;font-weight:400;color:var(--gold2);display:block}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days div{text-align:center;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 2px}
+.days em{display:block;font-size:20px;font-style:normal}.days span{font-size:10.5px;color:var(--quiet)}
+.days div.free{background:rgba(127,214,138,.14);border:1px solid rgba(127,214,138,.5)}
+.dayl{font-size:12.5px;color:#cfc9bd;margin-top:10px;line-height:1.6}
+h2.c{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:28px;color:var(--gold2);text-align:center;margin:32px 0 12px}
+.price{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card);margin-bottom:10px}
 .price.best{border:2px solid var(--gold);background:rgba(216,184,112,.07)}
-.price h4{font-size:15px;color:#fff4c2}.price .p{font-size:28px;font-weight:700;color:var(--gold2)}
-.price ul{padding-left:18px;font-size:13px;color:#ddd7cb;margin-top:6px}
-.tag{float:right;font-size:10px;font-weight:700;letter-spacing:1px;background:var(--gold);color:#1a1d33;border-radius:6px;padding:2px 7px}
-.buy{display:block;text-align:center;margin-top:12px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#f7601e,#e04010);color:#fff;font-weight:700;font-size:14px;text-decoration:none;opacity:.55;pointer-events:none}
+.price h4{font-size:15px;color:#fff4c2}.price .p{font-size:28px;font-weight:800;color:var(--gold2)}
+.price ul{padding-left:18px;font-size:13px;color:#ddd7cb;margin-top:4px}
+.tag{float:right;font-size:10px;font-weight:800;letter-spacing:1px;background:var(--gold);color:#1a1d33;border-radius:6px;padding:2px 7px}
+.buy{display:block;text-align:center;margin-top:4px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f7601e,#e04010);color:#fff;font-weight:800;font-size:14px;text-decoration:none;opacity:.55;pointer-events:none}
 .soon{text-align:center;font-size:11.5px;color:var(--quiet);margin-top:6px}
-/* notes propriétaire */
-.owner{background:#102a52;border:1px dashed #6fa0ff;border-radius:16px;padding:14px 16px;margin-bottom:18px}
-.owner h4{font-size:13px;color:#cfe0ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-.owner p,.owner li{font-size:13px;color:#e4edff}.owner ol{padding-left:18px}
-.funnel{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 4px}
-.funnel div{border-radius:10px;padding:8px 10px;text-align:center;font-size:12.5px;color:#fff;font-weight:600}
-.funnel i{font-style:normal;color:#9dbbf0;font-size:13px}
 .author{display:flex;gap:12px;align-items:center}
-.author img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+.author img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
 .author p{font-size:13px;color:#dcd6ca}
+.owner{background:#102a52;border:1px dashed #6fa0ff;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.owner h4{font-size:13px;color:#cfe0ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.owner p,.owner li{font-size:13px;color:#e4edff}.owner ul{padding-left:18px;margin-top:6px}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:3px;margin:10px 0 6px}
+.funnel div{border-radius:10px;padding:7px 10px;text-align:center;font-size:12.5px;color:#fff;font-weight:700}
+.funnel i{font-style:normal;color:#9dbbf0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- ── NOTES POUR LOUIS (maquette, à retirer avant l'ouverture) ── -->
-<div class="owner" data-owner>
+<div class="owner">
   <h4>📝 Maquette · notes pour Louis</h4>
-  <p>Cette page est <b>invisible</b> pour les visiteurs (ils voient « Скоро »). Rien n'est en vente. Voici comment la masterclass serait vendue :</p>
+  <p>Page <b>invisible</b> pour les visiteurs (ils voient « Скоро »). Rien n'est en vente. Esprit : un jeu, pas un cours. Pas de grammaire, pour tous les âges.</p>
   <div class="funnel">
     <div style="background:#c4302b;width:100%">YouTube Shorts · le poème en vidéo (gratuit)</div><i>↓</i>
-    <div style="background:#2a8bd0;width:86%">Canal Telegram · extraits, mot du jour (gratuit)</div><i>↓</i>
-    <div style="background:#2f9e6b;width:70%">Jour 1 de la masterclass offert (gratuit)</div><i>↓</i>
-    <div style="background:#d8701e;width:62%">Achat sur Boosty · 990 ₽ ou 2 490 ₽</div>
+    <div style="background:#2a8bd0;width:86%">Canal Telegram (gratuit)</div><i>↓</i>
+    <div style="background:#2f9e6b;width:72%">Jour 1 offert (gratuit)</div><i>↓</i>
+    <div style="background:#d8701e;width:62%">Boosty · 990 ₽ ou 2 490 ₽</div>
   </div>
-  <ol>
-    <li><b>Ton travail, 100 % en français, aucun mot de russe :</b> lire le poème et les mots difficiles à voix haute. Toutes les explications en russe sont écrites (c'est moi qui les prépare).</li><li><b>Formule « С разбором » :</b> tu écoutes l'élève, tu coches une fiche en français (déjà traduite en russe pour lui) et tu réenregistres en français les vers à retravailler.</li>
-    <li>Mon travail : textes et explications en russe, traductions, fiches d'évaluation, exercices, page, vidéos.</li>
+  <ul>
+    <li><b>Ton travail, 100 % en français :</b> lire le poème et les mots difficiles. Les textes russes sont écrits par moi.</li>
+    <li><b>Formule « С автором » :</b> tu écoutes l'élève, tu coches une fiche en français (traduite en russe pour lui) et tu relis en français les vers à retravailler.</li>
     <li>Ouverture : seulement avec le permis de travail.</li>
-  </ol>
+  </ul>
 </div>
 
-<div class="kick">Мастер-класс · 7 дней</div>
-<h1>Выучите французское стихотворение наизусть</h1>
-<p class="lead">Шаг за шагом, с голосом автора — французского поэта Louis Yvon. Через 7 дней вы прочитаете его вслух сами.</p>
+<div class="stars"><b>Ваши звёзды</b><div class="row" id="stars"><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i><i>⭐</i></div></div>
 
+<div class="kick">Мастер-класс · для любого возраста</div>
+<h1>Расскажите стихотворение по-французски</h1>
+<p class="lead">Без грамматики и зубрёжки. Просто слушайте, повторяйте, играйте — и через неделю вы прочитаете его сами.</p>
+<div class="chips"><span>🎧 5 минут в день</span><span>🎮 как игра</span><span>👵👦 от 8 до 88 лет</span></div>
+
+<div class="card poem-card">
+  <img src="cartes/grand-pere-photo.jpg" alt="">
+  <div><p>Ваше стихотворение</p><h3>Pour mon Papi · Дедушке</h3><p>8 строк · читает автор, Louis Yvon</p></div>
+</div>
+
+<div class="stepH"><div class="n">🎧</div><div><h2>1. Послушайте</h2><p>Просто слушайте и следите за строчками</p></div></div>
 <div class="card">
-  <div class="hero">
-    <img src="cartes/grand-pere-photo.jpg" alt="">
-    <div><b>СТИХОТВОРЕНИЕ КУРСА</b><h3>Pour mon Papi · Дедушке</h3><p>8 строк · автор и голос — Louis Yvon</p></div>
-  </div>
-  <div class="facts"><div><strong>7</strong><span>уроков</span></div><div><strong>10</strong><span>минут в день</span></div><div><strong>8</strong><span>строк наизусть</span></div></div>
-</div>
-
-<h2>Как проходит мастер-класс</h2>
-<div class="h2s">Пять шагов — от первого прослушивания до чтения наизусть</div>
-<div class="card steps">
-  <div class="step"><div class="num">🎧</div><div><h4>1. Слушаете</h4><p>Голос автора: в обычном темпе и медленно, чтобы успевать повторять.</p></div></div>
-  <div class="step"><div class="num">📖</div><div><h4>2. Понимаете</h4><p>Русский перевод под каждой строкой — вы знаете смысл каждого слова.</p></div></div>
-  <div class="step"><div class="num">👄</div><div><h4>3. Произносите</h4><p>Трудные французские звуки, объяснённые просто, русскими буквами.</p></div></div>
-  <div class="step"><div class="num">🧠</div><div><h4>4. Запоминаете</h4><p>Метод «исчезающего текста»: слова прячутся одно за другим, а вы вспоминаете их.</p></div></div>
-  <div class="step"><div class="num">🎙️</div><div><h4>5. Читаете сами</h4><p>Записываете себя и сравниваете с голосом автора.</p></div></div>
-</div>
-
-<h2>Попробуйте</h2>
-<div class="h2s">Шаги 1 и 2 — слушайте и следите за текстом</div>
-<div class="card">
-  <div class="player">
-    <button class="pbtn" data-src="cartes/poeme-grand-pere.mp3" data-k="1">▶ Обычный темп</button>
-    <button class="pbtn" data-src="masterclass/papi-lent.mp3" data-k="1.25">▶ Медленно</button>
+  <div class="big">
+    <button data-src="cartes/poeme-grand-pere.mp3" data-k="1">▶ Обычно</button>
+    <button data-src="masterclass/papi-lent.mp3" data-k="1.25">🐢 Медленно</button>
   </div>
   <div id="poem"></div>
+  <p class="tip">Нажмите 🔁 рядом со строкой — я прочитаю её медленно, а вы повторите.</p>
 </div>
 
-<div class="h2s" style="margin-top:22px">Шаг 3 — трудные звуки этого стихотворения</div>
-<div class="card snd">
-  <div><b>chêne</b><span>[шэн] · дуб</span><small>«ê» — открытое «э»</small></div>
-  <div><b>yeux</b><span>[йё] · глаза</span><small>губы трубочкой, как «ё»</small></div>
-  <div><b>temps · cent ans</b><span>[тан] · [сан‿тан]</span><small>носовое «ан», «н» не звучит</small></div>
-  <div><b>histoires</b><span>[истуар] · истории</span><small>«h» не читается</small></div>
-  <div><b>racines</b><span>[расин] · корни</span><small>французское «р» — в горле</small></div>
-  <div><b>saisons</b><span>[сэзон] · времена года</span><small>«s» между гласными = «з»</small></div>
+<div class="stepH"><div class="n">🤫</div><div><h2>2. Маленькие секреты</h2><p>Четыре подсказки — и вы звучите как француз</p></div></div>
+<div class="card secrets">
+  <div><em>🤐</em><b>histoires</b><span>«истуар»</span><small>Буква h всегда молчит</small></div>
+  <div><em>👃</em><b>temps</b><span>«тан»</span><small>«ан» — чуть-чуть в нос, «ps» на конце не читаем</small></div>
+  <div><em>😙</em><b>yeux</b><span>«йё»</span><small>Губы трубочкой, как будто дуете на чай</small></div>
+  <div><em>🐈</em><b>racines</b><span>«расин»</span><small>«р» мягко в горле, как мурлычет кошка</small></div>
 </div>
 
-<div class="h2s" style="margin-top:22px">Шаг 4 — исчезающий текст</div>
-<div class="card memo">
-  <div class="f" id="memo"></div>
-  <div class="lvl"><button class="on" data-l="0">Весь текст</button><button data-l="1">Уровень 1</button><button data-l="2">Уровень 2</button><button data-l="3">Наизусть</button></div>
-  <p class="hint">Прочитайте вслух, вспоминая спрятанные слова. Нажмите на линию, чтобы подсмотреть.</p>
-</div>
-
-<h2>Программа · 7 дней</h2>
-<div class="h2s">Около 10 минут в день</div>
+<div class="stepH"><div class="n">🎮</div><div><h2>3. Игра: какое слово пропало?</h2><p>Выберите правильное слово</p></div></div>
 <div class="card">
-  <div class="day"><div class="d">День 1</div><div><h5>Слушать и понимать <span class="free">БЕСПЛАТНО</span></h5><p>Стихотворение целиком, перевод, о чём оно.</p></div></div>
-  <div class="day"><div class="d">День 2</div><div><h5>Звуки</h5><p>ê, eu, носовые «ан» и «он», французское «р».</p></div></div>
-  <div class="day"><div class="d">День 3</div><div><h5>Связывание и ритм</h5><p>Liaison, паузы в конце строки, мелодия фразы.</p></div></div>
-  <div class="day"><div class="d">День 4</div><div><h5>Первая строфа наизусть</h5><p>Исчезающий текст, строки 1–4.</p></div></div>
-  <div class="day"><div class="d">День 5</div><div><h5>Вторая строфа наизусть</h5><p>Исчезающий текст, строки 5–8.</p></div></div>
-  <div class="day"><div class="d">День 6</div><div><h5>Всё стихотворение</h5><p>Читаем вместе с автором, потом без подсказок.</p></div></div>
-  <div class="day"><div class="d">День 7</div><div><h5>Ваше чтение</h5><p>Запишите себя — и подарите стихотворение близкому человеку.</p></div></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="qn" id="qn"></div>
 </div>
 
-<h2>Участие</h2>
-<div class="h2s">Первый день — бесплатно</div>
-<div class="prices">
-  <div class="price">
-    <h4>Самостоятельно</h4><div class="p">990 ₽</div>
-    <ul><li>7 уроков с голосом автора</li><li>Аудио: обычный и медленный темп</li><li>Текст, перевод и произношение (PDF)</li><li>Доступ навсегда</li></ul>
-  </div>
-  <div class="price best">
-    <span class="tag">ЛУЧШИЙ ВЫБОР</span>
-    <h4>С разбором</h4><div class="p">2 490 ₽</div>
-    <ul><li>Всё из тарифа «Самостоятельно»</li><li>Отправьте запись своего чтения</li><li>Louis Yvon прослушает её и пришлёт карточку оценки на русском: какие звуки уже хорошо, а какие повторить</li><li>И заново прочитает для вас трудные строки</li></ul>
-  </div>
+<div class="stepH"><div class="n">🧠</div><div><h2>4. Прячем слова</h2><p>Слова исчезают — а вы их вспоминаете</p></div></div>
+<div class="card">
+  <div class="memo" id="memo"></div>
+  <div class="lvl"><button class="on" data-l="0">📖 Всё</button><button data-l="1">🌱 Чуть-чуть</button><button data-l="2">🌿 Больше</button><button data-l="3">🌳 Наизусть</button></div>
+  <p class="tip">Читайте вслух. Забыли слово? Нажмите на линию — оно появится.</p>
 </div>
-<a class="buy">Записаться на Boosty</a>
+
+<div class="stepH"><div class="n">🎙️</div><div><h2>5. Ваш выход!</h2><p>Запишите себя и сравните с автором</p></div></div>
+<div class="card mic">
+  <button class="rec" id="rec">🎙️</button>
+  <div class="tip" id="recTip" style="margin:0">Нажмите и прочитайте первую строфу</div>
+  <div class="row"><button id="mine" disabled>▶ Мой голос</button><button id="his">▶ Голос автора</button></div>
+  <div class="bravo" id="bravo"><b>Браво !</b>Вы прочитали стихотворение по-французски. Подарите эту запись дедушке ❤️</div>
+</div>
+
+<h2 class="c">7 дней · по 5 минут</h2>
+<div class="card">
+  <div class="days">
+    <div class="free"><em>🎧</em><span>День 1</span></div><div><em>🤫</em><span>День 2</span></div><div><em>🎮</em><span>День 3</span></div><div><em>🌱</em><span>День 4</span></div><div><em>🌿</em><span>День 5</span></div><div><em>🌳</em><span>День 6</span></div><div><em>🎙️</em><span>День 7</span></div>
+  </div>
+  <p class="dayl">День 1 — бесплатно: слушаем и понимаем. Потом каждый день — одна маленькая игра. В последний день — ваша запись, которую можно подарить близкому человеку.</p>
+</div>
+
+<h2 class="c">Участие</h2>
+<div class="price">
+  <h4>Сам · сама</h4><div class="p">990 ₽</div>
+  <ul><li>Все 7 дней и все игры</li><li>Голос автора: обычно и медленно</li><li>Доступ навсегда</li></ul>
+</div>
+<div class="price best">
+  <span class="tag">ЛУЧШИЙ ВЫБОР</span>
+  <h4>С автором</h4><div class="p">2 490 ₽</div>
+  <ul><li>Всё из тарифа «Сам · сама»</li><li>Пришлите свою запись — Louis Yvon её послушает</li><li>Карточка на русском: что уже звучит хорошо ⭐ и что повторить</li><li>Трудные строки автор прочитает для вас ещё раз</li></ul>
+</div>
+<a class="buy">Начать на Boosty</a>
 <p class="soon">Скоро · запись пока закрыта</p>
 
-<h2>Автор</h2>
+<h2 class="c">Автор</h2>
 <div class="card author">
   <img src="photo-poete.jpg" alt="Louis Yvon">
-  <p><b style="color:#fff4c2">Louis Yvon</b> — французский поэт, французский — мой родной язык. Я пишу стихи и читаю их своим голосом, чтобы вы услышали настоящий французский.</p>
+  <p><b style="color:#fff4c2">Louis Yvon</b> — французский поэт. Я пишу стихи и читаю их своим голосом, чтобы вы услышали настоящий французский.</p>
 </div>
 
 </div>
 <audio id="aud" preload="none"></audio>
 <script>
 var L=[["Papi, tu es le chêne de la famille,","Дедушка, ты — дуб нашей семьи,",0.40,3.52],["Racines profondes dans la terre et le temps,","Корни глубокие в земле и во времени,",5.70,8.64],["Dans tes yeux vit une sagesse qui brille","В твоих глазах живёт сияющая мудрость,",10.78,13.20],["Et tes histoires valent cent ans.","А твои истории стоят ста лет.",14.08,16.38],["Tu portes en toi le poids des saisons,","Ты носишь в себе груз времён года,",19.56,22.00],["Les rires d'été, les hivers du nord,","Летний смех, северные зимы,",23.20,25.92],["Et chaque ride est une belle raison","И каждая морщинка — прекрасный повод",27.36,29.56],["De t'aimer encore et toujours plus fort.","Любить тебя снова и всё сильней.",30.18,33.48]];
+var NORMAL='cartes/poeme-grand-pere.mp3',SLOW='masterclass/papi-lent.mp3';
+var got={};function star(k){if(got[k])return;got[k]=1;var n=Object.keys(got).length;document.querySelectorAll('#stars i').forEach(function(s,i){s.classList.toggle('on',i<n)})}
 var P=document.getElementById('poem');
-P.innerHTML=L.map(function(l,i){return (i==4?'<div class="gap"></div>':'')+'<div class="v" id="v'+i+'"><div class="f">'+l[0]+'</div><div class="r">'+l[1]+'</div></div>'}).join('');
-var A=document.getElementById('aud'),K=1,cur=null;
-document.querySelectorAll('.pbtn').forEach(function(b){b.onclick=function(){
-  if(cur===b&&!A.paused){A.pause();b.classList.remove('on');return}
-  document.querySelectorAll('.pbtn').forEach(function(x){x.classList.remove('on')});
-  if(cur!==b){A.src=b.dataset.src;K=+b.dataset.k}cur=b;b.classList.add('on');A.play()}});
-A.ontimeupdate=function(){var t=A.currentTime/K;L.forEach(function(l,i){document.getElementById('v'+i).classList.toggle('on',t>=l[2]-0.15&&t<=l[3]+0.35)})};
-A.onended=function(){document.querySelectorAll('.pbtn').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('.v').forEach(function(v){v.classList.remove('on')})};
-// texte qui disparaît : 4 premiers vers
-var M=document.getElementById('memo'),words=[];
+P.innerHTML=L.map(function(l,i){return (i==4?'<div class="gap"></div>':'')+'<div class="v" id="v'+i+'"><div class="t"><div class="f">'+l[0]+'</div><div class="r">'+l[1]+'</div></div><button class="rep" data-i="'+i+'">🔁</button></div>'}).join('');
+var A=document.getElementById('aud'),K=1,stopAt=0,src='';
+function play(s,k,from,to){if(src!==s){A.src=s;src=s}K=k;stopAt=to||0;var go=function(){A.currentTime=from||0;A.play()};if(A.readyState>0)go();else{A.addEventListener('loadedmetadata',go,{once:true});A.load()}}
+function clearUI(){document.querySelectorAll('.big button,.rep').forEach(function(x){x.classList.remove('on')})}
+document.querySelectorAll('.big button').forEach(function(b){b.onclick=function(){var was=b.classList.contains('on')&&!A.paused;A.pause();clearUI();if(was)return;b.classList.add('on');play(b.dataset.src,+b.dataset.k,0,0);star('ecoute')}});
+document.querySelectorAll('.rep').forEach(function(b){b.onclick=function(){var l=L[+b.dataset.i];A.pause();clearUI();b.classList.add('on');play(SLOW,1.25,Math.max(0,(l[2]-0.2)*1.25),(l[3]+0.3)*1.25);star('ecoute')}});
+A.ontimeupdate=function(){if(stopAt&&A.currentTime>=stopAt){A.pause();clearUI()}var t=A.currentTime/K;L.forEach(function(l,i){document.getElementById('v'+i).classList.toggle('on',!A.paused&&K!==0&&src!==url&&t>=l[2]-0.15&&t<=l[3]+0.35)})};
+A.onended=function(){clearUI();document.querySelectorAll('.v').forEach(function(v){v.classList.remove('on')})};
+var Q=[["Papi, tu es le","de la famille,","chêne",["chêne","chat","champ"]],["Racines profondes dans la","et le temps,","terre",["mer","terre","tête"]],["Dans tes","vit une sagesse qui brille","yeux",["mains","mots","yeux"]],["Et tes histoires valent","ans.","cent",["cent","deux","mille"]]],qi=0;
+function showQ(){var q=Q[qi];document.getElementById('q').innerHTML=q[0]+' <u>&nbsp;</u> '+q[1];document.getElementById('qn').textContent='Вопрос '+(qi+1)+' из '+Q.length;
+ var o=document.getElementById('opts');o.innerHTML='';q[3].forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){if(w===q[2]){b.classList.add('good');document.querySelector('#q u').textContent=w;setTimeout(function(){qi++;if(qi<Q.length)showQ();else{document.getElementById('q').innerHTML='Отлично! 🎉 Все слова на месте.';o.innerHTML='';document.getElementById('qn').textContent='';star('jeu')}},900)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}};o.appendChild(b)})}
+showQ();
+var M=document.getElementById('memo');
 M.innerHTML=L.slice(0,4).map(function(l){return l[0].split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ')}).join('<br>');
-words=[].slice.call(M.querySelectorAll('.w'));
-var ORDER=words.map(function(_,i){return i}).sort(function(a,b){return ((a*7)%11)-((b*7)%11)});
-function level(n){var k=[0,.3,.65,1][n];words.forEach(function(w){w.classList.remove('hid')});ORDER.slice(0,Math.round(words.length*k)).forEach(function(i){words[i].classList.add('hid')})}
+var words=[].slice.call(M.querySelectorAll('.w')),ORDER=words.map(function(_,i){return i}).sort(function(a,b){return ((a*7)%11)-((b*7)%11)});
+function level(n){var k=[0,.3,.65,1][n];words.forEach(function(w){w.classList.remove('hid')});ORDER.slice(0,Math.round(words.length*k)).forEach(function(i){words[i].classList.add('hid')});if(n==3)star('memo')}
 words.forEach(function(w){w.onclick=function(){w.classList.toggle('hid')}});
 document.querySelectorAll('.lvl button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lvl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');level(+b.dataset.l)}});
+star('debut');
+var rec=document.getElementById('rec'),mine=document.getElementById('mine'),tip=document.getElementById('recTip'),mr=null,chunks=[],url='';
+rec.onclick=function(){
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){tip.textContent='Запись не поддерживается в этом браузере';return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};
+  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));rec.classList.remove('on');rec.textContent='🎙️';tip.textContent='Готово! Послушайте себя';mine.disabled=false;star('voix');document.getElementById('bravo').classList.add('show')};
+  mr.start();rec.classList.add('on');rec.textContent='⏹';tip.textContent='Идёт запись… нажмите, чтобы остановить'}).catch(function(){tip.textContent='Разрешите доступ к микрофону'})};
+mine.onclick=function(){if(url){A.pause();clearUI();play(url,1,0,0)}};
+document.getElementById('his').onclick=function(){A.pause();clearUI();play(NORMAL,1,0,16.6)};
 </script>
 <script src="vitrine.js"></script>
 </body>
