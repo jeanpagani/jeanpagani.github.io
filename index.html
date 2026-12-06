@@ -208,8 +208,8 @@ h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{position:relative;overflow:hidden;min-height:118px;border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);border:1px solid rgba(216,184,112,.35);transition:transform .25s,border-color .25s}
 .tile .ms{font-size:26px;color:#e6c98a}
-.tile b{font-size:13px;font-weight:700;line-height:1.2;position:relative;z-index:1;overflow-wrap:anywhere;hyphens:manual}
-@media (max-width:340px){.tile b{font-size:11.5px}}
+.tile b{font-family:var(--poem);font-style:italic;font-size:20px;font-weight:500;letter-spacing:.2px;color:#f6ead0;line-height:1.08;position:relative;z-index:1;overflow-wrap:anywhere;hyphens:manual}
+@media (max-width:360px){.tile b{font-size:17px}}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(240,216,152,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
 .tile:hover,.tile:focus-visible{transform:scale(1.04);border-color:var(--gold)}
 .tile:hover::after,.tile:focus-visible::after{transform:translateX(120%)}
