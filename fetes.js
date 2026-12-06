@@ -16,7 +16,7 @@
       { d: new Date(an, 1, 14), n: 'День святого Валентина', u: 'cartes/saint-valentin.html', fixe: true },
       { d: new Date(an, 1, 23), n: 'День защитника Отечества', u: 'cartes/23-fevrier.html', fixe: true },
       { d: new Date(an, 2, 8), n: 'Международный женский день', u: 'cartes/fete-femme.html', fixe: true },
-      { d: new Date(an, 4, 9), n: 'День Победы', u: 'cartes/vladimir-pagani-1945.html', fixe: true },
+      { d: new Date(an, 4, 9), n: 'День Победы', u: 'cartes/9-mai.html', fixe: true },
       { d: new Date(an, 6, 8), n: 'День семьи, любви и верности', u: 'cartes/famille.html', fixe: true },
       { d: new Date(an, 9, 5), n: 'День учителя', u: 'cartes/enseignant.html', fixe: true },
       { d: nDimanche(an, 9, 3), n: 'День отца', u: 'cartes/papa.html' },
