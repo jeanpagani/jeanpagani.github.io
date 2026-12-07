@@ -151,19 +151,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     var order={ id:newId(), occasion:OCC[occ][1], carte:occ, destinataire:name, histoire:story, contact:contact, tarif:'Подарок (бесплатно)', date:new Date().toISOString() };
     var texte='🎁 Заявка '+order.id+'\n📌 Повод: '+order.occasion+'\n👤 Для кого: '+name+(story?'\n💬 '+story:'')+'\n📩 Контакт: '+contact;
 
-    var envoye=false, url=(CFG.COMMANDES&&CFG.COMMANDES.adresse)||'';
-    if(url){ try{ fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(order),keepalive:true}); envoye=true; }catch(err){} }
-
-    document.getElementById('form').style.display='none';
-    var done=document.getElementById('done'); done.style.display='flex'; window.scrollTo(0,0);
-    document.getElementById('orderId').textContent=order.id;
-    var act=document.getElementById('doneActions'), hint=document.getElementById('doneHint');
-    if(envoye){ hint.textContent='Я пришлю ссылку на открытку в Telegram или по e-mail. Спасибо!'; }
-    else {
+    var url=(CFG.COMMANDES&&CFG.COMMANDES.adresse)||'';
+    var btn=document.getElementById('payBtn'); btn.disabled=true;
+    function fin(envoye){
+      document.getElementById('form').style.display='none';
+      var done=document.getElementById('done'); done.style.display='flex'; window.scrollTo(0,0);
+      document.getElementById('orderId').textContent=order.id;
+      var act=document.getElementById('doneActions'), hint=document.getElementById('doneHint');
+      if(envoye){ hint.textContent='Я пришлю ссылку на открытку в Telegram или по e-mail. Спасибо!'; return; }
       try{ navigator.clipboard.writeText(texte).catch(function(){}); }catch(err){}
       hint.textContent='Текст заявки скопирован. Отправьте его в Telegram — просто вставьте сообщение.';
       var a=document.createElement('a'); a.className='btn2'; a.href='https://t.me/'+(CFG.COMMANDES.telegram||''); a.target='_blank'; a.rel='noopener'; a.innerHTML='<span class="ms">send</span><span>Отправить в Telegram</span>'; act.appendChild(a);
     }
+    if(!url){ fin(false); return; }
+    var t=setTimeout(function(){ fin(false); t=null; },8000);
+    fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(order)})
+      .then(function(r){ if(t){ clearTimeout(t); t=null; fin(r.ok); } })
+      .catch(function(){ if(t){ clearTimeout(t); t=null; fin(false); } });
   });
 })();
 </script>

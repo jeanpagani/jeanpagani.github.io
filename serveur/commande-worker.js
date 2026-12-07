@@ -29,13 +29,13 @@ export default {
     const champ = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max).trim();
     const c = {
       id: champ(o.id, 30), occasion: champ(o.occasion, 60), destinataire: champ(o.destinataire, 80),
-      histoire: champ(o.histoire, 900), contact: champ(o.contact, 90), tarif: champ(o.tarif, 90)
+      histoire: champ(o.histoire, 900), contact: champ(o.contact, 90), tarif: champ(o.tarif, 90), carte: champ(o.carte, 40)
     };
     if (!/^FP-\d{6}-[A-Z0-9]{4}$/.test(c.id) || !c.destinataire || !c.contact) {
       return new Response('Commande incomplète', { status: 400, headers: cors });
     }
 
-    const texte = `🎭 Новый заказ ${c.id}\n\n📌 Повод: ${c.occasion}\n👤 Для кого: ${c.destinataire}\n📖 История: ${c.histoire}\n💰 Тариф: ${c.tarif}\n📩 Контакт: ${c.contact}`;
+    const texte = `🎁 Nouvelle demande ${c.id}\n\n📌 Occasion : ${c.occasion}${c.carte ? ' (carte ' + c.carte + ')' : ''}\n👤 Pour : ${c.destinataire}\n💬 Petit mot : ${c.histoire || '—'}\n🏷 Formule : ${c.tarif}\n📩 Contact : ${c.contact}\n\n➡️ Transfère ce message à Claude : il prépare la carte et la réponse.`;
 
     // 1) Telegram
     const tg = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
