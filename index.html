@@ -179,8 +179,8 @@ a{color:inherit}
 .ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 10px;border-radius:14px;font-weight:700;font-size:14px;text-decoration:none;text-align:center;line-height:1.2;transition:transform .2s}
 .btn:active{transform:scale(.97)}
-.btn.video{background:var(--card);color:var(--gold-hi);border:1.5px solid var(--gold);box-shadow:inset 0 0 18px rgba(216,184,112,.08)}
-.btn.video:hover{background:var(--soft)}
+.btn.gift{background:linear-gradient(135deg,#B8965A,#f0d898);color:#1a1208;border:1.5px solid var(--gold)}
+
 .btn.tg{background:var(--card);color:var(--gold-hi);border:1.5px solid var(--gold);box-shadow:inset 0 0 18px rgba(216,184,112,.08)}
 .btn.tg:hover{background:var(--soft)}
 .btn .ms{font-size:20px}
@@ -324,7 +324,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @media (prefers-reduced-motion:reduce){.flag-shine{display:none}}
 .hero .poet{margin-top:8px}
 </style>
-<script src="vitrine.js"></script>
 </head>
 <body>
 
@@ -339,7 +338,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
   <!-- Hero -->
   <section class="hero reveal" style="animation-delay:.1s">
     <div class="hero-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-    <h1><span class="h1-script h1-name">Louis Yvon</span><span data-vente class="h1-sub"> в&nbsp;один&nbsp;клик</span></h1>
+    <h1><span class="h1-script h1-name">Louis Yvon</span></h1>
     <p class="name-sub">поэт</p>
     <svg class="tri-line coeur" aria-hidden="true" viewBox="0 0 40 36"><defs><linearGradient id="parGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e8c46c"/><stop offset="1" stop-color="#b8892e"/></linearGradient><radialGradient id="coeurRouge" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ff6b7a"/><stop offset=".6" stop-color="#d8323e"/><stop offset="1" stop-color="#8e1424"/></radialGradient></defs><path class="coeur-fond" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32 Z"/><path id="paraphe" d="M20 32 C10 24 2 16 4 9 C6 2 15 1 20 9 C25 1 34 2 36 9 C38 16 30 24 20 32"/></svg>
         <svg class="pen" aria-hidden="true" viewBox="-11 0 131 20"><defs><linearGradient id="penLaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a58"/><stop offset=".3" stop-color="#16161e"/><stop offset="1" stop-color="#050508"/></linearGradient><linearGradient id="penOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#d8b870"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M-11 10 C-5 9.4 3 7 8.6 5.4 C11.6 4.6 13.8 4.6 15.4 4.6 L15.4 15.4 C13.8 15.4 11.6 15.4 8.6 14.6 C3 13 -5 10.6 -11 10 Z" fill="url(#penOr)" stroke="#8a6420" stroke-width=".4"/><path d="M-9.4 10 L6 10" stroke="#5a4010" stroke-width=".6" stroke-linecap="round"/><circle cx="6.9" cy="10" r="1.15" fill="#2a1d08"/><path d="M-1.5 8.7 C0.4 9.3 0.4 10.7 -1.5 11.3 M2 8 C4.4 8.9 4.4 11.1 2 12" fill="none" stroke="#9c7330" stroke-width=".45"/><path d="M10.4 6.2 C9.2 8.4 9.2 11.6 10.4 13.8 M12.8 5.4 C11.8 8 11.8 12 12.8 14.6" fill="none" stroke="#9c7330" stroke-width=".45"/><rect x="15" y="5" width="11" height="10" rx="1.5" fill="url(#penLaq)"/><rect x="26" y="4.4" width="2.2" height="11.2" fill="url(#penOr)"/><rect x="28.2" y="4" width="50" height="12" rx="2" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><rect x="78.2" y="3.4" width="4" height="13.2" fill="url(#penOr)"/><rect x="82.2" y="3.4" width="34" height="13.2" rx="5" fill="url(#penLaq)" stroke="rgba(216,184,112,.45)" stroke-width=".4"/><path d="M86 1.6 H111 a1.6 1.6 0 0 1 0 3.2 H90 Z" fill="url(#penOr)"/><rect x="113.8" y="4.6" width="2" height="10.8" rx="1" fill="url(#penOr)"/><rect x="30" y="5.6" width="46" height="1.1" rx=".5" fill="rgba(255,255,255,.18)"/></svg>
@@ -361,10 +360,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <audio id="bgMusic" src="musique-bg.mp3" loop preload="auto"></audio>
 
     <div class="ctas">
-      <a class="btn video" href="video.html"><svg class="yt" viewBox="0 0 20 20" aria-hidden="true" style="width:22px;height:22px"><circle cx="10" cy="10" r="9.2" fill="none" stroke="#d8b870" stroke-width="1.6"/><path d="M8 5.8 L14.6 10 L8 14.2 Z" fill="#f0d898"/></svg><span class="vlbl">Как это работает<small>1 мин</small></span></a>
+      <a class="btn gift" href="commande.html"><span class="ms">redeem</span><span>Стихотворение в подарок</span></a>
       <a class="btn tg" data-libre href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span data-vitrine style="display:none;">Узнать первым</span><span data-vente>Telegram</span>
+        <span>Telegram</span>
       </a>
     </div>
   </section>
@@ -380,9 +379,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
   <!-- Événements -->
   <section style="display:flex;flex-direction:column;gap:14px" class="reveal">
     <h2 class="h2-choix">Выберите событие <em>— и послушайте стих</em></h2>
-    <a data-vente class="cert" href="certificat.html"><span class="ms" style="font-size:28px;color:var(--gold)">redeem</span><span style="flex:1"><b style="display:block">Подарочный сертификат</b><span style="font-size:12px;color:var(--muted)">Лучший подарок под ёлку</span></span><span class="ms" style="color:var(--gold)">arrow_forward</span></a>
     <div class="grid">
-      <a data-vente class="tile vedette" href="cartes/poeme-sur-mesure.html" target="_blank"><img class="v-photo" src="images/tuiles/poeme-sur-mesure.jpg" alt="Стихи на французском с переводом — Стихи на заказ" loading="lazy"><span class="v-txt"><span class="v-badge">✨ Эксклюзив</span><b>Стихи на заказ</b><span class="v-sub">Ваша история — единственный стих в мире</span><span class="v-go">Заказать ›</span></span></a>
+      <a class="tile vedette" href="cartes/poeme-sur-mesure.html" target="_blank"><img class="v-photo" src="images/tuiles/poeme-sur-mesure.jpg" alt="Стихи на французском с переводом — Стихи на заказ" loading="lazy"><span class="v-txt"><span class="v-badge">✨ Эксклюзив</span><b>Стихи на заказ</b><span class="v-sub">Ваша история — единственный стих в мире</span><span class="v-go">Скоро ›</span></span></a>
       <a class="tile r has-art" href="cartes/amour.html" target="_blank"><img class="photo" src="images/tuiles/amour.jpg" alt="Стихи на французском с переводом — Любовь" loading="lazy"><b>Любовь</b></a>
       <a class="tile p has-art" href="cartes/saint-valentin.html" target="_blank"><img class="photo" src="images/tuiles/saint-valentin.jpg" alt="Стихи на французском с переводом — День святого Валентина" loading="lazy"><b>День святого Валентина</b></a>
       <a class="tile o has-art" href="cartes/anniversaire.html" target="_blank"><img class="photo" src="images/tuiles/anniversaire.jpg" alt="Стихи на французском с переводом — День рождения" loading="lazy"><b>День рождения</b></a>
@@ -443,7 +441,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <h2>Отзывы · Avis</h2>
     <div id="avisList" style="display:flex;flex-direction:column;gap:12px"></div>
   </section>
-  <div style="text-align:center"><a class="link-pill" href="avis.html"><span class="ms" style="font-size:18px">star</span>Оставить отзыв · Laisser un avis</a></div>
 
   <!-- Pied de page -->
   <footer>
