@@ -161,7 +161,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       if(envoye){ hint.textContent='Я пришлю ссылку на открытку в Telegram или по e-mail. Спасибо!'; return; }
       try{ navigator.clipboard.writeText(texte).catch(function(){}); }catch(err){}
       hint.textContent='Текст заявки скопирован. Отправьте его в Telegram — просто вставьте сообщение.';
-      var a=document.createElement('a'); a.className='btn2'; a.href='https://t.me/'+(CFG.COMMANDES.telegram||''); a.target='_blank'; a.rel='noopener'; a.innerHTML='<span class="ms">send</span><span>Отправить в Telegram</span>'; act.appendChild(a);
+      var a=document.createElement('a'); a.className='btn2'; a.href='https://t.me/'+(CFG.COMMANDES.telegram||''); a.setAttribute('data-libre',''); a.target='_blank'; a.rel='noopener'; a.innerHTML='<span class="ms">send</span><span>Отправить в Telegram</span>'; act.appendChild(a);
     }
     if(!url){ fin(false); return; }
     var t=setTimeout(function(){ fin(false); t=null; },8000);

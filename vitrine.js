@@ -31,7 +31,7 @@ var MODE_VITRINE = true;
   if (!MODE_VITRINE) return;
 
   // Pages entièrement réservées à la vente → remplacées par « Скоро »
-  var PAGES_VENTE = ['commande.html', 'certificat.html', 'avis.html', 'telegram.html', 'poeme-sur-mesure.html'];
+  var PAGES_VENTE = ['certificat.html', 'avis.html', 'telegram.html', 'poeme-sur-mesure.html'];
   var page = location.pathname.split('/').pop() || 'index.html';
   var pageVente = PAGES_VENTE.indexOf(page) !== -1;
 
@@ -39,7 +39,7 @@ var MODE_VITRINE = true;
   var css =
     '#orderCta, svg:has(+ .price-grid), .price-grid, .price-box, .price-hint,' +
     '.btn-order-main, .btn-order, .cta-block, .btn-tg, .btn-boosty, #tgLink,' +
-    'a[href*="commande.html"], a[href*="certificat.html"], a[href*="avis.html"],' +
+    'a[href*="commande.html"]:not([data-cadeau]), a[href*="certificat.html"], a[href*="avis.html"],' +
     'a[href*="telegram.html"], a[href*="t.me/"]:not([data-libre]), a[href*="wa.me/"], a[href*="boosty"],' +
     'button[onclick*="openDrawer"], button[onclick*="commande"], [data-vente]' +
     '{ display:none !important; }' +
@@ -55,6 +55,22 @@ var MODE_VITRINE = true;
     document.querySelectorAll('.price-grid').forEach(function (g) {
       var p = g.previousElementSibling;
       if (p && (p.tagName.toLowerCase() === 'svg' || /Тариф|Tarif/i.test(p.textContent))) p.style.display = 'none';
+    });
+    // Bouton « poème offert » à la place des prix, sur chaque carte
+    document.querySelectorAll('.price-grid').forEach(function (g) {
+      var l = g.querySelector('a[href*="commande.html"]');
+      if (!l) return;
+      var occ = (l.getAttribute('href').match(/occasion=([\w-]+)/) || [])[1] || '';
+      var a = document.createElement('a');
+      a.setAttribute('data-cadeau', '');
+      a.href = l.getAttribute('href').split('?')[0] + (occ ? '?occasion=' + occ : '');
+      a.innerHTML = '🎁 Получить стихотворение в подарок';
+      a.style.cssText = 'display:block;width:fit-content;margin:6px auto 4px;padding:15px 30px;border-radius:50px;background:linear-gradient(135deg,#B8965A,#f0d898);color:#1a1208;font-family:Manrope,Raleway,system-ui,sans-serif;font-weight:700;font-size:15px;text-decoration:none;text-align:center;box-shadow:0 6px 22px rgba(216,184,112,.25)';
+      var n = document.createElement('div');
+      n.textContent = 'Бесплатно · одно стихотворение в месяц';
+      n.style.cssText = 'text-align:center;font-family:Manrope,system-ui,sans-serif;font-size:12.5px;color:rgba(240,235,224,.6);margin:6px 0 8px';
+      g.parentNode.insertBefore(n, g.nextSibling);
+      g.parentNode.insertBefore(a, n);
     });
     // Étapes « Напишите мне в Telegram » de la page poème sur mesure
     if (page === 'poeme-sur-mesure.html') document.querySelectorAll('.steps').forEach(function (s) { s.style.display = 'none'; });
