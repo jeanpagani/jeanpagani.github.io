@@ -91,13 +91,13 @@ textarea.field-input { font-family:'Cormorant Garamond',serif; font-size:18px; l
           <option>👩 День матери</option><option>💍 Свадьба</option><option>🥂 Годовщина свадьбы</option>
           <option>👶 Рождение</option><option>👴 Дедушке</option><option>👵 Бабушке</option>
           <option>🎓 Диплом</option><option>🤒 Выздоровление</option><option>🌸 8 Марта</option>
-          <option>💼 Коллеге</option><option>🎁 Сертификат</option><option>✍️ Другое</option>
+          <option>💼 Коллеге</option><option>✍️ Другое</option>
         </select>
       </div>
       <label class="check"><input type="checkbox" id="consent" checked> Я разрешаю опубликовать мой отзыв на сайте (имя будет сокращено: «Ирина М.»)</label>
     </div>
     <button class="btn" style="margin-top:22px;" onclick="send()">💌 Отправить отзыв · Envoyer</button>
-    <div class="note" style="margin-top:12px;">Отзыв отправляется Louis Yvon в WhatsApp</div>
+    <div class="note" style="margin-top:12px;">Отзыв приходит Louis Yvon в Telegram</div>
   </div>
 
   <div id="thanks" class="thanks hidden">
@@ -111,7 +111,6 @@ textarea.field-input { font-family:'Cormorant Garamond',serif; font-size:18px; l
   <div class="footer-brand gold">Французская Поэзия · Louis Yvon</div>
 </div>
 <script>
-const WHATSAPP=''; // numéro retiré pendant la préparation — à définir au lancement
 const bg=document.getElementById('bg'), sp=['✨','⭐','💫','✦','🌟'];
 for(let i=0;i<14;i++){ const s=document.createElement('div'); s.className='spark'; const d=(Math.random()*10+7).toFixed(1);
   s.textContent=sp[i%sp.length]; s.style.cssText=`left:${(Math.random()*95+2).toFixed(1)}%;bottom:-40px;--d:${d}s;--s:${(Math.random()*8+7).toFixed(0)}px;animation-delay:-${(Math.random()*d).toFixed(1)}s;`; bg.appendChild(s); }
@@ -133,12 +132,34 @@ function send(){
   if(!rating){ alert('Пожалуйста, поставьте оценку ★'); return; }
   if(text.length<10){ alert('Пожалуйста, напишите несколько слов 💌'); return; }
   if(!name){ alert('Пожалуйста, укажите ваше имя'); return; }
-  const msg=`⭐ НОВЫЙ ОТЗЫВ · Французская Поэзия\n\n${'★'.repeat(rating)}${'☆'.repeat(5-rating)} (${rating}/5)\n\n«${text}»\n\n👤 ${name}${city?' · '+city:''}\n🎯 ${occ||'—'}\n📢 Публикация: ${ok?'✅ РАЗРЕШЕНА':'❌ не публиковать'}`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
-  document.getElementById('form').classList.add('hidden');
-  document.getElementById('thanks').classList.remove('hidden');
-  window.scrollTo(0,0);
+  const d=new Date(), p2=n=>String(n).padStart(2,'0'), A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r=''; for(let i=0;i<4;i++) r+=A[Math.floor(Math.random()*A.length)];
+  const avis={ id:'FP-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+r,
+    occasion:'⭐ AVIS '+'★'.repeat(rating)+'☆'.repeat(5-rating)+(occ?' · '+occ:''),
+    destinataire:name+(city?' · '+city:''), histoire:text,
+    tarif: ok?'Avis — publication autorisée':'Avis — NE PAS publier', contact:'—' };
+  const CFG=(window.LANCEMENT||{}).COMMANDES||{};
+  const btn=document.querySelector('#form .btn'); btn.disabled=true;
+  function fin(envoye){
+    if(!envoye){
+      const msg=`⭐ Отзыв · ${avis.occasion}\n\n«${text}»\n\n👤 ${avis.destinataire}\n${avis.tarif}`;
+      try{ navigator.clipboard.writeText(msg); }catch(e){}
+      const t=document.querySelector('#thanks .thanks-text');
+      t.insertAdjacentHTML('beforeend','<br><br>Текст отзыва скопирован. Отправьте его в Telegram — просто вставьте сообщение.');
+      const a=document.createElement('a'); a.className='btn'; a.style.maxWidth='340px'; a.href='https://t.me/'+(CFG.telegram||''); a.target='_blank'; a.rel='noopener'; a.textContent='✈️ Отправить в Telegram';
+      t.after(a);
+    }
+    document.getElementById('form').classList.add('hidden');
+    document.getElementById('thanks').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }
+  if(!CFG.adresse){ fin(false); return; }
+  let t=setTimeout(()=>{ t=null; fin(false); },8000);
+  fetch(CFG.adresse,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(avis)})
+    .then(r=>{ if(t){ clearTimeout(t); t=null; fin(r.ok); } })
+    .catch(()=>{ if(t){ clearTimeout(t); t=null; fin(false); } });
 }
 </script>
+<script src="lancement.js"></script>
 </body>
 </html>
