@@ -30,7 +30,7 @@ window.LANCEMENT = {
 
   // Où arrivent les commandes.
   COMMANDES: {
-    adresse:  '',                       // URL du serveur (Cloudflare Worker), ex. https://commandes.xxx.workers.dev
+    adresse:  'https://poemes-demandes.jeanlouispagani-info.workers.dev', // URL du serveur (Cloudflare Worker), ex. https://commandes.xxx.workers.dev
     telegram: 'FrancuzskayaPoeziya'     // compte Telegram de secours (sans @)
   }
 };
