@@ -94,6 +94,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .srow:hover,.srow:active{border-color:rgba(216,184,112,.6);background:#1a1f36}
 .srow .sp{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center}
 .srow .sp svg{width:20px;height:20px;fill:#141626;margin-left:2px}
+.srow .th{flex:none;position:relative;width:74px;height:74px;border-radius:14px;overflow:hidden;border:1px solid rgba(216,184,112,.45);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.srow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.srow .th .sp{position:absolute;right:5px;bottom:5px;width:28px;height:28px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.srow .th .sp svg{width:13px;height:13px;margin-left:1px}
 .srow .st{display:flex;flex-direction:column;min-width:0;flex:1}
 .srow .sru{font-family:'Marck Script',var(--serif),cursive;font-size:24px;line-height:1.15;color:var(--gold-hi)}
 .srow .sfr{font-family:'Great Vibes',var(--poem),cursive;font-size:21px;line-height:1.2;color:#ead39b;opacity:.9}
@@ -130,7 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 <script>
 (function(){
   function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
-  function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
+  function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'">'+(s.photo?'<span class="th"><img src="istorii/'+s.photo+'" alt="" loading="lazy"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>':'<span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>')+'<span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
   var cats=[['ecrivains','Истории о писателях','Histoires d\'écrivains'],['fr','Французские стихи','Poèmes français'],['ru','Русские стихи','Poèmes russes']],h='';
   cats.forEach(function(c){var l=HISTOIRES.filter(function(s){return (s.cat||'fr')===c[0]});if(!l.length)return;
     h+='<h2 class="cat"><span>'+c[1]+'</span><small>'+c[2]+'</small></h2>'+l.map(row).join('');});
