@@ -126,12 +126,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
-<script src="istorii/histoires.js?v=5"></script>
+<script src="istorii/histoires.js?v=6"></script>
 <script>
 (function(){
   function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
   function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
-  var cats=[['fr','Французские стихи','Poèmes français'],['ru','Русские стихи','Poèmes russes']],h='';
+  var cats=[['ecrivains','Истории о писателях','Histoires d\'écrivains'],['fr','Французские стихи','Poèmes français'],['ru','Русские стихи','Poèmes russes']],h='';
   cats.forEach(function(c){var l=HISTOIRES.filter(function(s){return (s.cat||'fr')===c[0]});if(!l.length)return;
     h+='<h2 class="cat"><span>'+c[1]+'</span><small>'+c[2]+'</small></h2>'+l.map(row).join('');});
   document.getElementById('songlist').innerHTML=h;
