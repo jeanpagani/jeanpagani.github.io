@@ -11,7 +11,7 @@ window.STIKHI_NEDELI = [
    "Ты — свет, который я искал,",
    "Дыханье, что учит меня жить,",
    "В твоих объятьях мир молчал,",
-   "И сердце научилось любить."
+   "И сердце наконец научилось идти следом."
   ],
   "fr": [
    "Tu es la lumière que je cherchais,",
@@ -106,8 +106,8 @@ window.STIKHI_NEDELI = [
   "ru": [
    "Мама, ты — первая звезда,",
    "Что светит ещё до рассвета,",
-   "В тени твоих рук — всегда",
-   "Покров из тепла и света."
+   "В тени твоих рук — покров",
+   "Из тепла, что хранит мой путь."
   ],
   "fr": [
    "Maman, tu es la première étoile,",
@@ -138,8 +138,8 @@ window.STIKHI_NEDELI = [
   "ru": [
    "Дедушка, ты — дуб нашей семьи,",
    "Корни глубокие в земле и во времени,",
-   "В твоих глазах мудрость — свет среди тьмы,",
-   "А твои истории стоят ста поколений."
+   "В твоих глазах живёт сияющая мудрость,",
+   "А твои истории стоят ста лет."
   ],
   "fr": [
    "Papi, tu es le chêne de la famille,",
@@ -232,10 +232,10 @@ window.STIKHI_NEDELI = [
   "u": "cartes/23-fevrier.html",
   "e": "🎖️",
   "ru": [
-   "Ты — наша защита, когда грянет гроза,",
-   "Надёжная рука на долгом пути,",
-   "Ты бережёшь нас — спокойны глаза —",
-   "И с мужеством, с верой готов нас вести."
+   "Ты — наш оплот, когда бушует гроза,",
+   "Надёжная рука посреди пути,",
+   "Тот, кто спокойно и мужественно оберегает",
+   "Тех, кого любит, — сегодня, как и завтра."
   ],
   "fr": [
    "Tu es le rempart quand souffle l'orage,",
@@ -248,16 +248,16 @@ window.STIKHI_NEDELI = [
   "u": "cartes/papa.html",
   "e": "👨",
   "ru": [
-   "Папа, ты был мне компасом, светом,",
-   "Первой звездой в начале пути,",
-   "Рука на плече — и не нужно ответа,",
-   "Она говорила: «Смелей, иди»."
+   "Тебе, папа, — моей самой первой защите,",
+   "Верному стражу, что тенью шёл за мной,",
+   "Тревожившемуся обо мне и рано, и поздно,",
+   "И другу искреннему, что меня не судит."
   ],
   "fr": [
-   "Papa, tu as été ma boussole,",
-   "Le premier nord de mes jeunes années,",
-   "Ta main sur mon épaule, sans paroles,",
-   "Me disait tout ce qu'il fallait oser."
+   "Pour toi, papa, qui fus mon tout premier rempart,",
+   "Ce protecteur fidèle à l'ombre de mes pas,",
+   "Toujours inquiet pour moi, veillant tôt comme tard,",
+   "Et cet ami sincère qui ne me juge pas."
   ]
  },
  {
@@ -327,31 +327,81 @@ window.STIKHI_NEDELI = [
  {
   "u": "cartes/noel.html",
   "e": "⭐",
-  "ru": ["Январская ночь в снегу засыпает,","Звезда загорается над крышами вновь,","Вдали колокольный звон напевает,","И в каждом окне — свеча и любовь."],
-  "fr": ["La nuit de janvier s'habille de neige,","Une étoile s'allume au-dessus des toits,","Les cloches au loin chantent leur cortège,","Et chaque fenêtre garde une bougie pour toi."]
+  "ru": [
+   "Январская ночь в снегу засыпает,",
+   "Звезда загорается над крышами вновь,",
+   "Вдали колокольный звон напевает,",
+   "И в каждом окне — свеча и любовь."
+  ],
+  "fr": [
+   "La nuit de janvier s'habille de neige,",
+   "Une étoile s'allume au-dessus des toits,",
+   "Les cloches au loin chantent leur cortège,",
+   "Et chaque fenêtre garde une bougie pour toi."
+  ]
  },
  {
   "u": "cartes/vieux-nouvel-an.html",
   "e": "🕰️",
-  "ru": ["И снова Новый год стучится в двери —","Как старый друг, нежданный, но родной.","Он снег приносит, радость и поверье:","«Загадывай желанье — шанс второй!»"],
-  "fr": ["Le Nouvel An revient frapper à la porte,","Comme un vieil ami qu'on n'attendait plus,","Il apporte la neige et la joie qui réconforte,","Une seconde chance pour les vœux perdus."]
+  "ru": [
+   "И снова Новый год стучится в двери —",
+   "Как старый друг, нежданный, но родной.",
+   "Он снег приносит, радость и поверье:",
+   "«Загадывай желанье — шанс второй!»"
+  ],
+  "fr": [
+   "Le Nouvel An revient frapper à la porte,",
+   "Comme un vieil ami qu'on n'attendait plus,",
+   "Il apporte la neige et la joie qui réconforte,",
+   "Une seconde chance pour les vœux perdus."
+  ]
  },
  {
   "u": "cartes/tatiana.html",
   "e": "✒️",
-  "ru": ["Татьяна — как музыка, нежное имя,","Его сам Пушкин сердцем воспел.","Письмо по-французски — словами простыми —","Признанье, что век пережить сумел."],
-  "fr": ["Tatiana, ton nom chante comme un poème,","Pouchkine l'a écrit à l'encre du cœur,","Ta lettre en français fut un aveu suprême","Et tout un pays en garde la douceur."]
+  "ru": [
+   "Татьяна — как музыка, нежное имя,",
+   "Его сам Пушкин сердцем воспел.",
+   "Письмо по-французски — словами простыми —",
+   "Признанье, что век пережить сумел."
+  ],
+  "fr": [
+   "Tatiana, ton nom chante comme un poème,",
+   "Pouchkine l'a écrit à l'encre du cœur,",
+   "Ta lettre en français fut un aveu suprême",
+   "Et tout un pays en garde la douceur."
+  ]
  },
  {
   "u": "cartes/maslenitsa.html",
   "e": "🥞",
-  "ru": ["Солнце вернулось румяным блином,","Зима прощается в песнях, в кострах,","Пляшем по снегу, смеёмся, поём —","И мёдом, и счастьем пахнет в домах."],
-  "fr": ["Le soleil revient, rond comme une crêpe d'or,","L'hiver fait ses adieux dans les chants et les feux,","On danse sur la neige, on rit, on chante encore,","Et chaque table sent le miel et les jours heureux."]
+  "ru": [
+   "Солнце возвращается, круглое, как золотой блин,",
+   "Зима прощается в песнях и кострах,",
+   "Мы танцуем на снегу, смеёмся, поём снова и снова,",
+   "И каждый стол пахнет мёдом и счастливыми днями."
+  ],
+  "fr": [
+   "Le soleil revient, rond comme une crêpe d'or,",
+   "L'hiver fait ses adieux dans les chants et les feux,",
+   "On danse sur la neige, on rit, on chante encore,",
+   "Et chaque table sent le miel et les jours heureux."
+  ]
  },
  {
   "u": "cartes/paques.html",
   "e": "🕊️",
-  "ru": ["«Христос воскресе!» — и брезжит рассвет,","«Воистину!» — вторят сердца в ответ,","И звон колокольный — как сказка, как сон,","И зиму не помнит уже небосклон."],
-  "fr": ["« Le Christ est ressuscité ! » — et l'aube se lève,","« Il l'est vraiment ! » répondent les cœurs émus,","Les cloches font chanter la terre comme un rêve,","Et l'hiver, doucement, ne se souvient plus."]
+  "ru": [
+   "Весенняя ночь, и мерцают свечи,",
+   "Огнями река обвивает храм,",
+   "А в полночь, развеяв туманы, навстречу",
+   "Летит к небесам ликованье — к нам."
+  ],
+  "fr": [
+   "Dans la nuit de printemps, mille cierges s'allument,",
+   "Un fleuve de lumière entoure l'église blanche,",
+   "Et quand sonne minuit, dissipant les brumes,",
+   "Une voix monte au ciel, la joie enfin s'épanche."
+  ]
  }
 ];
