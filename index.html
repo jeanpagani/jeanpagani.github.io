@@ -356,7 +356,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
       <p class="subs" id="subs" aria-live="polite"></p>
       <button type="button" class="play" id="playBtn" onclick="toggleVoice()" aria-label="Слушать представление поэта"><span class="ms" id="playIcon">play_arrow</span><span class="play-lbl">Слушать поэта</span><span class="play-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
     </div>
-    <audio id="voiceAudio" src="presentation-poete.mp3" preload="auto"></audio>
+    <audio id="voiceAudio" src="presentation-poete.mp3?v=2" preload="auto"></audio>
     <audio id="bgMusic" src="musique-bg.mp3" loop preload="auto"></audio>
 
     <div class="ctas">
@@ -501,10 +501,14 @@ function fadeVol(from,to,ms,cb){ const steps=40,delay=ms/steps; let i=0; bgMusic
   const iv=setInterval(()=>{ i++; bgMusic.volume=Math.max(0,Math.min(1,from+(to-from)*i/steps)); if(i>=steps){ clearInterval(iv); bgMusic.volume=to; if(cb)cb(); } },delay); }
 // ── Sous-titres russes synchronisés sur la voix ──
 const SUBS=[
-  [1.0, 5.6, 'Здравствуйте! Меня зовут Луи Ивон, я французский поэт.'],
-  [5.8, 12.6,'Здесь я дарю вам стихи на французском — с переводом на русский, а иногда и своим голосом.'],
-  [13.0,16.9,'Красота слов — для вас, влюблённых в этот язык.'],
-  [17.0,20.4,'Добро пожаловать в мой мир.']
+  [0.2, 3.6, 'Здравствуйте и добро пожаловать!'],
+  [4.1, 10.3,'Меня зовут Луи Ивон. Я француз, автор стихов.'],
+  [10.7,14.8,'И сегодня я живу в прекрасной стране — в России:'],
+  [14.9,25.6,'удивительной стране с огромной культурой, с её поэтами, её музыкой и её душой.'],
+  [26.2,34.0,'Здесь я дарю вам свои стихи и подкасты — моим голосом и с переводом на русский.'],
+  [34.4,38.8,'Я рассказываю вам истории, слова, традиции…'],
+  [39.1,45.6,'всё, что, в сущности, объединяет нас вокруг этих двух красивых и великолепных живых языков.'],
+  [46.6,48.9,'Добро пожаловать в мой мир.']
 ];
 const subsEl=document.getElementById('subs'); let curSub=-1;
 function showSub(){ const t=voiceAudio.currentTime; let i=SUBS.findIndex(x=>t>=x[0]&&t<x[1]);
