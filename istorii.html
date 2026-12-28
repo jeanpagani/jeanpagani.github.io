@@ -134,7 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 <script>
 (function(){
   function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
-  function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'">'+(s.photo?'<span class="th"><img src="istorii/'+s.photo+'" alt="" loading="lazy"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>':'<span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>')+'<span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
+  function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'&lire=1">'+(s.photo?'<span class="th"><img src="istorii/'+s.photo+'" alt="" loading="lazy"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>':'<span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>')+'<span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
   var cats=[['ecrivains','Истории о писателях','Histoires d\'écrivains'],['fr','Французские стихи','Poèmes français'],['ru','Русские стихи','Poèmes russes']],h='';
   cats.forEach(function(c){var l=HISTOIRES.filter(function(s){return (s.cat||'fr')===c[0]});if(!l.length)return;
     h+='<h2 class="cat"><span>'+c[1]+'</span><small>'+c[2]+'</small></h2>'+l.map(row).join('');});

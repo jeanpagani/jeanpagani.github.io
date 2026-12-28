@@ -65,6 +65,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 .song .sub{text-align:center;color:var(--muted);font-style:italic;margin-top:-10px}
 .pl{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:50px;padding:8px 18px 8px 8px}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#f3dc9c,#d8b870);display:grid;place-items:center;cursor:pointer}
+.pl.appel .play{animation:appel 1.4s ease-in-out infinite}@keyframes appel{0%,100%{box-shadow:0 0 0 0 rgba(240,216,152,.7);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(240,216,152,0);transform:scale(1.08)}}
+.appel-t{text-align:center;color:var(--gold-hi);font-size:15px;margin-top:-6px}
 .play svg{width:24px;height:24px;fill:#141626}
 .play .i-pause,.pl.on .i-play{display:none}.pl.on .i-pause{display:block}
 .bar{flex:1;height:4px;background:rgba(216,184,112,.2);border-radius:4px;cursor:pointer;position:relative}
@@ -142,6 +144,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   var a=document.getElementById('poemAudio'),pl=document.querySelector('.pl');if(!a||!pl)return;var f=pl.querySelector('.fill'),tt=pl.querySelector('.t'),bar=pl.querySelector('.bar');
   function mm(x){x=Math.floor(x||0);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
   pl.querySelector('.play').onclick=function(){if(a.paused)a.play();else a.pause()};
+  if(new URLSearchParams(location.search).get('lire')==='1'){
+    var pp=a.play();
+    if(pp&&pp.catch)pp.catch(function(){pl.classList.add('appel');var h=document.createElement('div');h.className='appel-t';h.textContent='Нажмите ▶, чтобы слушать';pl.parentNode.insertBefore(h,pl.nextSibling);
+      a.addEventListener('play',function(){pl.classList.remove('appel');h.remove()},{once:true});});
+  }
   a.addEventListener('play',function(){pl.classList.add('on')});
   a.addEventListener('pause',function(){pl.classList.remove('on')});
   a.addEventListener('timeupdate',function(){f.style.width=(a.currentTime/a.duration*100||0)+'%';tt.textContent=mm(a.currentTime)});
