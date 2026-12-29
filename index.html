@@ -284,6 +284,7 @@ h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;
 .songs-card .sc-t{display:flex;flex-direction:column;min-width:0;gap:2px}
 .songs-card b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:var(--gold-hi,#f0d898);line-height:1.2}
 .songs-card .sc-t>span{color:var(--muted);font-size:13px;font-style:italic}
+.pod-all{align-self:center;color:var(--gold);font-size:14px;text-decoration:none;padding:4px 10px}
 .pod-cats{display:flex;flex-direction:column;gap:10px}
 .pod-cat{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid rgba(216,184,112,.25);border-radius:16px;padding:10px 14px;text-decoration:none;color:inherit}
 .pod-cat img{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:1px solid rgba(216,184,112,.45)}
@@ -374,6 +375,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     </div>
   </section>
 
+  <!-- Histoires courtes -->
+  <section class="reveal" style="display:flex;flex-direction:column;gap:14px;animation-delay:.15s">
+    <h2>Подкаст</h2>
+    <div class="pod-cats">
+      <a class="pod-cat" href="istorii.html?cat=ru"><img src="istorii/ya-vas-lyubil.jpg" alt="" loading="lazy"><span class="pc-t"><b>Русские стихи по-французски</b><span>Пушкин, Есенин, Цветаева… моим голосом</span></span><span class="sc-go">›</span></a>
+      <a class="pod-cat" href="istorii.html?cat=ecrivains"><img src="istorii/balzac-et-l-etrangere.jpg" alt="" loading="lazy"><span class="pc-t"><b>Истории о писателях</b><span>Франция и Россия: судьбы и встречи</span></span><span class="sc-go">›</span></a>
+      <a class="pod-cat" href="istorii.html?cat=fables"><img src="istorii/le-corbeau-et-le-renard.jpg" alt="" loading="lazy"><span class="pc-t"><b>Басни Лафонтена</b><span>Знаменитые басни — на языке оригинала</span></span><span class="sc-go">›</span></a>
+    </div>
+    <a class="pod-all" href="istorii.html">Все выпуски подкаста ›</a>
+  </section>
+
   <!-- Prochaine fête (calculée automatiquement) -->
   <a id="nextFete" class="next reveal" href="#" target="_blank" style="display:none;animation-delay:.2s">
     <span class="ms" id="nfIcon">favorite</span>
@@ -425,20 +437,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     </div>
   </section>
 
-  <!-- Histoires courtes -->
-  <section class="reveal" style="display:flex;flex-direction:column;gap:14px">
-    <h2>Подкаст</h2>
-    <a class="songs-card" href="istorii.html">
-      <span class="sc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="sc-t"><b>Слушайте мой подкаст</b><span>Истории о писателях, басни и стихи · бесплатно</span></span>
-      <span class="sc-go">›</span>
-    </a>
-    <div class="pod-cats">
-      <a class="pod-cat" href="istorii.html?cat=ru"><img src="istorii/ya-vas-lyubil.jpg" alt="" loading="lazy"><span class="pc-t"><b>Русские стихи по-французски</b><span>Пушкин, Есенин, Цветаева… моим голосом</span></span><span class="sc-go">›</span></a>
-      <a class="pod-cat" href="istorii.html?cat=ecrivains"><img src="istorii/balzac-et-l-etrangere.jpg" alt="" loading="lazy"><span class="pc-t"><b>Истории о писателях</b><span>Франция и Россия: судьбы и встречи</span></span><span class="sc-go">›</span></a>
-      <a class="pod-cat" href="istorii.html?cat=fables"><img src="istorii/le-corbeau-et-le-renard.jpg" alt="" loading="lazy"><span class="pc-t"><b>Басни Лафонтена</b><span>Знаменитые басни — на языке оригинала</span></span><span class="sc-go">›</span></a>
-    </div>
-  </section>
 
   <!-- Mot du jour -->
   <section id="motJour" class="word reveal" style="display:none">
