@@ -560,7 +560,7 @@ window.HISTOIRES = [
   ["Est-ce que je t'aime — je ne sais pas,", "Люблю ли тебя — я не знаю,", "83.77-86.59"],
   ["Mais il me semble que je t'aime !", "Но кажется мне, что люблю!", "88.33-90.59"],
  ]},
- {slug:"moim-stikham", cat:"ru", ru:"Моим стихам, написанным так рано", fr:"À mes vers, écrits si tôt", auteur:"Марина Цветаева · 1913", dur:60, photo:"moim-stikham.jpg", photoCredit:"Марина Цветаева · М. Нахман, 1913", photoMax:320,
+ {slug:"moim-stikham", av:3, cat:"ru", ru:"Моим стихам, написанным так рано", fr:"À mes vers, écrits si tôt", auteur:"Марина Цветаева · 1913", dur:60, photo:"moim-stikham.jpg", photoCredit:"Марина Цветаева · М. Нахман, 1913", photoMax:320,
   intro:"Двадцатилетняя Цветаева предсказывает судьбу своих стихов — и не ошибается. По-французски, а под каждой строкой оригинал.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[

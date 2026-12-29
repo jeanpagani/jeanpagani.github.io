@@ -121,7 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
-<script src="istorii/histoires.js?v=15"></script>
+<script src="istorii/histoires.js?v=16"></script>
 <script>
 (function(){
   var slug=new URLSearchParams(location.search).get('s');
@@ -133,7 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
    '<p class="auteur">'+s.auteur+'</p>'+(s.intro?'<p class="intro">'+s.intro+'</p>':'')+
    (function(){var fr='',ru='',sy=[],hasRu=false;s.lines.forEach(function(l){if(!l){fr+='<br>';ru+='<br>';return}fr+=l[0]+'<br>';ru+=(l[1]||'')+'<br>';if(l[1])hasRu=true;sy.push(l[2])});
      var synced=s.dur>0&&sy.every(function(x){return /^[\d.]+-[\d.]+$/.test(x)});
-     var player=s.dur>0?'<div class="pl"><button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="bar"><div class="fill"></div></div><span class="t">0:00</span></div><audio id="poemAudio" preload="metadata" src="istorii/'+s.slug+'.mp3"></audio>':'<div class="soon">🎙 Запись скоро · Enregistrement bientôt</div>';
+     var player=s.dur>0?'<div class="pl"><button class="play" aria-label="Слушать"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="bar"><div class="fill"></div></div><span class="t">0:00</span></div><audio id="poemAudio" preload="metadata" src="istorii/'+s.slug+'.mp3'+(s.av?'?v='+s.av:'')+'"></audio>':'<div class="soon">🎙 Запись скоро · Enregistrement bientôt</div>';
      var orig=s.orig?'<div class="orig"><div class="orig-t">'+s.origTitre+'</div><p>'+s.orig.map(function(x){return x||'</p><p>'}).join('<br>').replace(/<br><\/p><p><br>/g,'</p><p>')+'</p></div>':'';
      return player+(s.trad?'<div class="trad">'+s.trad+'</div>':'')+(hasRu?'<div class="poem-ru">'+ru+'</div>':'')+'<div class="poem-fr"'+(synced?' data-sync="'+sy.join(';')+'"':'')+'>'+fr+'</div><div class="sig">Читает Louis Yvon</div>'+orig;})();
   if(s.photo){var au=document.querySelector('#song .auteur');au.parentNode.insertBefore(ph,au.nextSibling);ph.style.margin=s.photoMax?'16px auto 6px':'16px 0 6px';if(s.photoMax)ph.style.width='100%';if(s.photoCredit){var cr=document.createElement('div');cr.className='pcred';cr.textContent=s.photoCredit;ph.parentNode.insertBefore(cr,ph.nextSibling);}}
