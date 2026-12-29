@@ -394,7 +394,7 @@ window.HISTOIRES = [
   ["C'était Louis.", "Это был Луи.", "165.15-166.20"],
   ["À bientôt, pour un nouveau podcast.", "До скорой встречи, в новом подкасте.", "166.25-169.35"],
   ] },
- {slug:"le-corbeau-et-le-renard", cat:"fr", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"le-corbeau-et-le-renard.jpg",
+ {slug:"le-corbeau-et-le-renard", cat:"fables", ru:"Ворон и Лис", fr:"Le Corbeau et le Renard", auteur:"Jean de La Fontaine", dur:94, photo:"le-corbeau-et-le-renard.jpg",
   intro:"Эту басню в России знают по Крылову — «Ворона и сыр». А вот оригинал Лафонтена (1668), на французском.", lines:[
   ["Maître Corbeau, sur un arbre perché,", "Господин Ворон, сидя на дереве,", "4.10-6.74"],
   ["Tenait en son bec un fromage.", "Держал в клюве сыр.", "7.90-10.32"],
