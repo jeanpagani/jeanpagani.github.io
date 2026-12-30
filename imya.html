@@ -57,6 +57,10 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 .ch button.off{opacity:.28}
 .ch.done button{pointer-events:none}
 .ans{display:none;animation:up .8s ease both}
+.orig{margin:18px auto 0;max-width:420px;padding:12px 6px;border-top:1px solid rgba(216,184,112,.2);border-bottom:1px solid rgba(216,184,112,.2)}
+.orig-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#bfa56e;margin-bottom:6px}
+.orig-fr{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold-hi);line-height:1.35}
+.orig-ru{margin-top:4px;font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--muted);line-height:1.35}
 .next{display:block;margin-top:16px;color:var(--gold);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;cursor:pointer;text-decoration:none}
 .inv{display:none;margin-top:22px;padding:18px;text-align:center;border-top:1px solid rgba(216,184,112,.25);border-bottom:1px solid rgba(216,184,112,.25);animation:up 1s ease both}
 .inv-t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--ink)}
@@ -83,6 +87,7 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
     <div id="rAns" class="ans">
       <div class="fr" id="rFr"></div>
       <button class="play" id="rPlay" type="button"><i>▶</i> Послушать ещё раз</button>
+      <div class="orig"><div class="orig-k">Происхождение имени</div><div class="orig-fr" id="rOfr"></div><div class="orig-ru" id="rOru"></div></div>
       <p class="story" id="rStory"></p>
       <div class="two" id="rTwo"></div>
       <button class="share" id="rShare" type="button">Поделиться</button>
@@ -106,6 +111,7 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 <audio id="au" preload="none"></audio>
 <script>
 /* [fichier, nom français, nom russe, autres formes russes, petite histoire] */
+var O={"alexandre": ["Du grec Alexandros : « celui qui protège les hommes ».", "От греческого Alexandros — «защитник людей»."], "alexis": ["Du grec Alexios : « celui qui protège ».", "От греческого Alexios — «защитник»."], "andre": ["Du grec Andreas : « courageux, viril ».", "От греческого Andreas — «мужественный»."], "antoine": ["Du latin Antonius, nom d’une grande famille romaine.", "От латинского Antonius — имени знатного римского рода."], "basile": ["Du grec Basileios : « royal ».", "От греческого Basileios — «царственный»."], "victor": ["Du latin victor : « vainqueur ».", "От латинского victor — «победитель»."], "georges": ["Du grec Georgios : « celui qui travaille la terre ».", "От греческого Georgios — «земледелец»."], "gregoire": ["Du grec Gregorios : « celui qui veille ».", "От греческого Gregorios — «бодрствующий»."], "denis": ["Du grec Dionysios : « consacré à Dionysos ».", "От греческого Dionysios — «посвящённый Дионису»."], "eugene": ["Du grec Eugenios : « bien né, noble ».", "От греческого Eugenios — «благородный»."], "jean": ["De l’hébreu Yohanan : « Dieu fait grâce ».", "От древнееврейского Йоханан — «Бог милует»."], "elie": ["De l’hébreu Eliyahou : « mon Dieu est le Seigneur ».", "От древнееврейского Элияху — «мой Бог — Господь»."], "cyrille": ["Du grec Kyrillos, de kyrios : « seigneur ».", "От греческого Kyrillos, от kyrios — «господин»."], "constantin": ["Du latin Constantinus : « ferme, constant ».", "От латинского Constantinus — «постоянный, стойкий»."], "leon": ["Du latin leo : « lion ».", "От латинского leo — «лев»."], "maxime": ["Du latin Maximus : « le plus grand ».", "От латинского Maximus — «величайший»."], "matthieu": ["De l’hébreu Mattityahou : « don de Dieu ».", "От древнееврейского Маттитьяху — «дар Божий»."], "michel": ["De l’hébreu Mikhaël : « qui est comme Dieu ? ».", "От древнееврейского Михаэль — «кто как Бог?»."], "nicolas": ["Du grec Nikolaos : « victoire du peuple ».", "От греческого Nikolaos — «победа народа»."], "paul": ["Du latin paulus : « petit ».", "От латинского paulus — «малый»."], "pierre": ["Du grec petros : « pierre, rocher ».", "От греческого petros — «камень»."], "romain": ["Du latin Romanus : « romain, de Rome ».", "От латинского Romanus — «римлянин»."], "serge": ["Du latin Sergius, nom d’une famille romaine.", "От латинского Sergius — имени римского рода."], "etienne": ["Du grec Stephanos : « couronne ».", "От греческого Stephanos — «венец»."], "theodore": ["Du grec Theodoros : « don de Dieu ».", "От греческого Theodoros — «дар Божий»."], "philippe": ["Du grec Philippos : « qui aime les chevaux ».", "От греческого Philippos — «любящий коней»."], "jacques": ["De l’hébreu Yaakov (Jacob) : « celui qui tient le talon », selon la Bible.", "От древнееврейского Яаков (Иаков) — «держащийся за пятку», по библейскому преданию."], "timothee": ["Du grec Timotheos : « qui honore Dieu ».", "От греческого Timotheos — «почитающий Бога»."], "daniel": ["De l’hébreu Daniyyel : « Dieu est mon juge ».", "От древнееврейского Даниэль — «Бог — мой судья»."], "marc": ["Du latin Marcus, peut-être lié à Mars, dieu de la guerre.", "От латинского Marcus — возможно, от имени бога Марса."], "anne": ["De l’hébreu Hannah : « grâce ».", "От древнееврейского Ханна — «благодать»."], "marie": ["De l’hébreu Myriam ; son sens est discuté : « aimée » ou « amère ».", "От древнееврейского Мирьям; значение спорно — «любимая» или «горькая»."], "catherine": ["Du grec Aikaterina, souvent rapproché de katharos : « pure ».", "От греческого Aikaterina — его часто связывают с katharos, «чистая»."], "helene": ["Du grec Helenê, souvent rapproché de « lumière, éclat ».", "От греческого Helenê — по одной из версий, «свет, сияние»."], "nathalie": ["Du latin natalis dies : « jour de la naissance », c’est-à-dire Noël.", "От латинского natalis dies — «день рождения», то есть Рождество."], "irene": ["Du grec eirênê : « paix ».", "От греческого eirênê — «мир»."], "julie": ["Du latin Julia, la famille de Jules César.", "От латинского Julia — род Юлия Цезаря."], "sophie": ["Du grec sophia : « sagesse ».", "От греческого sophia — «мудрость»."], "anastasie": ["Du grec anastasis : « résurrection ».", "От греческого anastasis — «воскресение»."], "alexandra": ["Féminin d’Alexandre, du grec : « celle qui protège les hommes ».", "Женская форма имени Александр — «защитница людей»."], "victoire": ["Du latin victoria : « victoire ».", "От латинского victoria — «победа»."], "valentine": ["Du latin valens : « fort, vigoureux ».", "От латинского valens — «сильный, здоровый»."], "veronique": ["Du grec Berenikê : « celle qui porte la victoire ».", "От греческого Berenikê — «приносящая победу»."], "marguerite": ["Du grec margaritês : « perle ».", "От греческого margaritês — «жемчужина»."], "pauline": ["Du latin Paulina, de paulus : « petit ».", "От латинского Paulina, от paulus — «малый»."], "eugenie": ["Du grec Eugenia : « bien née, noble ».", "От греческого Eugenia — «благородная»."], "christine": ["Du grec christianos : « chrétienne ».", "От греческого christianos — «христианка»."], "alice": ["De l’ancien germanique Adalhaid : « de noble lignée ».", "От древнегерманского Adalhaid — «благородного рода»."], "lydie": ["Du grec : « originaire de Lydie », une région d’Asie Mineure.", "От греческого — «уроженка Лидии», области в Малой Азии."], "zoe": ["Du grec zôê : « vie ».", "От греческого zôê — «жизнь»."], "elisabeth": ["De l’hébreu Elisheva : « Dieu est mon serment ».", "От древнееврейского Элишева — «Бог — моя клятва»."], "agathe": ["Du grec agathê : « bonne ».", "От греческого agathê — «добрая»."], "diane": ["Du latin Diana, déesse de la chasse ; lié à « divin, lumineux ».", "От латинского Diana — имени богини охоты; связано со словом «божественный, светлый»."], "jeanne": ["Féminin de Jean, de l’hébreu : « Dieu fait grâce ».", "Женская форма имени Жан — «Бог милует»."], "angeline": ["Du grec angelos : « messager, ange ».", "От греческого angelos — «вестник, ангел»."], "emilie": ["Du latin Aemilia, nom d’une famille romaine.", "От латинского Aemilia — имени римского рода."], "eve": ["De l’hébreu Hawwah : « vivante ».", "От древнееврейского Хавва — «живая»."], "marine": ["Du latin marinus : « de la mer ».", "От латинского marinus — «морской»."], "claire": ["Du latin clara : « claire, lumineuse, illustre ».", "От латинского clara — «светлая, ясная, знаменитая»."], "camille": ["Du latin camillus : jeune servant des cérémonies religieuses.", "От латинского camillus — юный прислужник при священных обрядах."]};
 var N=[
 ["alexandre","Alexandre","Александр","саша шура саня алекс","Как Александр Дюма — автор «Трёх мушкетёров»."],
 ["alexis","Alexis","Алексей","лёша леша алёша алеша лёха","Как Алексис де Токвиль — знаменитый французский мыслитель."],
@@ -127,7 +133,7 @@ var N=[
 ["michel","Michel","Михаил","миша","Как Мон-Сен-Мишель — знаменитое аббатство на скале посреди моря."],
 ["nicolas","Nicolas","Николай","коля никола","Святого Николая на востоке Франции празднуют 6 декабря — он дарит детям сладости."],
 ["paul","Paul","Павел","паша павлик","Как Поль Верлен — один из самых музыкальных французских поэтов."],
-["pierre","Pierre","Пётр","петя петр","По-французски «pierre» значит «камень» — как и само имя."],
+["pierre","Pierre","Пётр","петя петр","Как Пьер де Ронсар — «принц поэтов» французского Возрождения. А по-французски «pierre» — это ещё и просто «камень»."],
 ["romain","Romain","Роман","рома","Как Ромен Роллан — лауреат Нобелевской премии. Его жена была русской."],
 ["serge","Serge","Сергей","серёжа сережа","Как Серж Генсбур — французский певец, сын эмигрантов из России."],
 ["etienne","Étienne","Степан","стёпа степа стефан","Неожиданно, правда? Во Франции есть даже город Сент-Этьен."],
@@ -147,7 +153,7 @@ var N=[
 ["sophie","Sophie","София","соня софья","Графиня де Сегюр, урождённая Софья Ростопчина, родилась в России и написала «Les Malheurs de Sophie»."],
 ["anastasie","Anastasie","Анастасия","настя настенька","Во Франции это имя редкое — и потому особенно красивое."],
 ["alexandra","Alexandra","Александра","саша шура","Как Александра Давид-Неэль — путешественница, побывавшая в Тибете."],
-["victoire","Victoire","Виктория","вика","По-французски «victoire» значит «победа»."],
+["victoire","Victoire","Виктория","вика","Как гора Сент-Виктуар, которую много раз писал Сезанн."],
 ["valentine","Valentine","Валентина","валя","14 февраля во Франции — день святого Валентина, la Saint-Valentin."],
 ["veronique","Véronique","Вероника","ника","По-французски так же называется цветок вероника."],
 ["marguerite","Marguerite","Маргарита","рита","По-французски «marguerite» — это ромашка."],
@@ -155,17 +161,17 @@ var N=[
 ["eugenie","Eugénie","Евгения","женя","Как императрица Евгения, жена Наполеона III."],
 ["christine","Christine","Кристина","","Как Кристина Пизанская — одна из первых женщин-писательниц Франции."],
 ["alice","Alice","Алиса","","«Алиса в Стране чудес» по-французски — «Alice au pays des merveilles»."],
-["lydie","Lydie","Лидия","лида","Древнее имя: так называлась область в Малой Азии."],
-["zoe","Zoé","Зоя","","По-гречески «зоэ» значит «жизнь»."],
+["lydie","Lydie","Лидия","лида","Во Франции это имя редкое и звучит очень мягко: Лиди."],
+["zoe","Zoé","Зоя","","Короткое и светлое имя — во Франции его очень любят."],
 ["elisabeth","Élisabeth","Елизавета","лиза лизонька","Елизавету Петровну в юности хотели выдать замуж за французского короля Людовика XV."],
-["agathe","Agathe","Агата","","По-гречески имя значит «добрая»."],
+["agathe","Agathe","Агата","","Во Франции Агата — имя элегантное и немного старинное."],
 ["diane","Diane","Диана","","Как Диана — римская богиня охоты."],
 ["jeanne","Jeanne","Жанна","яна","Как Жанна д’Арк — героиня Франции."],
-["angeline","Angéline","Ангелина","геля лина","Имя значит «ангельская»."],
+["angeline","Angéline","Ангелина","геля лина","Во Франции это имя звучит романтично и немного старинно."],
 ["emilie","Émilie","Эмилия","эмили","Как Эмили дю Шатле — учёная, подруга Вольтера."],
 ["eve","Ève","Ева","","Короткое и нежное: по-французски — Эв."],
-["marine","Marine","Марина","","По-французски «marine» значит «морская»."],
-["claire","Claire","Клара","","По-французски «claire» значит «ясная, светлая»."],
+["marine","Marine","Марина","","Марина Цветаева прожила во Франции 14 лет."],
+["claire","Claire","Клара","","По-французски «claire» — это ещё и обычное слово: «ясная, светлая»."],
 ["camille","Camille","Камилла","","Как Камилла Клодель — скульптор. Во Франции это имя бывает и мужским."]
 ];
 function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z]/g,'');}
@@ -195,7 +201,7 @@ function play(i){au.src='prenoms/'+N[i][0]+'.mp3';au.play().catch(function(){});
 function $(id){return document.getElementById(id);}
 function reveal(i,all,sound){
   var n=N[i];
-  $('rFr').textContent=n[1];$('rStory').textContent=n[4];
+  $('rFr').textContent=n[1];$('rStory').textContent=n[4];$('rOfr').textContent=O[n[0]][0];$('rOru').textContent=O[n[0]][1];
   var t=$('rTwo');t.textContent='';
   all.filter(function(j){return j!==i;}).forEach(function(j){t.append('Или: ');var a=document.createElement('a');a.textContent=N[j][2];a.onclick=function(){ask(j,all);};t.appendChild(a);});
   $('rAns').style.display='block';
