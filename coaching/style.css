@@ -47,7 +47,7 @@ fieldset{border:0;padding:0;margin:0}.choix{display:flex;gap:12px;align-items:fl
 .choix b{margin-left:auto;white-space:nowrap;flex:none}.err{color:#a3200d;font-weight:600;min-height:1.6em}
 .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trois .choix{margin:0;justify-content:center}
 .jauge{margin:16px 0}.jauge i{display:block;height:14px;border-radius:7px;background:var(--clair);overflow:hidden;margin-top:6px}.jauge i::before{content:"";display:block;height:100%;width:var(--v);background:var(--ciel)}.jauge.bas i::before{background:var(--corail)}
-.note{background:var(--clair);border-radius:8px;padding:16px 20px;margin:24px 0}.manque{background:#fff0c9;padding:1px 6px;border-radius:4px}
+.note{background:var(--clair);border-radius:8px;padding:16px 20px;margin:24px 0}
 [hidden]{display:none!important}
 .portrait{display:block;width:100%;max-width:380px;height:auto;border-radius:12px;margin-top:28px}
 @media(max-width:900px){.duo,.offres{grid-template-columns:minmax(0,1fr)}.haut a:not(.logo):not(.btn){display:none}

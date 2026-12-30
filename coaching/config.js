@@ -19,13 +19,12 @@ window.COACHING = {
   // Exemple : 'Lundi 1er mars 2027, 19 h (heure de Paris)'. Vide = dates envoyées aux inscrits.
   PROCHAIN_GROUPE: '',
 
-  // Relais Cloudflare déjà en service : les demandes arrivent dans votre Telegram.
-  RELAIS:   'https://poemes-demandes.jeanlouispagani-info.workers.dev',
-  TELEGRAM: 'FrancuzskayaPoeziya',      // secours si le relais ne répond pas (sans @)
+  // Les visiteurs vous écrivent eux-mêmes ici (sans @). Le site ne collecte aucune donnée.
+  TELEGRAM: 'FrancuzskayaPoeziya',
 
   // Affiché dans les mentions légales, les CGV et la page de confidentialité.
   VENDEUR: {
-    nom: '', statut: '', numero: '', adresse: '', email: '', telephone: '', tva: '',
+    nom: 'Louis', statut: '', numero: '', adresse: '', email: '', telephone: '', tva: '',
     mediateur: ''                        // nom, adresse et site du médiateur de la consommation
   }
 };
