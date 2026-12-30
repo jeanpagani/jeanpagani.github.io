@@ -50,7 +50,17 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 .grid button b{font-weight:600}
 .grid button span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--gold-hi)}
 .tg{display:block;width:fit-content;margin:34px auto 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,184,112,.4)}
-.ok{min-height:1.2em;margin-top:8px;font-size:14px;color:#9fd49a}
+.q{margin:14px 0 16px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--muted)}
+.ch{display:flex;flex-direction:column;gap:10px;align-items:center}
+.ch button{width:100%;max-width:300px;padding:11px;border-radius:40px;border:1px solid rgba(216,184,112,.4);background:rgba(255,255,255,.03);color:var(--gold-hi);font-family:"Cormorant Garamond",serif;font-size:24px;cursor:pointer;transition:all .6s ease}
+.ch button.good{background:rgba(216,184,112,.18);border-color:var(--gold-hi);box-shadow:0 0 22px rgba(216,184,112,.35)}
+.ch button.off{opacity:.28}
+.ch.done button{pointer-events:none}
+.ans{display:none;animation:up .8s ease both}
+.next{display:block;margin-top:16px;color:var(--gold);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;cursor:pointer;text-decoration:none}
+.inv{display:none;margin-top:22px;padding:18px;text-align:center;border-top:1px solid rgba(216,184,112,.25);border-bottom:1px solid rgba(216,184,112,.25);animation:up 1s ease both}
+.inv-t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--ink)}
+.inv-b{display:inline-block;margin-top:12px;padding:10px 24px;border:1px solid var(--gold);border-radius:40px;color:var(--gold-hi);text-decoration:none;font-size:16px}
 </style>
 </head>
 <body>
@@ -68,14 +78,22 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 
   <section class="res" id="res" aria-live="polite">
     <div class="ru" id="rRu"></div>
-    <div class="arrow">↓</div>
-    <div class="fr" id="rFr"></div>
-    <button class="play" id="rPlay" type="button"><i>▶</i> Послушать</button>
-    <p class="story" id="rStory"></p>
-    <div class="two" id="rTwo"></div>
-    <button class="share" id="rShare" type="button">Поделиться с друзьями 🇫🇷</button>
-    <div class="ok" id="rOk"></div>
+    <div class="q" id="rQ">Как вы думаете, как его зовут во Франции?</div>
+    <div class="ch" id="rCh"></div>
+    <div id="rAns" class="ans">
+      <div class="fr" id="rFr"></div>
+      <button class="play" id="rPlay" type="button"><i>▶</i> Послушать ещё раз</button>
+      <p class="story" id="rStory"></p>
+      <div class="two" id="rTwo"></div>
+      <button class="share" id="rShare" type="button">Поделиться</button>
+      <a class="next" id="rNext">Ещё одно имя →</a>
+    </div>
   </section>
+
+  <div class="inv" id="inv">
+    <div class="inv-t">Каждую неделю — новое французское имя, слово или стихотворение моим голосом.</div>
+    <a class="inv-b" href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener">Подписаться в Telegram →</a>
+  </div>
 
   <div class="miss" id="miss">Этого имени пока нет в моём списке 🙂<br>Напишите мне в <a href="https://t.me/FrancuzskayaPoeziya" target="_blank" rel="noopener">Telegram</a> — я постараюсь его добавить.</div>
 
@@ -158,37 +176,69 @@ N.slice().sort(function(a,b){return a[2].localeCompare(b[2],'ru');}).forEach(fun
   var o=document.createElement('option');o.value=n[2];dl.appendChild(o);
   var b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';
   b.querySelector('b').textContent=n[2];b.querySelector('span').textContent=n[1];
-  b.onclick=function(){show(N.indexOf(n),[N.indexOf(n)],true);scrollTo({top:0,behavior:'smooth'});};
+  b.onclick=function(){ask(N.indexOf(n),null,true);scrollTo({top:0,behavior:'smooth'});};
   grid.appendChild(b);
 });
-var cur=-1;
-function play(i){au.src='prenoms/'+N[i][0]+'.mp3';au.play().catch(function(){});}
-function show(i,all,sound){
-  cur=i;var n=N[i];
-  document.getElementById('miss').style.display='none';
-  var r=document.getElementById('res');r.style.display='none';void r.offsetWidth;r.style.display='block';
-  document.getElementById('rRu').textContent=n[2];
-  document.getElementById('rFr').textContent=n[1];
-  document.getElementById('rStory').textContent=n[4];
-  document.getElementById('rOk').textContent='';
-  var t=document.getElementById('rTwo');t.textContent='';
-  all.filter(function(j){return j!==i;}).forEach(function(j){t.append('Или: ');var a=document.createElement('a');a.textContent=N[j][1]+' ('+N[j][2]+')';a.onclick=function(){show(j,all,true);};t.appendChild(a);});
-  if(sound)play(i);
-  history.replaceState(null,'','?n='+n[0]);
+var cur=-1,seen=0,guessed=false;
+/* fausses réponses choisies pour les prénoms les plus surprenants (jamais une vraie forme du prénom) */
+var D={stepan:0,etienne:["Sébastien","Simon"],jacques:["Yves","Joachim"],basile:["Vincent","Valentin"],jean:["Yves","Jules"],theodore:["Frédéric","Félix"],georges:["Jules","Guillaume"],matthieu:["Martin","Maurice"],leon:["Louis","Lucien"],elie:["Gilles","Hugo"],timothee:["Thibault","Tristan"],pierre:["Patrice","Pascal"],paul:["Pascal","Patrick"],elisabeth:["Éléonore","Estelle"],marguerite:["Mathilde","Martine"],irene:["Iris","Isabelle"],nathalie:["Noémie","Nadine"],catherine:["Caroline","Céline"],helene:["Élodie","Laure"],angeline:["Aline","Annabelle"],claire:["Carole","Chloé"],victoire:["Virginie","Violette"],agathe:["Adèle","Aurélie"],cyrille:["Cédric","Clément"],gregoire:["Gaston","Gérard"],eugene:["Émile","Édouard"],alexis:["Albert","Arnaud"],andre:["Adrien","Henri"],antoine:["Anatole","Arthur"],sophie:["Sylvie","Solène"],julie:["Juliette","Justine"],jeanne:["Janine","Josiane"],lydie:["Lucie","Léa"],zoe:["Zélie","Chloé"],marine:["Mireille","Myriam"],eve:["Éva","Elsa"]};
+delete D.stepan;
+var SURP=["etienne","jacques","basile","jean","theodore","georges","matthieu","leon","elie","pierre","paul","elisabeth","marguerite","victoire","cyrille","irene","helene","claire","agathe","eugene","alexis","julie","gregoire","timothee"];
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fem(i){return i>=30;}
+function opts(i){
+  var n=N[i];if(D[n[0]])return shuf([n[1]].concat(D[n[0]]));
+  var pool=N.filter(function(m,j){return j!==i&&fem(j)===fem(i)&&m[1].slice(0,3)!==n[1].slice(0,3);});
+  pool=shuf(pool.slice());return shuf([n[1],pool[0][1],pool[1][1]]);
 }
-document.getElementById('rPlay').onclick=function(){if(cur>=0)play(cur);};
-document.getElementById('f').onsubmit=function(e){
-  e.preventDefault();var v=norm(document.getElementById('q').value);if(!v)return;
-  var m=IDX[v];
-  if(m){show(m[0],m,true);}else{document.getElementById('res').style.display='none';document.getElementById('miss').style.display='block';}
+function play(i){au.src='prenoms/'+N[i][0]+'.mp3';au.play().catch(function(){});}
+function $(id){return document.getElementById(id);}
+function reveal(i,all,sound){
+  var n=N[i];
+  $('rFr').textContent=n[1];$('rStory').textContent=n[4];
+  var t=$('rTwo');t.textContent='';
+  all.filter(function(j){return j!==i;}).forEach(function(j){t.append('Или: ');var a=document.createElement('a');a.textContent=N[j][2];a.onclick=function(){ask(j,all);};t.appendChild(a);});
+  $('rAns').style.display='block';
+  if(sound)play(i);
+  seen++;if(seen>=3)$('inv').style.display='block';
+}
+function ask(i,all,direct){
+  cur=i;var n=N[i];all=all||[i];
+  $('miss').style.display='none';
+  var r=$('res');r.style.display='none';void r.offsetWidth;r.style.display='block';
+  $('rRu').textContent=n[2];$('rAns').style.display='none';
+  var ch=$('rCh');ch.textContent='';ch.className='ch';
+  history.replaceState(null,'','?n='+n[0]);
+  if(direct){$('rQ').style.display='none';reveal(i,all,true);return;}
+  $('rQ').style.display='block';$('rQ').textContent='Как вы думаете, как '+(fem(i)?'её':'его')+' зовут во Франции?';
+  opts(i).forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.textContent=o;
+    b.onclick=function(){
+      ch.classList.add('done');
+      [].forEach.call(ch.children,function(x){x.classList.add(x.textContent===n[1]?'good':'off');});
+      setTimeout(function(){reveal(i,all,true);},350);
+    };
+    ch.appendChild(b);
+  });
+}
+$('rPlay').onclick=function(){if(cur>=0)play(cur);};
+$('rNext').onclick=function(){
+  var c=SURP.map(function(k){for(var j=0;j<N.length;j++)if(N[j][0]===k)return j;}).filter(function(j){return j!==cur;});
+  ask(c[Math.floor(Math.random()*c.length)]);
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
 };
-document.getElementById('rShare').onclick=function(){
+$('f').onsubmit=function(e){
+  e.preventDefault();var v=norm($('q').value);if(!v)return;
+  var m=IDX[v];
+  if(m){ask(m[0],m);}else{$('res').style.display='none';$('miss').style.display='block';}
+};
+$('rShare').onclick=function(){
   var n=N[cur],url=location.origin+location.pathname+'?n='+n[0];
-  var txt='Во Франции меня звали бы '+n[1]+' 🇫🇷 А тебя?';
+  var txt='Как имя «'+n[2]+'» звучит во Франции? Угадаете? 🇫🇷';
   if(navigator.share){navigator.share({title:'Ваше имя по-французски',text:txt,url:url}).catch(function(){});}
   else{window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt),'_blank');}
 };
-(function(){var k=new URLSearchParams(location.search).get('n');if(!k)return;for(var i=0;i<N.length;i++)if(N[i][0]===k){show(i,[i],false);break;}})();
+(function(){var k=new URLSearchParams(location.search).get('n');if(!k)return;for(var i=0;i<N.length;i++)if(N[i][0]===k){ask(i);break;}})();
 </script>
 </body>
 </html>
