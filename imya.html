@@ -45,7 +45,8 @@ h1{margin:6px 0 4px;text-align:center;font-family:"Marck Script",cursive;font-we
 .miss a{color:var(--gold-hi)}
 h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:24px;color:var(--gold-hi)}
 .hint{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gh{margin:22px 0 10px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#bfa56e}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .grid button{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:10px 12px;border-radius:10px;border:1px solid rgba(216,184,112,.18);background:rgba(255,255,255,.03);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer;text-align:left}
 .grid button b{font-weight:600}
 .grid button span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--gold-hi)}
@@ -103,7 +104,10 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 
   <h2>Все имена</h2>
   <div class="hint">Нажмите на имя, чтобы услышать его по-французски</div>
-  <div class="grid" id="grid"></div>
+  <h3 class="gh">Мужские имена</h3>
+  <div class="grid" id="gridM"></div>
+  <h3 class="gh">Женские имена</h3>
+  <div class="grid" id="gridF"></div>
 
   <a class="tg" href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener">Ещё о Франции — в моём Telegram-канале →</a>
 </main>
@@ -176,13 +180,13 @@ var N=[
 function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z]/g,'');}
 var IDX={};
 N.forEach(function(n,i){[n[2]].concat(n[3].split(' ')).forEach(function(v){v=norm(v);if(!v)return;(IDX[v]=IDX[v]||[]).push(i);});});
-var dl=document.getElementById('dl'),grid=document.getElementById('grid'),au=document.getElementById('au');
+var dl=document.getElementById('dl'),au=document.getElementById('au');
 N.slice().sort(function(a,b){return a[2].localeCompare(b[2],'ru');}).forEach(function(n){
   var o=document.createElement('option');o.value=n[2];dl.appendChild(o);
   var b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';
   b.querySelector('b').textContent=n[2];b.querySelector('span').textContent=n[1];
   b.onclick=function(){ask(N.indexOf(n),null,true);scrollTo({top:0,behavior:'smooth'});};
-  grid.appendChild(b);
+  document.getElementById(N.indexOf(n)>=30?'gridF':'gridM').appendChild(b);
 });
 var cur=-1,seen=0,guessed=false;
 /* fausses réponses choisies pour les prénoms les plus surprenants (jamais une vraie forme du prénom) */
