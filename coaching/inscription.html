@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demander sa place : Nouveau Départ</title>
+<meta name="description" content="Demandez votre place dans le programme, une séance individuelle ou un premier échange gratuit de 20 minutes.">
+<link rel="canonical" href="https://jeanpagani.github.io/coaching/inscription.html">
+<meta property="og:title" content="Demander sa place : Nouveau Départ"><meta property="og:description" content="Demandez votre place dans le programme, une séance individuelle ou un premier échange gratuit de 20 minutes."><meta property="og:type" content="website"><meta property="og:url" content="https://jeanpagani.github.io/coaching/inscription.html">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut"><div><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#12324a"/><circle cx="15" cy="13" r="6" fill="#ffb84d"/><path d="M0 16h30a15 15 0 0 1-30 0" fill="#2f6f8f"/><path d="M14 16h2l5 13H9z" fill="#fff"/></svg>Nouveau Départ</a><a href="index.html#programme">Programme</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#questions">Questions</a><a href="bilan.html">Bilan gratuit</a><a class="btn" href="inscription.html?offre=appel">Appel gratuit</a></div></header>
+<main class="page"><form id="f" novalidate><h1>Faisons le premier pas</h1><p data-ferme>Vous ne payez rien aujourd’hui et vous ne vous engagez à rien.</p>
+<fieldset><legend>Ce qui vous intéresse</legend><label class="choix"><input type="radio" name="offre" id="o-appel" value="appel" checked><span data-nom="appel"></span><b data-prix="appel"></b></label><label class="choix"><input type="radio" name="offre" id="o-groupe" value="groupe"><span data-nom="groupe"></span><b data-prix="groupe"></b></label><label class="choix"><input type="radio" name="offre" id="o-individuel" value="individuel"><span data-nom="individuel"></span><b data-prix="individuel"></b></label></fieldset>
+<label for="nom">Votre prénom</label><input id="nom" autocomplete="given-name" maxlength="80">
+<label for="contact">Votre e-mail, téléphone ou Telegram (@nom)</label><input id="contact" maxlength="90">
+<label for="pays">Votre pays et vos disponibilités</label><input id="pays" maxlength="150" placeholder="Belgique, le soir après 19 h">
+<label for="msg">Votre situation en quelques mots (facultatif)</label><textarea id="msg" rows="4" maxlength="600"></textarea><p>N’indiquez pas d’informations médicales ou bancaires.</p>
+<label class="choix"><input type="checkbox" id="ok"><span>J’accepte d’être recontacté au sujet de ma demande. <a href="confidentialite.html">Vos données</a></span></label>
+<div id="vente" hidden><label class="choix"><input type="checkbox" id="cgv"><span>J’accepte les <a href="cgv.html">conditions de vente</a>.</span></label><label class="choix"><input type="checkbox" id="tot"><span>Facultatif : je demande à commencer avant la fin du délai de rétractation de 14 jours. Si je me rétracte ensuite, je paierai la part déjà réalisée.</span></label></div>
+<p class="err" id="err" role="alert"></p><button class="btn" id="go">Envoyer ma demande</button></form><section id="fin" hidden tabindex="-1"><div data-ok><h1>C’est bien reçu</h1><p>Merci. Je vous réponds personnellement avec une proposition de date.</p><div id="payer" hidden><p>Pour confirmer votre place, vous pouvez régler maintenant :</p><a class="btn" id="lien">Commander avec obligation de paiement</a></div><p>En attendant, vous pouvez faire le <a href="bilan.html">bilan gratuit</a>.</p></div><div data-ko><h1>L’envoi n’a pas abouti</h1><p>Rien n’est perdu. Copiez ce texte et envoyez-le-moi sur Telegram.</p><textarea rows="8" readonly aria-label="Texte à copier"></textarea><div class="acts"><a class="btn" data-tg target="_blank" rel="noopener">Ouvrir Telegram</a></div></div><p>Numéro : <b data-num></b></p></section></main>
+<footer class="pied"><div><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a><a href="retractation.html">Se rétracter d’un contrat</a>
+<p>Cet accompagnement ne remplace ni un avocat, ni un comptable, ni un suivi médical ou psychologique. En France, si vous avez des idées suicidaires, appelez le 3114, gratuit, jour et nuit. Ailleurs, contactez les urgences de votre pays.</p></div></footer>
+<script src="config.js"></script><script src="site.js"></script><script>
+{
+const C=window.COACHING,$=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const o=new URLSearchParams(location.search).get('offre');if(o&&Object.hasOwn(C.OFFRES,o))$('o-'+o).checked=true;
+const choix=()=>document.querySelector('[name=offre]:checked').value, payant=()=>C.VENTES_OUVERTES&&!!C.OFFRES[choix()].paiement;
+const maj=()=>{$('vente').hidden=!payant()};document.querySelectorAll('[name=offre]').forEach(r=>r.onchange=maj);maj();
+$('f').onsubmit=async e=>{e.preventDefault();
+ const non=(i,t)=>{$('err').textContent=t;$(i).focus()};
+ if(v('nom').length<2)return non('nom','Indiquez votre prénom.');
+ if(!contactValide(v('contact')))return non('contact','Indiquez un e-mail, un téléphone ou un @nom Telegram valide.');
+ if(!$('ok').checked)return non('ok','Cochez la case pour que je puisse vous répondre.');
+ if(payant()&&!$('cgv').checked)return non('cgv','Acceptez les conditions de vente pour continuer.');
+ $('err').textContent='';$('go').disabled=true;$('go').textContent='Envoi en cours';
+ const f=C.OFFRES[choix()],p=payant();
+ const r=await envoyer({sujet:'COACHING : '+f.nom,nom:v('nom'),contact:v('contact'),tarif:f.prix+(p?' (paiement proposé)':' (sans paiement)'),message:'Pays et disponibilités : '+(v('pays')||'non précisé')+' | '+(p?'CGV acceptées | Début avant 14 jours : '+($('tot').checked?'oui':'non')+' | ':'')+'Situation : '+(v('msg')||'non précisée')});
+ $('f').hidden=true;afficherFin($('fin'),r,()=>{if(p){$('payer').hidden=false;$('lien').href=f.paiement;$('lien').textContent='Commander avec obligation de paiement ('+f.prix+')'}})};
+}
+</script>
+</body>
+</html>

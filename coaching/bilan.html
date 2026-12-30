@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilan gratuit : où en êtes-vous ?</title>
+<meta name="description" content="Huit questions pour savoir ce qui vous freine après la fermeture de votre entreprise, et trois actions simples pour avancer.">
+<link rel="canonical" href="https://jeanpagani.github.io/coaching/bilan.html">
+<meta property="og:title" content="Bilan gratuit : où en êtes-vous ?"><meta property="og:description" content="Huit questions pour savoir ce qui vous freine après la fermeture de votre entreprise, et trois actions simples pour avancer."><meta property="og:type" content="website"><meta property="og:url" content="https://jeanpagani.github.io/coaching/bilan.html">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut"><div><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#12324a"/><circle cx="15" cy="13" r="6" fill="#ffb84d"/><path d="M0 16h30a15 15 0 0 1-30 0" fill="#2f6f8f"/><path d="M14 16h2l5 13H9z" fill="#fff"/></svg>Nouveau Départ</a><a href="index.html#programme">Programme</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#questions">Questions</a><a href="bilan.html">Bilan gratuit</a><a class="btn" href="inscription.html?offre=appel">Appel gratuit</a></div></header>
+<main class="page"><div id="intro"><h1>Où en êtes-vous ?</h1><p>Huit affirmations, deux minutes. Répondez selon ce que vous ressentez aujourd’hui. Rien n’est envoyé.</p></div>
+<form id="quiz" novalidate><div id="qs"></div><p class="err" id="err" role="alert"></p><button class="btn">Voir mon résultat</button></form>
+<section id="res" hidden tabindex="-1"><h1 id="rt"></h1><p id="rp"></p><div id="js"></div><h2>Vos trois prochaines actions</h2><ol id="ra"></ol><p class="note" id="soin" hidden>Votre énergie semble basse. Si cela dure depuis plusieurs semaines, parlez-en à un médecin. Un coaching ne remplace pas des soins.</p><div class="acts"><a class="btn" href="inscription.html?offre=appel">En parler 20 minutes, gratuitement</a><button class="btn trait" id="re" type="button">Recommencer</button></div><p>Ce bilan est un repère simple, pas un test scientifique ni un diagnostic.</p></section></main>
+<footer class="pied"><div><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a><a href="retractation.html">Se rétracter d’un contrat</a>
+<p>Cet accompagnement ne remplace ni un avocat, ni un comptable, ni un suivi médical ou psychologique. En France, si vous avez des idées suicidaires, appelez le 3114, gratuit, jour et nuit. Ailleurs, contactez les urgences de votre pays.</p></div></footer>
+<script src="config.js"></script><script src="site.js"></script><script>
+{
+const D={
+ clore:['Clore le passé','Il reste des dossiers ouverts, et ils prennent de la place dans votre tête.',['Listez tout ce qu’il reste à régler, sans trier.','Notez pour chaque point qui peut vous aider : comptable, notaire, administration.','Réglez le plus petit cette semaine.']],
+ energie:['Retrouver de l’énergie','Vous avancez avec le réservoir presque vide. Commencez par là.',['Bloquez deux demi-journées sans aucune démarche cette semaine.','Racontez votre situation à une personne de confiance.','Reprenez une activité simple qui vous faisait du bien.']],
+ direction:['Choisir une direction','Vous pouvez avancer, mais la destination reste floue.',['Écrivez trois pistes possibles, même imparfaites.','Pour chacune, notez ce que vous gagnez et ce que vous perdez.','Gardez-en une à explorer pendant deux semaines.']],
+ action:['Passer à l’action','Vous savez à peu près où aller. Il manque le premier pas.',['Choisissez une action faisable en 30 minutes.','Contactez une personne qui fait déjà ce que vous visez.','Fixez une date pour votre premier test.']]};
+const Q=[['clore','Les démarches liées à mon entreprise sont terminées ou bien suivies.'],['energie','Je dors et je récupère correctement.'],['direction','Je sais ce que je veux faire dans les six prochains mois.'],['action','J’ai fait un pas concret vers la suite ces deux dernières semaines.'],['clore','Je peux parler de cette fermeture sans que cela me bouleverse.'],['energie','J’ai envie de commencer quelque chose de nouveau.'],['direction','Je peux citer trois compétences que d’autres paieraient.'],['action','Je sais exactement quoi faire demain pour avancer.']];
+const $=i=>document.getElementById(i), R=['Non','En partie','Oui'];
+$('qs').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[1]}</legend><div class="trois">${R.map((r,v)=>`<label class="choix"><input type="radio" name="q${i}" id="q${i}-${v}" value="${v}">${r}</label>`).join('')}</div></fieldset>`).join('');
+$('quiz').onsubmit=e=>{e.preventDefault();
+ const f=new FormData(e.target), vide=Q.findIndex((_,i)=>!f.has('q'+i));
+ if(vide>=0){$('err').textContent='Il manque une réponse à la question '+(vide+1)+'.';$('q'+vide+'-0').focus();return}
+ $('err').textContent='';const s={clore:0,energie:0,direction:0,action:0};Q.forEach((q,i)=>s[q[0]]+=+f.get('q'+i));
+ const min=Object.keys(s).reduce((a,b)=>s[b]<s[a]?b:a), haut=s[min]===4;
+ $('rt').textContent=haut?'Vous êtes sur les rails':'Votre priorité : '+D[min][0].toLowerCase();
+ $('rp').textContent=haut?'Vos quatre voyants sont au vert. Il reste à garder le rythme.':D[min][1];
+ $('js').innerHTML=Object.keys(s).map(k=>`<div class="jauge${k===min&&!haut?' bas':''}">${D[k][0]} : ${s[k]} sur 4<i style="--v:${s[k]*25}%"></i></div>`).join('');
+ $('ra').innerHTML=(haut?D.action:D[min])[2].map(a=>`<li>${a}</li>`).join('');
+ $('soin').hidden=s.energie>1;$('quiz').hidden=$('intro').hidden=true;$('res').hidden=false;$('res').focus();scrollTo({top:0,behavior:'instant'})};
+$('re').onclick=()=>{$('quiz').reset();$('res').hidden=true;$('quiz').hidden=$('intro').hidden=false;scrollTo({top:0,behavior:'instant'})};
+}
+</script>
+</body>
+</html>
