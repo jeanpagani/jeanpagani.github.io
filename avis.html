@@ -63,48 +63,10 @@ textarea.field-input { font-family:'Cormorant Garamond',serif; font-size:18px; l
     <div class="header-text">Спасибо, что доверили мне вашу историю.<br>Мне очень важно узнать, что вы почувствовали.</div>
   </div>
 
-  <div id="form">
-    <div class="section">
-      <div class="field-group" style="align-items:center;">
-        <div class="field-label">Ваша оценка</div>
-        <div class="stars" id="stars"></div>
-      </div>
-      <div class="field-group">
-        <div class="field-label">Ваш отзыв</div>
-        <textarea class="field-input" id="text" maxlength="600" placeholder="Как получатель отреагировал на стихотворение? Что вам понравилось?"></textarea>
-      </div>
-      <div class="row2">
-        <div class="field-group">
-          <div class="field-label">Ваше имя</div>
-          <input class="field-input" id="name" maxlength="30" placeholder="Ирина">
-        </div>
-        <div class="field-group">
-          <div class="field-label">Город</div>
-          <input class="field-input" id="city" maxlength="30" placeholder="Москва">
-        </div>
-      </div>
-      <div class="field-group">
-        <div class="field-label">Повод</div>
-        <select class="field-input" id="occasion">
-          <option value="">— выберите —</option>
-          <option>💕 Любовь</option><option>🎂 День рождения</option><option>🎄 Новый год</option>
-          <option>👩 День матери</option><option>💍 Свадьба</option><option>🥂 Годовщина свадьбы</option>
-          <option>👶 Рождение</option><option>👴 Дедушке</option><option>👵 Бабушке</option>
-          <option>🎓 Диплом</option><option>🤒 Выздоровление</option><option>🌸 8 Марта</option>
-          <option>💼 Коллеге</option><option>✍️ Другое</option>
-        </select>
-      </div>
-      <label class="check"><input type="checkbox" id="consent" checked> Я разрешаю опубликовать мой отзыв на сайте (имя будет сокращено: «Ирина М.»)</label>
-    </div>
-    <button class="btn" style="margin-top:22px;" onclick="send()">💌 Отправить отзыв · Envoyer</button>
-    <div class="note" style="margin-top:12px;">Отзыв приходит Louis Yvon в Telegram</div>
-  </div>
-
-  <div id="thanks" class="thanks hidden">
-    <div style="font-size:56px;">🌹</div>
-    <div class="thanks-title gold">Merci de tout cœur</div>
-    <div class="thanks-text">Спасибо за ваш отзыв!<br>Для меня это большая радость.<br><span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(184,150,90,0.6);">— Louis Yvon</span></div>
-    <a class="btn" href="index.html" style="max-width:340px;">← На главную</a>
+  <div class="section" style="text-align:center">
+    <div class="header-text" style="margin-bottom:18px">Напишите мне в Telegram — несколько слов о том, что вы почувствовали.</div>
+    <a class="btn" href="https://t.me/FrancuzskayaPoeziya" target="_blank" rel="noopener" style="max-width:340px;text-decoration:none;display:block;margin:0 auto">✈️ Написать мне в Telegram</a>
+    <div class="note" style="margin-top:12px;">Сайт не собирает и не хранит никаких данных.</div>
   </div>
 
   <div class="back"><a href="index.html">← Французская Поэзия</a></div>
@@ -115,51 +77,6 @@ const bg=document.getElementById('bg'), sp=['✨','⭐','💫','✦','🌟'];
 for(let i=0;i<14;i++){ const s=document.createElement('div'); s.className='spark'; const d=(Math.random()*10+7).toFixed(1);
   s.textContent=sp[i%sp.length]; s.style.cssText=`left:${(Math.random()*95+2).toFixed(1)}%;bottom:-40px;--d:${d}s;--s:${(Math.random()*8+7).toFixed(0)}px;animation-delay:-${(Math.random()*d).toFixed(1)}s;`; bg.appendChild(s); }
 
-let rating=0;
-const st=document.getElementById('stars');
-for(let i=1;i<=5;i++){ const b=document.createElement('button'); b.type='button'; b.className='star'; b.textContent='★'; b.setAttribute('aria-label',i+' / 5');
-  b.onclick=()=>{ rating=i; [...st.children].forEach((x,j)=>x.classList.toggle('on',j<i)); }; st.appendChild(b); }
-
-// Pré-remplissage possible : avis.html?occasion=Свадьба&name=Ирина
-const p=new URLSearchParams(location.search);
-if(p.get('name')) document.getElementById('name').value=p.get('name');
-if(p.get('occasion')){ const sel=document.getElementById('occasion'); [...sel.options].forEach(o=>{ if(o.text.includes(p.get('occasion'))) sel.value=o.value||o.text; }); }
-
-function send(){
-  const text=document.getElementById('text').value.trim(), name=document.getElementById('name').value.trim();
-  const city=document.getElementById('city').value.trim(), occ=document.getElementById('occasion').value;
-  const ok=document.getElementById('consent').checked;
-  if(!rating){ alert('Пожалуйста, поставьте оценку ★'); return; }
-  if(text.length<10){ alert('Пожалуйста, напишите несколько слов 💌'); return; }
-  if(!name){ alert('Пожалуйста, укажите ваше имя'); return; }
-  const d=new Date(), p2=n=>String(n).padStart(2,'0'), A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let r=''; for(let i=0;i<4;i++) r+=A[Math.floor(Math.random()*A.length)];
-  const avis={ id:'FP-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+r,
-    occasion:'⭐ AVIS '+'★'.repeat(rating)+'☆'.repeat(5-rating)+(occ?' · '+occ:''),
-    destinataire:name+(city?' · '+city:''), histoire:text,
-    tarif: ok?'Avis — publication autorisée':'Avis — NE PAS publier', contact:'—' };
-  const CFG=(window.LANCEMENT||{}).COMMANDES||{};
-  const btn=document.querySelector('#form .btn'); btn.disabled=true;
-  function fin(envoye){
-    if(!envoye){
-      const msg=`⭐ Отзыв · ${avis.occasion}\n\n«${text}»\n\n👤 ${avis.destinataire}\n${avis.tarif}`;
-      try{ navigator.clipboard.writeText(msg); }catch(e){}
-      const t=document.querySelector('#thanks .thanks-text');
-      t.insertAdjacentHTML('beforeend','<br><br>Текст отзыва скопирован. Отправьте его в Telegram — просто вставьте сообщение.');
-      const a=document.createElement('a'); a.className='btn'; a.style.maxWidth='340px'; a.href='https://t.me/'+(CFG.telegram||''); a.target='_blank'; a.rel='noopener'; a.textContent='✈️ Отправить в Telegram';
-      t.after(a);
-    }
-    document.getElementById('form').classList.add('hidden');
-    document.getElementById('thanks').classList.remove('hidden');
-    window.scrollTo(0,0);
-  }
-  if(!CFG.adresse){ fin(false); return; }
-  let t=setTimeout(()=>{ t=null; fin(false); },8000);
-  fetch(CFG.adresse,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(avis)})
-    .then(r=>{ if(t){ clearTimeout(t); t=null; fin(r.ok); } })
-    .catch(()=>{ if(t){ clearTimeout(t); t=null; fin(false); } });
-}
 </script>
-<script src="lancement.js"></script>
 </body>
 </html>
