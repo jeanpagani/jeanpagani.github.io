@@ -49,6 +49,7 @@ fieldset{border:0;padding:0;margin:0}.choix{display:flex;gap:12px;align-items:fl
 .jauge{margin:16px 0}.jauge i{display:block;height:14px;border-radius:7px;background:var(--clair);overflow:hidden;margin-top:6px}.jauge i::before{content:"";display:block;height:100%;width:var(--v);background:var(--ciel)}.jauge.bas i::before{background:var(--corail)}
 .note{background:var(--clair);border-radius:8px;padding:16px 20px;margin:24px 0}.manque{background:#fff0c9;padding:1px 6px;border-radius:4px}
 [hidden]{display:none!important}
+.portrait{display:block;width:100%;max-width:380px;height:auto;border-radius:12px;margin-top:28px}
 @media(max-width:900px){.duo,.offres{grid-template-columns:minmax(0,1fr)}.haut a:not(.logo):not(.btn){display:none}
 .trajet{grid-template-columns:minmax(0,1fr)}.trajet li,.trajet li:last-child{padding:0 0 30px 50px}.trajet li::before{top:14px;bottom:-14px;left:11px;width:6px;height:auto;right:auto}.trajet li:last-child::before{display:none}}
 @media(max-width:560px){.hero{padding-top:36px;padding-bottom:290px;min-height:0;background:#12324a}.hero svg{top:auto;height:270px}.haut .logo{font-size:17px;gap:7px}.haut>div{gap:12px}.hero p{font-size:18px}.acts .btn{width:100%}.trois .choix{padding:12px 8px;gap:6px;font-size:15px}}
