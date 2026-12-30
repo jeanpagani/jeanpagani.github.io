@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0f1d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваше имя по-французски — как звучит русское имя во Франции | Французская Поэзия</title>
+<meta name="description" content="Узнайте, как ваше имя звучит по-французски: Иван — Jean, Мария — Marie, Пётр — Pierre. Послушайте живой голос француза и маленькую историю каждого имени. Бесплатно.">
+<link rel="canonical" href="https://jeanpagani.github.io/imya.html">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeanpagani.github.io/imya.html">
+<meta property="og:title" content="Как бы вас звали во Франции? 🇫🇷">
+<meta property="og:description" content="Напишите своё имя — и услышите его по-французски голосом француза.">
+<meta property="og:image" content="https://jeanpagani.github.io/images/imya-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1d;--gold:#d8b870;--gold-hi:#f0d898;--ink:#efe6d2;--muted:#a59c8a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1d2140 0%,#0d0f1d 60%);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 60px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.k{margin-top:26px;text-align:center;font-family:"Cormorant Garamond",serif;letter-spacing:5px;text-transform:uppercase;font-size:13px;color:#bfa56e}
+h1{margin:6px 0 4px;text-align:center;font-family:"Marck Script",cursive;font-weight:400;font-size:clamp(38px,10vw,54px);color:var(--gold-hi);text-shadow:0 0 22px rgba(216,184,112,.25)}
+.sub{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--muted);margin:0 0 26px}
+.f{display:flex;gap:10px}
+.f input{flex:1;min-width:0;padding:14px 16px;border-radius:40px;border:1px solid rgba(216,184,112,.45);background:rgba(255,255,255,.05);color:#fff;font-size:18px;font-family:inherit;outline:none}
+.f input:focus{border-color:var(--gold-hi)}
+.f button{padding:0 22px;border:0;border-radius:40px;background:linear-gradient(90deg,#b8965a,#e8cf8e,#b8965a);color:#1a1424;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer}
+.res{display:none;margin-top:28px;text-align:center;padding:26px 18px 22px;border:1px solid rgba(216,184,112,.35);border-radius:18px;background:linear-gradient(170deg,rgba(40,36,70,.55),rgba(13,15,29,.6));animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.res .ru{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--muted)}
+.res .arrow{color:var(--gold);margin:2px 0}
+.res .fr{font-family:"Marck Script",cursive;font-size:clamp(52px,15vw,76px);line-height:1.1;color:var(--gold-hi);text-shadow:0 0 26px rgba(216,184,112,.35)}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:9px 20px;border:1px solid var(--gold);border-radius:40px;background:rgba(216,184,112,.08);color:var(--gold-hi);font-size:15px;font-family:inherit;cursor:pointer}
+.play i{font-style:normal;font-size:18px}
+.story{margin:18px auto 0;max-width:420px;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.45;color:var(--ink)}
+.two{margin-top:14px;font-size:14px;color:var(--muted)}
+.two a{color:var(--gold-hi);cursor:pointer;text-decoration:underline}
+.share{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:40px;background:linear-gradient(90deg,#b8965a,#e8cf8e,#b8965a);color:#1a1424;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer;text-decoration:none}
+.miss{display:none;margin-top:24px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--muted)}
+.miss a{color:var(--gold-hi)}
+h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:24px;color:var(--gold-hi)}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:10px 12px;border-radius:10px;border:1px solid rgba(216,184,112,.18);background:rgba(255,255,255,.03);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer;text-align:left}
+.grid button b{font-weight:600}
+.grid button span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--gold-hi)}
+.tg{display:block;width:fit-content;margin:34px auto 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,184,112,.4)}
+.ok{min-height:1.2em;margin-top:8px;font-size:14px;color:#9fd49a}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← Французская Поэзия</a>
+  <div class="k">Louis Yvon · голос из Франции</div>
+  <h1>Ваше имя по-французски</h1>
+  <p class="sub">Как бы вас звали во Франции?</p>
+
+  <form class="f" id="f" autocomplete="off">
+    <input id="q" placeholder="Ваше имя" maxlength="30" list="dl" aria-label="Ваше имя">
+    <datalist id="dl"></datalist>
+    <button type="submit">Узнать</button>
+  </form>
+
+  <section class="res" id="res" aria-live="polite">
+    <div class="ru" id="rRu"></div>
+    <div class="arrow">↓</div>
+    <div class="fr" id="rFr"></div>
+    <button class="play" id="rPlay" type="button"><i>▶</i> Послушать</button>
+    <p class="story" id="rStory"></p>
+    <div class="two" id="rTwo"></div>
+    <button class="share" id="rShare" type="button">Поделиться с друзьями 🇫🇷</button>
+    <div class="ok" id="rOk"></div>
+  </section>
+
+  <div class="miss" id="miss">Этого имени пока нет в моём списке 🙂<br>Напишите мне в <a href="https://t.me/FrancuzskayaPoeziya" target="_blank" rel="noopener">Telegram</a> — я постараюсь его добавить.</div>
+
+  <h2>Все имена</h2>
+  <div class="hint">Нажмите на имя, чтобы услышать его по-французски</div>
+  <div class="grid" id="grid"></div>
+
+  <a class="tg" href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener">Ещё о Франции — в моём Telegram-канале →</a>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+/* [fichier, nom français, nom russe, autres formes russes, petite histoire] */
+var N=[
+["alexandre","Alexandre","Александр","саша шура саня алекс","Как Александр Дюма — автор «Трёх мушкетёров»."],
+["alexis","Alexis","Алексей","лёша леша алёша алеша лёха","Как Алексис де Токвиль — знаменитый французский мыслитель."],
+["andre","André","Андрей","андрюша дрюша","Как Андре Моруа — писатель, автор биографий великих людей."],
+["antoine","Antoine","Антон","антоша тоша","Как Антуан де Сент-Экзюпери — лётчик и писатель."],
+["basile","Basile","Василий","вася василёк","Так зовут учителя музыки дона Базиля в «Севильском цирюльнике» Бомарше."],
+["victor","Victor","Виктор","витя витёк","Как Виктор Гюго — автор «Отверженных» и «Собора Парижской Богоматери»."],
+["georges","Georges","Георгий","юрий юра егор жора гоша","Во Франции Георгий, Юрий и Егор — это одно имя. Как Жорж Бизе — композитор оперы «Кармен»."],
+["gregoire","Grégoire","Григорий","гриша","Во Франции так звали нескольких римских пап — имя звучит торжественно."],
+["denis","Denis","Денис","дениска","Святой Дени — покровитель Парижа. И так звали Дени Дидро, друга Екатерины II."],
+["eugene","Eugène","Евгений","женя","Как Эжен Делакруа — художник, автор картины «Свобода, ведущая народ»."],
+["jean","Jean","Иван","ваня ванюша иоанн","Как Жан де Лафонтен — автор знаменитых басен. Иван и Жан — одно и то же имя."],
+["elie","Élie","Илья","илюша","Французская форма имени пророка Илии."],
+["cyrille","Cyrille","Кирилл","кирюша","Как святой Кирилл, создатель славянской азбуки. По-французски кириллица — «cyrillique»."],
+["constantin","Constantin","Константин","костя","Константинополь по-французски — Constantinople."],
+["leon","Léon","Лев","лёва лева","Во Франции Льва Толстого называют «Léon Tolstoï»."],
+["maxime","Maxime","Максим","макс","По-французски «maxime» — это ещё и мудрое изречение. Ларошфуко написал знаменитые «Максимы»."],
+["matthieu","Matthieu","Матвей","матвейка мотя","Французская форма имени апостола Матфея."],
+["michel","Michel","Михаил","миша","Как Мон-Сен-Мишель — знаменитое аббатство на скале посреди моря."],
+["nicolas","Nicolas","Николай","коля никола","Святого Николая на востоке Франции празднуют 6 декабря — он дарит детям сладости."],
+["paul","Paul","Павел","паша павлик","Как Поль Верлен — один из самых музыкальных французских поэтов."],
+["pierre","Pierre","Пётр","петя петр","По-французски «pierre» значит «камень» — как и само имя."],
+["romain","Romain","Роман","рома","Как Ромен Роллан — лауреат Нобелевской премии. Его жена была русской."],
+["serge","Serge","Сергей","серёжа сережа","Как Серж Генсбур — французский певец, сын эмигрантов из России."],
+["etienne","Étienne","Степан","стёпа степа стефан","Неожиданно, правда? Во Франции есть даже город Сент-Этьен."],
+["theodore","Théodore","Фёдор","федя федор","Как Теодор Жерико — художник, автор картины «Плот „Медузы“»."],
+["philippe","Philippe","Филипп","филя","Так звали многих французских королей."],
+["jacques","Jacques","Яков","яша","Как Жак Превер — поэт, которого во Франции знают наизусть."],
+["timothee","Timothée","Тимофей","тима тимоша","Как актёр Тимоте Шаламе — его отец француз."],
+["daniel","Daniel","Даниил","даня данила данил данияр","Почти как по-русски — только ударение на последний слог: Даниэль."],
+["marc","Marc","Марк","","Как Марк Шагал — он родом из Витебска, а прославился во Франции."],
+["anne","Anne","Анна","аня анечка нюра","Анна Ярославна, дочь Ярослава Мудрого, стала королевой Франции."],
+["marie","Marie","Мария","маша машенька маруся мариша","Как Мария Кюри — дважды лауреат Нобелевской премии, жила в Париже."],
+["catherine","Catherine","Екатерина","катя катюша","Екатерина II переписывалась с Вольтером и Дидро — по-французски."],
+["helene","Hélène","Елена","лена леночка алёна","Как Элен Каррер д’Анкосс — французский историк, всю жизнь изучавшая Россию."],
+["nathalie","Nathalie","Наталья","наташа натали наталия","Как Натали Саррот — французская писательница, родилась в Иваново-Вознесенске."],
+["irene","Irène","Ирина","ира иришка","Как Ирен Жолио-Кюри — дочь Марии Кюри, тоже лауреат Нобелевской премии."],
+["julie","Julie","Юлия","юля","Как героиня романа Руссо «Юлия, или Новая Элоиза»."],
+["sophie","Sophie","София","соня софья","Графиня де Сегюр, урождённая Софья Ростопчина, родилась в России и написала «Les Malheurs de Sophie»."],
+["anastasie","Anastasie","Анастасия","настя настенька","Во Франции это имя редкое — и потому особенно красивое."],
+["alexandra","Alexandra","Александра","саша шура","Как Александра Давид-Неэль — путешественница, побывавшая в Тибете."],
+["victoire","Victoire","Виктория","вика","По-французски «victoire» значит «победа»."],
+["valentine","Valentine","Валентина","валя","14 февраля во Франции — день святого Валентина, la Saint-Valentin."],
+["veronique","Véronique","Вероника","ника","По-французски так же называется цветок вероника."],
+["marguerite","Marguerite","Маргарита","рита","По-французски «marguerite» — это ромашка."],
+["pauline","Pauline","Полина","поля","Как Полина Виардо — певица, которую всю жизнь любил Тургенев."],
+["eugenie","Eugénie","Евгения","женя","Как императрица Евгения, жена Наполеона III."],
+["christine","Christine","Кристина","","Как Кристина Пизанская — одна из первых женщин-писательниц Франции."],
+["alice","Alice","Алиса","","«Алиса в Стране чудес» по-французски — «Alice au pays des merveilles»."],
+["lydie","Lydie","Лидия","лида","Древнее имя: так называлась область в Малой Азии."],
+["zoe","Zoé","Зоя","","По-гречески «зоэ» значит «жизнь»."],
+["elisabeth","Élisabeth","Елизавета","лиза лизонька","Елизавету Петровну в юности хотели выдать замуж за французского короля Людовика XV."],
+["agathe","Agathe","Агата","","По-гречески имя значит «добрая»."],
+["diane","Diane","Диана","","Как Диана — римская богиня охоты."],
+["jeanne","Jeanne","Жанна","яна","Как Жанна д’Арк — героиня Франции."],
+["angeline","Angéline","Ангелина","геля лина","Имя значит «ангельская»."],
+["emilie","Émilie","Эмилия","эмили","Как Эмили дю Шатле — учёная, подруга Вольтера."],
+["eve","Ève","Ева","","Короткое и нежное: по-французски — Эв."],
+["marine","Marine","Марина","","По-французски «marine» значит «морская»."],
+["claire","Claire","Клара","","По-французски «claire» значит «ясная, светлая»."],
+["camille","Camille","Камилла","","Как Камилла Клодель — скульптор. Во Франции это имя бывает и мужским."]
+];
+function norm(s){return (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z]/g,'');}
+var IDX={};
+N.forEach(function(n,i){[n[2]].concat(n[3].split(' ')).forEach(function(v){v=norm(v);if(!v)return;(IDX[v]=IDX[v]||[]).push(i);});});
+var dl=document.getElementById('dl'),grid=document.getElementById('grid'),au=document.getElementById('au');
+N.slice().sort(function(a,b){return a[2].localeCompare(b[2],'ru');}).forEach(function(n){
+  var o=document.createElement('option');o.value=n[2];dl.appendChild(o);
+  var b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';
+  b.querySelector('b').textContent=n[2];b.querySelector('span').textContent=n[1];
+  b.onclick=function(){show(N.indexOf(n),[N.indexOf(n)],true);scrollTo({top:0,behavior:'smooth'});};
+  grid.appendChild(b);
+});
+var cur=-1;
+function play(i){au.src='prenoms/'+N[i][0]+'.mp3';au.play().catch(function(){});}
+function show(i,all,sound){
+  cur=i;var n=N[i];
+  document.getElementById('miss').style.display='none';
+  var r=document.getElementById('res');r.style.display='none';void r.offsetWidth;r.style.display='block';
+  document.getElementById('rRu').textContent=n[2];
+  document.getElementById('rFr').textContent=n[1];
+  document.getElementById('rStory').textContent=n[4];
+  document.getElementById('rOk').textContent='';
+  var t=document.getElementById('rTwo');t.textContent='';
+  all.filter(function(j){return j!==i;}).forEach(function(j){t.append('Или: ');var a=document.createElement('a');a.textContent=N[j][1]+' ('+N[j][2]+')';a.onclick=function(){show(j,all,true);};t.appendChild(a);});
+  if(sound)play(i);
+  history.replaceState(null,'','?n='+n[0]);
+}
+document.getElementById('rPlay').onclick=function(){if(cur>=0)play(cur);};
+document.getElementById('f').onsubmit=function(e){
+  e.preventDefault();var v=norm(document.getElementById('q').value);if(!v)return;
+  var m=IDX[v];
+  if(m){show(m[0],m,true);}else{document.getElementById('res').style.display='none';document.getElementById('miss').style.display='block';}
+};
+document.getElementById('rShare').onclick=function(){
+  var n=N[cur],url=location.origin+location.pathname+'?n='+n[0];
+  var txt='Во Франции меня звали бы '+n[1]+' 🇫🇷 А тебя?';
+  if(navigator.share){navigator.share({title:'Ваше имя по-французски',text:txt,url:url}).catch(function(){});}
+  else{window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt),'_blank');}
+};
+(function(){var k=new URLSearchParams(location.search).get('n');if(!k)return;for(var i=0;i<N.length;i++)if(N[i][0]===k){show(i,[i],false);break;}})();
+</script>
+</body>
+</html>
