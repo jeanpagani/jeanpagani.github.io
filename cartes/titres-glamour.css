@@ -1,5 +1,5 @@
 /* Titres « glamour » des cartes : calligraphie dorée, reflet qui passe, filets ornementaux */
-@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Great+Vibes&display=swap');
+@import url('/fonts/gf-2e8f695b.css');
 
 .ribbon{
   position:relative; border:0 !important; padding:22px 0 18px !important; line-height:1.15 !important;
