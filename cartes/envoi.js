@@ -21,6 +21,8 @@
   '.ov-b,.env-btn{display:inline-block;margin-top:28px;padding:12px 34px;border:1px solid #d8b870;border-radius:40px;background:rgba(216,184,112,.1);color:#f0d898;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;letter-spacing:1px;cursor:pointer}'+
   '.ov-b:active,.env-btn:active{background:rgba(216,184,112,.25)}'+
   '.ov-s{margin-top:14px;font-size:14px;color:#8f846f;font-style:italic}'+
+  '.env-top{display:flex;justify-content:center;margin:14px auto 0;position:relative;z-index:5}'+
+  '.env-top button{border:1px solid rgba(216,184,112,.6);background:rgba(216,184,112,.1);color:#f0d898;border-radius:30px;padding:10px 20px;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
   '.env-wrap{text-align:center;margin:6px auto 4px}'+
   '.env-btn{margin-top:6px;font-size:18px}'+
   '.env-m{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:rgba(5,4,10,.82);padding:16px}'+
@@ -72,6 +74,14 @@
   document.body.appendChild(m);
   var $=function(id){return document.getElementById(id);};
   w.querySelector('button').onclick=function(){m.classList.add('on');$('envPour').focus();};
+  /* Bouton du haut, juste sous le lecteur : plus visible que celui du bas */
+  var ab=document.querySelector('.audio-btn');
+  if(ab && ab.parentNode){
+    var t=document.createElement('div'); t.className='env-top';
+    t.innerHTML='<button type="button">💌 '+(pour?'Создать свою открытку':'Отправить открытку с именем')+'</button>';
+    ab.parentNode.insertBefore(t,ab.nextSibling);
+    t.querySelector('button').onclick=function(){m.classList.add('on');$('envPour').focus();};
+  }
   m.querySelector('.env-x').onclick=function(){m.classList.remove('on');};
   m.onclick=function(e){if(e.target===m)m.classList.remove('on');};
   var link='', shTxt='';
