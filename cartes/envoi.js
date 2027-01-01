@@ -66,13 +66,13 @@
     '<label>Кому</label><input id="envPour" maxlength="40" placeholder="Например: Любимой Маше">'+
     '<label>От кого <span style="opacity:.6">(необязательно)</span></label><input id="envDe" maxlength="40" placeholder="Например: Иван">'+
     '<button class="env-go" type="button">Создать открытку</button>'+
-    '<div class="env-r"><a id="envTg" target="_blank" rel="noopener">Отправить в Telegram</a><a id="envWa" target="_blank" rel="noopener">Отправить в WhatsApp</a><button id="envCp" type="button">Скопировать ссылку</button><div class="env-ok" id="envOk"></div></div></div>';
+    '<div class="env-r"><a id="envTg" target="_blank" rel="noopener">Отправить в Telegram</a><a id="envWa" target="_blank" rel="noopener">Отправить в WhatsApp</a><button id="envSh" type="button" style="display:none">Отправить в MAX, VK…</button><button id="envCp" type="button">Скопировать ссылку</button><div class="env-ok" id="envOk"></div></div></div>';
   document.body.appendChild(m);
   var $=function(id){return document.getElementById(id);};
   w.querySelector('button').onclick=function(){m.classList.add('on');$('envPour').focus();};
   m.querySelector('.env-x').onclick=function(){m.classList.remove('on');};
   m.onclick=function(e){if(e.target===m)m.classList.remove('on');};
-  var link='';
+  var link='', shTxt='';
   m.querySelector('.env-go').onclick=function(){
     var p=clean($('envPour').value), d=clean($('envDe').value);
     if(!p){$('envPour').focus();$('envPour').style.borderColor='#e07080';return;}
@@ -80,8 +80,11 @@
     link=u; var txt='💌 '+p+', для тебя открытка со стихами';
     $('envTg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt);
     $('envWa').href='https://wa.me/?text='+encodeURIComponent(txt+' '+u);
+    shTxt=txt;
+    if(navigator.share) $('envSh').style.display='block';
     m.querySelector('.env-r').style.display='block'; this.textContent='Открытка готова ✓';
   };
+  $('envSh').onclick=function(){navigator.share({text:shTxt,url:link}).catch(function(){});};
   $('envCp').onclick=function(){
     var done=function(){$('envOk').textContent='Ссылка скопирована ✓';};
     if(navigator.clipboard) navigator.clipboard.writeText(link).then(done,function(){prompt('Ссылка:',link);});
