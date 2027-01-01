@@ -50,7 +50,9 @@
     document.body.appendChild(ov);
     ov.querySelector('.ov-b').onclick=function(){
       ov.classList.add('out'); setTimeout(function(){ov.remove();},1000);
-      try{ if(typeof toggleAudio==='function' && !window.isPlaying) toggleAudio(); }catch(e){}
+      /* Carillon à l'ouverture : enregistrement du domaine public (Wikimedia Commons, « Windchime.ogg », Stephan) */
+      try{ var ch=new Audio('ouverture.mp3'); ch.volume=.7; ch.play().catch(function(){}); }catch(e){}
+      setTimeout(function(){ try{ if(typeof toggleAudio==='function' && !window.isPlaying) toggleAudio(); }catch(e){} },900);
     };
   }
 
