@@ -41,6 +41,7 @@ h1{margin:6px 0 4px;text-align:center;font-family:"Marck Script",cursive;font-we
 .two{margin-top:14px;font-size:14px;color:var(--muted)}
 .two a{color:var(--gold-hi);cursor:pointer;text-decoration:underline}
 .share{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:40px;background:linear-gradient(90deg,#b8965a,#e8cf8e,#b8965a);color:#1a1424;font-weight:600;font-size:17px;font-family:inherit;cursor:pointer;text-decoration:none}
+.send{display:flex;gap:8px;margin-top:20px}.send .share{margin-top:0;flex:1 1 auto;width:auto;white-space:nowrap;font-size:16px;padding:12px 10px}.send .tgs{flex:0 0 52px;display:grid;place-items:center;padding:0;background:#2AABEE;color:#fff}
 .miss{display:none;margin-top:24px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--muted)}
 .miss a{color:var(--gold-hi)}
 h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:24px;color:var(--gold-hi)}
@@ -96,7 +97,10 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
       <button class="play" id="rPlay" type="button"><i>▶</i> Послушать ещё раз</button>
       <div class="orig"><div class="orig-k">История имени</div><div class="orig-fr" id="rOfr"></div><div class="orig-ru" id="rOru"></div></div>
       <div class="two" id="rTwo"></div>
-      <button class="share" id="rShare" type="button">Поделиться</button>
+      <div class="send">
+        <button class="share" id="rShare" type="button">💌 Отправить подруге</button>
+        <a class="share tgs" id="rTg" href="https://t.me/share/url" target="_blank" rel="noopener" aria-label="Отправить в Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M9.8 15.3l-.4 5.3c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.3 9.9C-.2 10.5-.2 11.3 1 11.7l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2z"/></svg></a>
+      </div>
       <a class="next" id="rNext">Ещё одно имя →</a>
     </div>
   </section>
@@ -259,12 +263,14 @@ $('f').onsubmit=function(e){
   var m=IDX[v];
   if(m){ask(m[0],m);}else{$('res').style.display='none';$('miss').style.display='block';}
 };
+function lien(){var n=N[cur];return {url:location.origin+location.pathname+'?n='+n[0],txt:'Как имя «'+n[2]+'» звучит во Франции? Угадаешь? 🇫🇷'};}
+function tgUrl(){var l=lien();return 'https://t.me/share/url?url='+encodeURIComponent(l.url)+'&text='+encodeURIComponent(l.txt);}
 $('rShare').onclick=function(){
-  var n=N[cur],url=location.origin+location.pathname+'?n='+n[0];
-  var txt='Как имя «'+n[2]+'» звучит во Франции? Угадаете? 🇫🇷';
-  if(navigator.share){navigator.share({title:'Ваше имя по-французски',text:txt,url:url}).catch(function(){});}
-  else{window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt),'_blank');}
+  var l=lien();
+  if(navigator.share){navigator.share({title:'Ваше имя по-французски',text:l.txt,url:l.url}).catch(function(){});}
+  else{window.open(tgUrl(),'_blank');}
 };
+$('rTg').onclick=function(){this.href=tgUrl();};
 (function(){var k=new URLSearchParams(location.search).get('n');if(!k)return;for(var i=0;i<N.length;i++)if(N[i][0]===k){ask(i);break;}})();
 </script>
 </body>

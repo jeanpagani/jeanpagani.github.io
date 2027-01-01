@@ -285,6 +285,8 @@ h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;
 .songs-card b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:var(--gold-hi,#f0d898);line-height:1.2}
 .songs-card .sc-t>span{color:var(--muted);font-size:13px;font-style:italic}
 .pod-all{align-self:center;color:var(--gold);font-size:14px;text-decoration:none;padding:4px 10px}
+.tiles-all{align-self:center;margin-top:2px;padding:11px 26px;border-radius:40px;border:1px solid rgba(216,184,112,.5);background:rgba(216,184,112,.07);color:var(--gold-hi,#f0d898);font-family:var(--serif);font-style:italic;font-size:18px;cursor:pointer}.tiles-all span{font-style:normal;font-size:13px;margin-left:4px}
+.grid .tile.plus{display:none}.grid.tout .tile.plus{display:flex}
 .pod-cats{display:flex;flex-direction:column;gap:10px}
 .pod-cat{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid rgba(216,184,112,.25);border-radius:16px;padding:10px 14px;text-decoration:none;color:inherit}
 .pod-cat img{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:1px solid rgba(216,184,112,.45)}
@@ -370,8 +372,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <div class="ctas">
       <a class="btn tg" data-libre href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span>Telegram</span>
+        <span>Французское слово дня — моим голосом</span>
       </a>
+    </div>
+  </section>
+
+  <!-- Ваше имя по-французски (juste sous la présentation) -->
+  <section class="reveal" style="display:flex;flex-direction:column;gap:14px;animation-delay:.12s">
+    <div class="pod-cats">
+      <a class="pod-cat" href="imya.html"><img src="images/imya-tile.jpg" alt="" loading="lazy"><span class="pc-t"><b>Ваше имя по-французски</b><span>Угадайте, как вас звали бы во Франции</span></span><span class="sc-go">›</span></a>
     </div>
   </section>
 
@@ -386,10 +395,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
     <a class="pod-all" href="istorii.html">Все выпуски подкаста ›</a>
   </section>
 
-  <!-- Ваше имя по-французски -->
+  <!-- Русская Франция · Карта историй -->
   <section class="reveal" style="display:flex;flex-direction:column;gap:14px;animation-delay:.18s">
     <div class="pod-cats">
-      <a class="pod-cat" href="imya.html"><img src="images/imya-tile.jpg" alt="" loading="lazy"><span class="pc-t"><b>Ваше имя по-французски</b><span>Угадайте, как вас звали бы во Франции</span></span><span class="sc-go">›</span></a>
       <a class="pod-cat" href="russkaya-frantsiya.html"><img src="images/rf-tile.jpg" alt="" loading="lazy"><span class="pc-t"><b>Русская Франция</b><span>Где во Франции жили Тургенев, Бунин, Цветаева</span></span><span class="sc-go">›</span></a>
       <a class="pod-cat" href="karta.html"><img src="images/karta-tile.jpg" alt="" loading="lazy"><span class="pc-t"><b>Карта историй</b><span>Франция и Россия: Дюма на Волге, Дидро в Петербурге</span></span><span class="sc-go">›</span></a>
     </div>
@@ -433,6 +441,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-of
       <a class="tile i has-art" href="cartes/collegue.html" target="_blank"><img class="photo" src="images/tuiles/collegue.jpg" alt="Стихи на французском с переводом — Коллеге" loading="lazy"><b>Коллеге</b></a>
       <a class="tile g has-art" href="cartes/anniversaire-mariage.html" target="_blank"><img class="photo" src="images/tuiles/anniversaire-mariage.jpg" alt="Стихи на французском с переводом — Годовщина свадьбы" loading="lazy"><b>Годовщина свадьбы</b></a>
     </div>
+    <button type="button" class="tiles-all" id="tilesAll" hidden>Все праздники <span aria-hidden="true">▾</span></button>
   </section>
 
   <!-- Poème de la semaine -->
@@ -689,6 +698,21 @@ async function partagerSite(){
     var lvl = (f.jours<=0||en_cours) ? ' lvl-j' : f.jours<=3 ? ' lvl-r' : f.jours<=10 ? ' lvl-o' : ''; b.className='tile-soon '+niv+lvl; tile.classList.add(niv.split(' ')[0]+'-t'); b.innerHTML='<svg class="hg" viewBox="0 0 10 14" aria-hidden="true"><path d="M1 .6h8M1 13.4h8" stroke="#f0d898" stroke-width="1.2" stroke-linecap="round"/><path d="M2 1.2c0 3 2.2 4 2.6 5.8C4.2 8.8 2 9.8 2 12.8h6c0-3-2.2-4-2.6-5.8C5.8 5.2 8 4.2 8 1.2z" fill="rgba(240,216,152,.12)" stroke="#f0d898" stroke-width=".7"/><g class="st"><path d="M3 2.6h4c-.3 1.8-1.6 2.6-2 4.2-.4-1.6-1.7-2.4-2-4.2z" fill="#f6d27a"/></g><path class="fl" d="M5 6.8v5" stroke="#f6d27a" stroke-width=".6"/><g class="sb"><path d="M2.6 12.6c.4-1.6 1.6-2.2 2.4-2.6.8.4 2 1 2.4 2.6z" fill="#f6d27a"/></g></svg><span>'+txt+'</span>';
     tile.appendChild(b); tile.classList.add('is-soon'); n++;
   });
+})();
+</script>
+<script>
+// ── Accueil : d'abord les 6 prochaines fêtes, puis « Все праздники » pour voir toutes les cartes ──
+(function(){
+  if(!window.FP_FETES) return;
+  var g=document.querySelector('.grid'), btn=document.getElementById('tilesAll'); if(!g||!btn) return;
+  var vus={}, top=[];
+  FP_FETES.prochaines().forEach(function(f){ if(top.length>=6||vus[f.u]) return; var t=g.querySelector('a.tile[href="'+f.u+'"]'); if(t){vus[f.u]=1; top.push(t);} });
+  if(top.length<6) return;
+  var tiles=[].slice.call(g.querySelectorAll('a.tile'));
+  top.forEach(function(t){ g.appendChild(t); });
+  tiles.forEach(function(t){ if(top.indexOf(t)<0){ t.classList.add('plus'); g.appendChild(t); } });
+  btn.hidden=false;
+  btn.onclick=function(){ g.classList.add('tout'); btn.hidden=true; };
 })();
 </script>
 <script src="stih-nedeli.js"></script>
