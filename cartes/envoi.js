@@ -37,7 +37,7 @@
   '.env-r a,.env-r button{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:40px;border:1px solid rgba(216,184,112,.5);background:rgba(216,184,112,.08);color:#f0d898;font-size:17px;font-family:inherit;text-decoration:none;cursor:pointer}'+
   '.env-ok{color:#9fd49a;font-size:15px;min-height:1.2em;margin-top:6px}';
   document.head.appendChild(css);
-  if(pour && !document.querySelector('link[href*="Marck"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Marck+Script&display=swap';document.head.appendChild(fl);}
+  if(pour && !document.querySelector('link[href*="Marck"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='/fonts/gf-f5d57225.css';document.head.appendChild(fl);}
 
   /* ── 1. Carte reçue : enveloppe ── */
   if(pour){
