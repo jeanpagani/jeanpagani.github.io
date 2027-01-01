@@ -77,7 +77,7 @@
     var p=clean($('envPour').value), d=clean($('envDe').value);
     if(!p){$('envPour').focus();$('envPour').style.borderColor='#e07080';return;}
     var u=location.origin+location.pathname+'?pour='+encodeURIComponent(p)+(d?'&de='+encodeURIComponent(d):'');
-    link=u; var txt='💌 Для тебя открытка со стихами';
+    link=u; var txt='💌 '+p+', для тебя открытка со стихами';
     $('envTg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt);
     $('envWa').href='https://wa.me/?text='+encodeURIComponent(txt+' '+u);
     m.querySelector('.env-r').style.display='block'; this.textContent='Открытка готова ✓';
