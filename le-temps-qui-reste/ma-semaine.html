@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ma semaine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Un outil gratuit pour voir où passent les 168 heures de votre semaine.">
+<meta property="og:title" content="Ma semaine"><meta property="og:description" content="Un outil gratuit pour voir où passent les 168 heures de votre semaine."><meta property="og:type" content="website">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut"><div><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#12324a"/><rect x="6.0" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="6.0" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="6.0" y="19.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="19.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="19.0" width="5" height="5" rx="1.2" fill="#ffb84d"/></svg>Le temps qui reste</a><a href="index.html#methode">Méthode</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#cadre">Le cadre</a><a href="ma-semaine.html">Ma semaine</a><a class="btn" href="inscription.html?offre=essai">Essai gratuit</a></div></header>
+<main class="page"><h1>Où passe votre semaine ?</h1><p>Chaque carré est une heure. Changez les chiffres : des estimations suffisent. Rien n’est envoyé ni enregistré.</p>
+<div class="champs"><div><label for="som"><i class="pt" style="background:var(--som)"></i>Sommeil, par nuit (heures)</label><input id="som" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="7"></div><div><label for="tra"><i class="pt" style="background:var(--tra)"></i>Travail et trajets, par semaine (heures)</label><input id="tra" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="50"></div><div><label for="mai"><i class="pt" style="background:var(--mai)"></i>Maison, courses, repas, par semaine (heures)</label><input id="mai" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="20"></div><div><label for="ecr"><i class="pt" style="background:var(--ecr)"></i>Téléphone et écrans, par jour (heures)</label><input id="ecr" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="2"></div></div>
+<div class="heures" id="heures" aria-hidden="true"></div>
+<p class="reste" id="reste" role="status"></p><p class="note" id="mot"></p>
+<h2>Et maintenant ?</h2><ol><li>Demandez à un proche : « Quel moment avec moi te manque ? »</li><li>Choisissez une seule heure à lui rendre cette semaine.</li><li>Notez-la dans votre agenda, comme un rendez-vous de travail.</li></ol>
+<div class="acts"><a class="btn" href="inscription.html?offre=essai">En parler avec Louis, 20 minutes gratuites</a></div></main>
+<footer class="pied"><div><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a><a href="retractation.html">Se rétracter d’un contrat</a>
+<p>Louis partage son expérience personnelle. Il ne donne aucun conseil financier, fiscal, juridique ou médical, et vous restez seul juge de vos décisions. Si vous êtes épuisé ou si vous n’avez plus goût à rien, parlez-en à un médecin. En France, le 3114 répond jour et nuit en cas d’idées suicidaires. En danger immédiat, appelez le 112.</p></div></footer>
+<script src="config.js"></script><script src="site.js"></script><script>
+{
+const $=i=>document.getElementById(i),F={som:7,tra:1,mai:1,ecr:7};
+$('heures').innerHTML='<i></i>'.repeat(168);const cases=[...$('heures').children];
+const maj=()=>{const h={};let total=0;
+ for(const k in F){const e=$(k),n=Math.min(Math.max(parseFloat(e.value.replace(',','.'))||0,0),+e.max);h[k]=n*F[k];total+=h[k]}
+ let p=0,c=0;cases.forEach(x=>x.style.background='var(--soleil)');
+ for(const k in F){c+=h[k];for(;p<Math.min(168,Math.round(c));p++)cases[p].style.background='var(--'+k+')'}
+ const r=Math.round((168-total)*10)/10,t=String(Math.abs(r)).replace('.',',');
+ $('reste').textContent=r>0?'Il vous reste '+t+(r<2?' heure':' heures'):r<0?'Il vous manque '+t+(r>-2?' heure':' heures'):'Il ne vous reste rien';
+ $('mot').textContent=r<0?'Le total dépasse 168 heures. Certaines heures se superposent sans doute, comme les écrans pendant les repas. C’est déjà une information.':r<15?'C’est peu pour vos proches, vos amis, votre santé et vous. Une seule heure déplacée peut déjà se sentir.':'Ces heures existent. Savez-vous à qui et à quoi elles vont vraiment ?'};
+for(const k in F)$(k).oninput=maj;maj();
+}
+</script>
+</body>
+</html>

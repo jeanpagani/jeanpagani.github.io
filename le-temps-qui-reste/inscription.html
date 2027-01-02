@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demander une séance</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demandez un premier échange gratuit ou le programme de quatre séances.">
+
+<meta property="og:title" content="Demander sa place : Le temps qui reste"><meta property="og:description" content="Demandez un premier échange gratuit ou le programme de quatre séances."><meta property="og:type" content="website">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut"><div><a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#12324a"/><rect x="6.0" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="6.0" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="6.0" y="19.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="12.5" y="19.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="6.0" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="12.5" width="5" height="5" rx="1.2" fill="#6fa3ba"/><rect x="19.0" y="19.0" width="5" height="5" rx="1.2" fill="#ffb84d"/></svg>Le temps qui reste</a><a href="index.html#methode">Méthode</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#cadre">Le cadre</a><a href="ma-semaine.html">Ma semaine</a><a class="btn" href="inscription.html?offre=essai">Essai gratuit</a></div></header>
+<main class="page"><form id="f" novalidate><h1>Faisons le premier pas</h1><p data-ferme>Vous ne payez rien aujourd’hui et vous ne vous engagez à rien.</p>
+<fieldset><legend>Ce qui vous intéresse</legend><label class="choix"><input type="radio" name="offre" id="o-essai" value="essai" checked><span data-nom="essai"></span><b data-prix="essai"></b></label><label class="choix"><input type="radio" name="offre" id="o-programme" value="programme"><span data-nom="programme"></span><b data-prix="programme"></b></label><label class="choix"><input type="radio" name="offre" id="o-suivi" value="suivi"><span data-nom="suivi"></span><b data-prix="suivi"></b></label></fieldset>
+<label for="nom">Votre prénom</label><input id="nom" autocomplete="given-name" maxlength="80">
+<label for="pays">Votre pays et vos disponibilités</label><input id="pays" maxlength="150" placeholder="Belgique, le mardi matin">
+<label for="msg">Qu’aimeriez-vous changer en premier ? (facultatif)</label><textarea id="msg" rows="4" maxlength="600"></textarea><p>N’indiquez pas d’informations médicales ou bancaires.</p>
+<p>Le site n’enregistre rien : vous m’enverrez vous-même le message par e-mail. <a href="confidentialite.html">En savoir plus</a></p>
+<label class="choix"><input type="checkbox" id="cadre"><span>J’ai compris que Louis partage son expérience, sans conseil financier, fiscal, juridique ou médical, et que je décide seul de la suite. <a href="index.html#cadre">Voir le cadre</a></span></label>
+<div id="vente" hidden><label class="choix"><input type="checkbox" id="cgv"><span>J’accepte les <a href="cgv.html">conditions de vente</a>.</span></label><label class="choix"><input type="checkbox" id="tot"><span>Facultatif : je demande à commencer avant la fin du délai de rétractation de 14 jours. Si je me rétracte ensuite, je paierai la part déjà réalisée.</span></label></div>
+<p class="err" id="err" role="alert"></p><button class="btn" id="go">Préparer mon message</button></form><section id="fin" hidden tabindex="-1"><h1>Dernière étape</h1><p>Votre message est prêt. Envoyez-le-moi par e-mail et je vous réponds personnellement.</p><textarea id="texte" rows="9" readonly aria-label="Message à envoyer"></textarea><div class="acts"><a class="btn" id="mail">Ouvrir mon e-mail</a><button class="btn trait" id="copier" type="button">Copier le message</button></div><p id="copie" role="status"></p><p>Si rien ne s’ouvre, copiez le message et envoyez-le à <b data-email></b>.</p><div id="payer" hidden><p>Pour confirmer votre place, vous pouvez régler maintenant, après avoir envoyé le message :</p><a class="btn" id="lien">Commander avec obligation de paiement</a></div></section></main>
+<footer class="pied"><div><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a><a href="retractation.html">Se rétracter d’un contrat</a>
+<p>Louis partage son expérience personnelle. Il ne donne aucun conseil financier, fiscal, juridique ou médical, et vous restez seul juge de vos décisions. Si vous êtes épuisé ou si vous n’avez plus goût à rien, parlez-en à un médecin. En France, le 3114 répond jour et nuit en cas d’idées suicidaires. En danger immédiat, appelez le 112.</p></div></footer>
+<script src="config.js"></script><script src="site.js"></script><script>
+{
+const C=window.COACHING,$=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const o=new URLSearchParams(location.search).get('offre');if(o&&Object.hasOwn(C.OFFRES,o))$('o-'+o).checked=true;
+const choix=()=>document.querySelector('[name=offre]:checked').value, payant=()=>C.VENTES_OUVERTES&&!!C.OFFRES[choix()].paiement;
+const maj=()=>{$('vente').hidden=!payant()};document.querySelectorAll('[name=offre]').forEach(r=>r.onchange=maj);maj();
+$('f').onsubmit=e=>{e.preventDefault();
+ const non=(i,t)=>{$('err').textContent=t;$(i).focus()};
+ if(v('nom').length<2)return non('nom','Indiquez votre prénom.');
+ if(!$('cadre').checked)return non('cadre','Cochez la case sur le cadre des séances pour continuer.');
+ if(payant()&&!$('cgv').checked)return non('cgv','Acceptez les conditions de vente pour continuer.');
+ $('err').textContent='';const f=C.OFFRES[choix()],p=payant();
+ preparer(['Bonjour Louis,','Je suis intéressé(e) par : '+f.nom+' ('+f.prix+').','Prénom : '+v('nom'),v('pays')&&'Pays et disponibilités : '+v('pays'),v('msg')&&'Ma situation : '+v('msg'),'J’ai lu le cadre des séances et je décide seul de la suite.',p&&'J’accepte les conditions de vente.',p&&$('tot').checked&&'Je demande à commencer avant la fin du délai de rétractation de 14 jours. Si je me rétracte ensuite, je paierai la part déjà réalisée.'].filter(Boolean).join('\n'));
+ if(p){$('payer').hidden=false;$('lien').href=f.paiement;$('lien').textContent='Commander avec obligation de paiement ('+f.prix+')'}
+};
+}
+</script>
+</body>
+</html>
