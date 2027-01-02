@@ -41,9 +41,9 @@ a{color:inherit;text-decoration:none}
 .top nav a{font-size:13px;letter-spacing:.08em;color:var(--gold);margin-left:16px;opacity:.9}
 /* héros */
 .hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 22px 56px;overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:url(images/accueil-levitan.jpg) 40% center/cover;transform:scale(1.08);animation:zoom 30s ease-out forwards}
+.hero .bg{position:absolute;top:0;left:0;right:0;bottom:30%;background:url(images/accueil-levitan.jpg) 24% 100%/cover;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent);transform:scale(1.08);animation:zoom 30s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,29,.55) 0%,rgba(13,15,29,.15) 30%,rgba(13,15,29,.75) 68%,var(--ink) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,29,.5) 0%,rgba(13,15,29,.05) 25%,rgba(13,15,29,.1) 52%,rgba(13,15,29,.85) 68%,var(--ink) 74%)}
 .hero>*:not(.bg){position:relative;z-index:2}
 .kick{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
 .hero h1{font-family:'Marck Script',cursive;font-weight:400;color:var(--gold-hi);font-size:clamp(40px,11vw,76px);line-height:1.05;margin:0 0 12px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
