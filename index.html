@@ -76,6 +76,18 @@ h2{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font
 .door li a span{font-size:12px;color:var(--mute);margin-left:auto;margin-right:10px}
 .fete{display:block;margin:6px 20px 18px;padding:12px 14px;border-radius:12px;background:rgba(216,184,112,.08);border:1px solid rgba(216,184,112,.3);font-size:14px;color:var(--gold-hi)}
 .fete em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(5,1fr);gap:14px}}
+.tl{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--night)}
+.tl img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tl:hover img{transform:scale(1.06)}
+.tl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(13,15,29,.92))}
+.tl b{position:absolute;left:6px;right:6px;bottom:8px;z-index:2;font-weight:500;font-size:13px;line-height:1.2;color:#fff;text-align:center;hyphens:auto}
+.tiles.cl .tl:nth-child(n+10){display:none}
+.more{display:block;margin:18px auto 0;font:inherit;font-size:15px;color:var(--gold-hi);background:transparent;border:1px solid rgba(216,184,112,.5);border-radius:30px;padding:11px 26px;cursor:pointer}
+.gift-note{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#d9cfe6;margin:-18px 0 22px}
+.share{font:inherit;font-size:15px;color:var(--gold-hi);cursor:pointer}
+.snote{font-size:13px;color:var(--gold);min-height:1.2em;margin-top:10px}
 /* nouveau */
 .new{display:grid;grid-template-columns:1fr;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--night)}
 @media(min-width:720px){.new{grid-template-columns:1.2fr 1fr}}
@@ -147,17 +159,51 @@ footer a{color:var(--gold);margin:0 8px}
     </div>
 
     <div class="door rv">
-      <a class="im" href="#fetes"><img src="cartes/amour-photo.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="tt"><small>Подарить</small><b>Открытки и имена</b></div></a>
+      <a class="im" href="#otkrytki"><img src="cartes/amour-photo.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="tt"><small>Подарить</small><b>Открытки и имена</b></div></a>
       <p>Стих на французском — в подарок близкому.</p>
       <a class="fete" id="nf" href="#"><em>Ближайший праздник</em><span id="nfT">…</span></a>
       <ul id="fetes">
-        <li><a href="cartes/anniversaire.html">Открытка ко дню рождения</a></li>
+        <li><a href="#otkrytki">Все открытки<span>25 праздников</span></a></li>
         <li><a href="imya.html">Ваше имя по-французски</a></li>
         <li><a href="kak-skazat.html">Как сказать по-французски</a></li>
       </ul>
     </div>
 
   </div>
+</section>
+
+<section id="otkrytki">
+  <p class="eyebrow rv">Подарить</p>
+  <h2 class="rv">Открытка со стихом — близкому</h2>
+  <p class="gift-note rv">Выберите праздник, послушайте стих и отправьте открытку с именем другу.</p>
+  <div class="tiles cl" id="tiles">
+      <a class="tl" href="cartes/amour.html"><img src="images/tuiles/amour.jpg" alt="Стихи на французском с переводом — Любовь" loading="lazy"><b>Любовь</b></a>
+      <a class="tl" href="cartes/saint-valentin.html"><img src="images/tuiles/saint-valentin.jpg" alt="Стихи на французском с переводом — День святого Валентина" loading="lazy"><b>День святого Валентина</b></a>
+      <a class="tl" href="cartes/anniversaire.html"><img src="images/tuiles/anniversaire.jpg" alt="Стихи на французском с переводом — День рождения" loading="lazy"><b>День рождения</b></a>
+      <a class="tl" href="cartes/jubile.html"><img src="images/tuiles/jubile.jpg" alt="Стихи на французском с переводом — Юбилей" loading="lazy"><b>Юбилей</b></a>
+      <a class="tl" href="cartes/nouvel-an.html"><img src="images/tuiles/nouvel-an.jpg" alt="Стихи на французском с переводом — Новый год" loading="lazy"><b>Новый год</b></a>
+      <a class="tl" href="cartes/noel.html"><img src="images/tuiles/noel.jpg" alt="Стихи на французском с переводом — Рождество" loading="lazy"><b>Рождество</b></a>
+      <a class="tl" href="cartes/vieux-nouvel-an.html"><img src="images/tuiles/vieux-nouvel-an.jpg" alt="Стихи на французском с переводом — Старый Новый год" loading="lazy"><b>Старый Новый год</b></a>
+      <a class="tl" href="cartes/fete-meres.html"><img src="images/tuiles/fete-meres.jpg" alt="Стихи на французском с переводом — День матери" loading="lazy"><b>День матери</b></a>
+      <a class="tl" href="cartes/papa.html"><img src="images/tuiles/papa.jpg" alt="Стихи на французском с переводом — Папе" loading="lazy"><b>Папе</b></a>
+      <a class="tl" href="cartes/famille.html"><img src="images/tuiles/famille.jpg" alt="Стихи на французском с переводом — День семьи" loading="lazy"><b>День семьи</b></a>
+      <a class="tl" href="cartes/mariage.html"><img src="images/tuiles/mariage.jpg" alt="Стихи на французском с переводом — Свадьба" loading="lazy"><b>Свадьба</b></a>
+      <a class="tl" href="cartes/naissance.html"><img src="images/tuiles/naissance.jpg" alt="Стихи на французском с переводом — Рождение" loading="lazy"><b>Рождение</b></a>
+      <a class="tl" href="cartes/grand-pere.html"><img src="images/tuiles/grand-pere.jpg" alt="Стихи на французском с переводом — Дедушке" loading="lazy"><b>Дедушке</b></a>
+      <a class="tl" href="cartes/grand-mere.html"><img src="images/tuiles/grand-mere.jpg?v=2" alt="Стихи на французском с переводом — Бабушке" loading="lazy"><b>Бабушке</b></a>
+      <a class="tl" href="cartes/diplome.html"><img src="images/tuiles/diplome.jpg" alt="Стихи на французском с переводом — Диплом" loading="lazy"><b>Диплом</b></a>
+      <a class="tl" href="cartes/enseignant.html"><img src="images/tuiles/enseignant.jpg" alt="Стихи на французском с переводом — День учителя" loading="lazy"><b>День учителя</b></a>
+      <a class="tl" href="cartes/tatiana.html"><img src="images/tuiles/tatiana.jpg" alt="Стихи на французском с переводом — Татьянин день" loading="lazy"><b>Татьянин день</b></a>
+      <a class="tl" href="cartes/guerison.html"><img src="images/tuiles/guerison.jpg" alt="Стихи на французском с переводом — Выздоровление" loading="lazy"><b>Выздо&shy;ровление</b></a>
+      <a class="tl" href="cartes/fete-femme.html"><img src="images/tuiles/fete-femme.jpg" alt="Стихи на французском с переводом — 8 Марта" loading="lazy"><b>8 Марта</b></a>
+      <a class="tl" href="cartes/23-fevrier.html"><img src="images/tuiles/23-fevrier.jpg?v=2" alt="Стихи на французском с переводом — 23 Февраля" loading="lazy"><b>23 Февраля</b></a>
+      <a class="tl" href="cartes/maslenitsa.html"><img src="images/tuiles/maslenitsa.jpg" alt="Стихи на французском с переводом — Масленица" loading="lazy"><b>Масленица</b></a>
+      <a class="tl" href="cartes/paques.html"><img src="images/tuiles/paques.jpg" alt="Стихи на французском с переводом — Пасха" loading="lazy"><b>Пасха</b></a>
+      <a class="tl" href="cartes/9-mai.html"><img src="images/tuiles/9-mai.jpg?v=2" alt="Стихи на французском с переводом — 9 Мая" loading="lazy"><b>9 Мая</b></a>
+      <a class="tl" href="cartes/collegue.html"><img src="images/tuiles/collegue.jpg" alt="Стихи на французском с переводом — Коллеге" loading="lazy"><b>Коллеге</b></a>
+      <a class="tl" href="cartes/anniversaire-mariage.html"><img src="images/tuiles/anniversaire-mariage.jpg" alt="Стихи на французском с переводом — Годовщина свадьбы" loading="lazy"><b>Годовщина свадьбы</b></a>
+  </div>
+  <button class="more" id="more" type="button">Все праздники · 25 ▾</button>
 </section>
 
 <section>
@@ -180,7 +226,9 @@ footer a{color:var(--gold);margin:0 8px}
   <div class="btns rv">
     <a href="https://t.me/FrancuzskayaPoeziyaKanal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram-канал</a>
     <a href="https://www.youtube.com/@OursduCaucase" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+    <a href="#" class="share" id="shr"><svg viewBox="0 0 24 24" fill="none" stroke="#f0d898" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Поделиться сайтом</a>
   </div>
+  <div class="snote" id="snote"></div>
 </section>
 
 <footer>
@@ -197,6 +245,11 @@ a.onplay=function(){b.classList.add('on');b.lastChild.textContent='Пауза';}
 a.onpause=a.onended=function(){b.classList.remove('on');b.lastChild.textContent='Послушать поэта';};
 try{var f=FP_FETES.prochaines()[0],n=document.getElementById('nf');
 document.getElementById('nfT').textContent=f.n+(f.jours===0?' — сегодня':' — через '+f.jours+' '+FP_FETES.jours(f.jours));n.href=f.u;}catch(e){document.getElementById('nf').style.display='none';}
+var t=document.getElementById('tiles'),m=document.getElementById('more');
+m.onclick=function(){t.classList.remove('cl');m.style.display='none';};
+document.getElementById('shr').onclick=async function(e){e.preventDefault();var u='https://jeanpagani.github.io/',n=document.getElementById('snote');
+try{if(navigator.share){await navigator.share({title:'Французская Поэзия · Louis Yvon',text:'Французские стихи с русским сердцем 🌹',url:u});return;}}catch(x){return;}
+try{await navigator.clipboard.writeText(u);n.textContent='Ссылка скопирована ✓';}catch(x){prompt('Скопируйте ссылку:',u);}};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
 [].forEach.call(document.querySelectorAll('.rv'),function(x){io.observe(x)});
 })();
