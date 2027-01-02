@@ -431,6 +431,7 @@ window.HISTOIRES = [
   ["À bientôt, pour un nouveau podcast.", "До скорой встречи, в новом подкасте.", "166.25-169.35"],
   ] },
  {slug:"krylov-vorona-i-lisitsa", cat:"krylov", ru:"Ворона и Лисица", fr:"La Corneille et la Renarde", auteur:"Иван Крылов · 1807", dur:152,
+  photo:"krylov-vorona-i-lisitsa.jpg", photoCredit:"Барельеф памятника Крылову в Летнем саду (П. Клодт, 1855) · фото: Jane Gulneva, CC BY-SA 4.0", photoMax:320,
   intro:"Самая известная басня Крылова. Я читаю её по-французски, а под каждой строкой — оригинал.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[
@@ -463,6 +464,7 @@ window.HISTOIRES = [
   ["Le fromage tomba — et la rusée disparut avec.", "Сыр выпал — с ним была плутовка такова.", "136.71-143.39"],
  ]},
  {slug:"krylov-strekoza-i-muravey", cat:"krylov", ru:"Стрекоза и Муравей", fr:"La Libellule et la Fourmi", auteur:"Иван Крылов · 1808", dur:119,
+  photo:"krylov-strekoza-i-muravey.jpg", photoCredit:"Георгий Нарбут, 1912 · общественное достояние", photoMax:320,
   intro:"«Попрыгунья Стрекоза лето красное пропела…» — по-французски, а под каждой строкой — оригинал Крылова.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[
@@ -498,6 +500,7 @@ window.HISTOIRES = [
   ["Eh bien, va donc danser ! »", "Так поди же, попляши!»", "115.47-117.83"],
  ]},
  {slug:"krylov-slon-i-moska", cat:"krylov", ru:"Слон и Моська", fr:"L'Éléphant et Moska", auteur:"Иван Крылов · 1808", dur:84,
+  photo:"krylov-slon-i-moska.jpg", photoCredit:"Лубок «Слон и Моська», 1857 · общественное достояние", photoMax:320,
   intro:"«Ай, Моська! знать она сильна…» — по-французски, а под каждой строкой — оригинал Крылова.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[
@@ -523,6 +526,7 @@ window.HISTOIRES = [
   ["Pour aboyer contre un Éléphant !\" »", "Что лает на Слона!»", "80.07-84.03"],
  ]},
  {slug:"krylov-kvartet", cat:"krylov", ru:"Квартет", fr:"Le Quatuor", auteur:"Иван Крылов · 1811", dur:159,
+  photo:"krylov-kvartet.jpg", photoCredit:"Квартет на памятнике Крылову (П. Клодт, 1855) · фото: Anastasia Galyamicheva, CC BY-SA 4.0", photoMax:320,
   intro:"«А вы, друзья, как ни садитесь…» — по-французски, а под каждой строкой — оригинал Крылова.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[
@@ -564,6 +568,7 @@ window.HISTOIRES = [
   ["Vous ne ferez jamais des musiciens. »", "Всё в музыканты не годитесь».", "156.09-159.53"],
  ]},
  {slug:"krylov-lebed-shchuka-i-rak", cat:"krylov", ru:"Лебедь, Щука и Рак", fr:"Le Cygne, le Brochet et l'Écrevisse", auteur:"Иван Крылов · 1814", dur:69,
+  photo:"krylov-lebed-shchuka-i-rak.jpg", photoCredit:"Барельеф памятника Крылову в Летнем саду (П. Клодт, 1855) · фото: Jane Gulneva, CC BY-SA 4.0", photoMax:320,
   intro:"«А воз и ныне там» — по-французски, а под каждой строкой — оригинал Крылова.",
   trad:"Французский перевод · под строкой — оригинал",
   lines:[
