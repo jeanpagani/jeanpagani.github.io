@@ -58,6 +58,10 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
 .ch button.off{opacity:.28}
 .ch.done button{pointer-events:none}
 .ans{display:none;animation:up .8s ease both}
+.vid{display:none;margin:18px auto 0;max-width:300px}
+.vbtn{font:inherit;font-size:15px;color:var(--gold-hi);background:none;border:1px solid rgba(216,184,112,.45);border-radius:22px;padding:9px 20px;cursor:pointer}
+.vid video{display:none;width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.vid.on .vbtn{display:none}.vid.on video{display:block}
 .orig{margin:18px auto 0;max-width:420px;padding:12px 6px;border-top:1px solid rgba(216,184,112,.2);border-bottom:1px solid rgba(216,184,112,.2)}
 .orig-fr{position:relative}
 .orig-fr .w{transition:opacity .35s,color .35s,text-shadow .35s}
@@ -95,6 +99,7 @@ h2{margin:44px 0 6px;text-align:center;font-family:"Cormorant Garamond",serif;fo
       <div class="fr" id="rFr"></div>
       <button class="play" id="rPlay" type="button"><i>▶</i> Послушать ещё раз</button>
       <div class="orig"><div class="orig-k">История имени</div><div class="orig-fr" id="rOfr"></div><div class="orig-ru" id="rOru"></div></div>
+      <div class="vid" id="rVid"><button class="vbtn" id="rVbtn" type="button">🎬 Смотреть видео</button><video id="rVv" controls playsinline preload="none"></video></div>
       <div class="two" id="rTwo"></div>
       <div class="send">
         <button class="share" id="rShare" type="button">💌 Отправить подруге</button>
@@ -228,6 +233,9 @@ function reveal(i,all,sound){
   $('rFr').textContent=n[1];setStory(n[0]);$('rOru').textContent=O[n[0]][1];
   var t=$('rTwo');t.textContent='';
   all.filter(function(j){return j!==i;}).forEach(function(j){t.append('Или: ');var a=document.createElement('a');a.textContent=N[j][2];a.onclick=function(){ask(j,all);};t.appendChild(a);});
+  var VD=['nicolas','jacques','theodore','georges','leon','basile','cyrille','anne','pauline','marguerite','helene','elisabeth'],vd=$('rVid'),vv=$('rVv');
+  vv.pause();vd.classList.remove('on');vv.removeAttribute('src');
+  if(VD.indexOf(n[0])>=0){vd.style.display='block';vv.poster='prenoms/video/'+n[0]+'.jpg';$('rVbtn').onclick=function(){au.pause();vv.src='prenoms/video/'+n[0]+'.mp4';vd.classList.add('on');vv.play().catch(function(){});};}else vd.style.display='none';
   $('rAns').style.display='block';
   if(sound)play(i,true);
   seen++;if(seen>=3)$('inv').style.display='block';
@@ -251,7 +259,8 @@ function ask(i,all,direct){
     ch.appendChild(b);
   });
 }
-$('rPlay').onclick=function(){if(cur>=0)play(cur,true);};
+$('rVv').addEventListener('play',function(){au.pause();});
+$('rPlay').onclick=function(){$('rVv').pause();if(cur>=0)play(cur,true);};
 $('rNext').onclick=function(){
   var c=SURP.map(function(k){for(var j=0;j<N.length;j++)if(N[j][0]===k)return j;}).filter(function(j){return j!==cur;});
   ask(c[Math.floor(Math.random()*c.length)]);
