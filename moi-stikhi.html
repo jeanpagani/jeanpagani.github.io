@@ -51,6 +51,12 @@ h2{font-family:'Marck Script',cursive;font-weight:400;color:#f0d898;font-size:32
 .pt[open] summary:after{transform:rotate(180deg)}
 .pt summary em{font-style:normal;font-size:12px;opacity:.6}
 .sign{margin-top:26px;font-family:'Marck Script',cursive;color:#d8b870;font-size:26px}
+.pt .v{transition:opacity .6s}
+.pt .v .fr,.pt .v .ru{transition:color .6s,text-shadow .6s}
+.sync .v{opacity:.5}
+.sync .v.now{opacity:1}
+.sync .v.now .fr{color:#ffe7a6;text-shadow:0 0 14px rgba(255,214,120,.45)}
+.sync .v.now .ru{color:#fff}
 #txt{position:relative}
 .ply .sign{margin-top:30px;font-family:'Marck Script',cursive;color:#d8b870;font-size:26px}
 .tg{display:inline-block;margin-top:34px;padding:12px 24px;border-radius:30px;background:#2AABEE;color:#fff;text-decoration:none;font-size:16px}
@@ -78,6 +84,14 @@ h2{font-family:'Marck Script',cursive;font-weight:400;color:#f0d898;font-size:32
 </main>
 <script>
 document.getElementById('cov').onclick=function(){var v=document.getElementById('vv');document.getElementById('vid').classList.add('on');v.controls=true;v.play().catch(function(){});};
+</script>
+<script>
+(function(){var VS=[10.74, 13.12, 18.54, 21.89, 27.81, 30.02, 35.46, 38.46, 44.26, 47.92, 54.53, 56.16, 61.04, 64.6, 69.17, 73.76, 76.08, 82.05, 84.58, 88.68, 92.97, 96.79, 100.1, 103.84, 112.89, 115.89, 121.73, 125.65, 127.48, 131.9, 136.68, 142.6, 145.64, 149.58, 151.36, 153.64, 156.55],v=document.getElementById('vv'),tx=document.getElementById('txt'),V=[].slice.call(tx.querySelectorAll('.v')),cur=-1;
+function up(){var t=v.currentTime,j=-1;for(var i=0;i<VS.length;i++)if(VS[i]<=t)j=i;if(j!==cur){if(cur>=0)V[cur].classList.remove('now');if(j>=0)V[j].classList.add('now');cur=j;}}
+v.addEventListener('play',function(){tx.classList.add('sync');});
+v.addEventListener('timeupdate',up);v.addEventListener('seeked',up);
+v.addEventListener('ended',function(){tx.classList.remove('sync');if(cur>=0)V[cur].classList.remove('now');cur=-1;});
+})();
 </script>
 </body>
 </html>
