@@ -131,12 +131,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
   <footer>Французская Поэзия · Louis Yvon · Poète Français</footer>
 </main>
-<script src="istorii/histoires.js?v=18"></script>
+<script src="istorii/histoires.js?v=19"></script>
 <script>
 (function(){
   function mm(s){return Math.floor(s/60)+':'+('0'+Math.round(s%60)).slice(-2)}
   function row(s){return '<a class="srow" href="istoriya.html?s='+s.slug+'&lire=1">'+(s.photo?'<span class="th"><img src="istorii/'+s.photo+'" alt="" loading="lazy"><span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>':'<span class="sp"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>')+'<span class="st"><span class="sru">'+s.ru+'</span><span class="sfr">'+s.fr+'</span><span class="sa">'+s.auteur+'</span></span><span class="sd">'+(s.dur>0?mm(s.dur):'скоро')+'</span></a>';}
-  var cats=[['ecrivains','Истории о писателях','Histoires d\'écrivains'],['ru','Русские стихи','Poèmes russes'],['fr','Французские стихи','Poèmes français'],['fables','Басни','Fables']],h='';
+  var cats=[['ecrivains','Истории о писателях','Histoires d\'écrivains'],['ru','Русские стихи','Poèmes russes'],['fr','Французские стихи','Poèmes français'],['fables','Басни Лафонтена','Fables de La Fontaine'],['krylov','Басни Крылова','Fables de Krylov']],h='';
   var only=new URLSearchParams(location.search).get('cat');
   if(only&&cats.some(function(c){return c[0]===only})){cats=cats.filter(function(c){return c[0]===only});setTimeout(function(){var a=document.createElement('a');a.className='btn';a.href='istorii.html';a.textContent='Все выпуски подкаста';a.style.alignSelf='center';var sl=document.getElementById('songlist');sl.parentNode.insertBefore(a,sl.nextSibling);},0);}
   cats.forEach(function(c){var l=HISTOIRES.filter(function(s){return (s.cat||'fr')===c[0]});if(!l.length)return;
